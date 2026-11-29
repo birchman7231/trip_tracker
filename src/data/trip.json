@@ -5,20 +5,39 @@
   "endDate": "2027-01-08",
   "travellers": [
     {
-      "id": "annel",
-      "name": "Annel",
+      "id": "madis",
+      "name": "Madis",
       "color": "#1D6A4F"
+    },
+    {
+      "id": "mihkel",
+      "name": "Mihkel",
+      "color": "#A8241C"
+    },
+    {
+      "id": "kats",
+      "name": "Kats",
+      "color": "#C2531A"
+    },
+    {
+      "id": "sade",
+      "name": "Säde",
+      "color": "#7A3E65"
+    },
+    {
+      "id": "anneli",
+      "name": "Anneli",
+      "color": "#2E7D7A"
+    },
+    {
+      "id": "artur",
+      "name": "Artur",
+      "color": "#B08A2E"
     },
     {
       "id": "torm",
       "name": "Torm",
-      "color": "#C2531A"
-    },
-    {
-      "id": "reisija-3",
-      "name": "[Nimi]",
-      "color": "#A8241C",
-      "placeholder": true
+      "color": "#1B1915"
     }
   ],
   "stops": [
