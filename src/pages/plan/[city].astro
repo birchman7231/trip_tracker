@@ -1,10 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
-import LangToggle from '../../components/LangToggle.astro';
 import MarkToday from '../../components/MarkToday.astro';
 import SaveOffline from '../../components/SaveOffline.astro';
-import { trip, places } from '../../lib/data';
+import { trip, places, chapterById } from '../../lib/data';
 import type { Stop } from '../../data/schema';
 import { fmtRange, fmtDay, fmtWeekday } from '../../lib/time';
 import { sunTimes } from '../../lib/sun';
@@ -21,25 +20,45 @@ const { stop, index } = Astro.props;
 const h = stop.hotel;
 const n = nights(stop);
 const here = places.filter((p) => p.stopId === stop.id);
-const tiers = [here.filter((p) => p.tier === 'popular'), here.filter((p) => p.tier === 'hidden')];
+const groups = [
+  { key: 'plan.planned' as const, list: here.filter((p) => p.kind === 'plan') },
+  { key: 'plan.ideas' as const, list: here.filter((p) => p.kind === 'idea') },
+].filter((g) => g.list.length);
+const chapters = stop.chapters.map((id) => chapterById.get(id)!);
 const days = trip.days.filter((d) => d.stopId === stop.id);
 const [inDate, inTime] = h.checkIn.split('T');
 const [outDate, outTime] = h.checkOut.split('T');
 ---
 <Base title={stop.name}>
   <main class="page">
-    <div class="corner"><LangToggle /></div>
     <a class="back" href="/plan/">‹ <T k="plan.back" /></a>
 
     <header class="head">
       <p class="label kicker">
-        <span data-l="et">{index + 1}. peatus · {n} {n === 1 ? 'öö' : 'ööd'}</span><span data-l="en">Stop {index + 1} · {n} night{n === 1 ? '' : 's'}</span>
-        · <T v={fmtRange(stop.arrive, stop.depart)} />
+        {index + 1}. peatus{stop.sideTrip && <> · <T k="plan.sideTrip" /></>} · {n} {n === 1 ? 'öö' : 'ööd'} · <T v={fmtRange(stop.arrive, stop.depart)} />
       </p>
       <h1 class="serif">{stop.name}</h1>
       {stop.nameLocal !== stop.name && <p class="local" lang={stop.country === 'KH' ? 'km' : 'vi'}>{stop.nameLocal}</p>}
       <p class="aside blurb"><T v={stop.blurb} /></p>
     </header>
+
+    {stop.story.length > 0 && (
+      <section class="story">
+        <h2 class="h"><T k="plan.background" /></h2>
+        {stop.story.map((para) => <p>{para}</p>)}
+      </section>
+    )}
+
+    {chapters.length > 0 && (
+      <section>
+        <h2 class="h"><T k="plan.readMore" /></h2>
+        <ul class="chapters">
+          {chapters.map((c) => (
+            <li><a href={`/lood/${c.id}/`}><strong>{c.title}</strong><small>{c.lead}</small></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="hotel card-strong">
       <div class="hotel-top">
@@ -67,21 +86,29 @@ const [outDate, outTime] = h.checkOut.split('T');
       </section>
     )}
 
-    {here.length > 0 && (
+    {groups.map((g) => (
       <section>
-        <h2 class="h"><T k="plan.places" /></h2>
-        {tiers.map((list) => list.map((p) => (
-          <a class:list={['place', `place-${p.tier}`]} href={`/map/?place=${p.id}`}>
-            <span class:list={['mk', `mk-${p.tier}`]} />
-            <span class="pbody">
-              <strong>{p.name}</strong>
-              <small><T k={`tier.${p.tier}`} /> · <T v={p.bestTime} /></small>
-              <small class="pnote"><T v={p.note} /></small>
-            </span>
-          </a>
-        )))}
+        <h2 class="h"><T k={g.key} /></h2>
+        {g.list.map((p) => (
+          <details class:list={['place', `place-${p.kind}`]}>
+            <summary>
+              <span class:list={['mk', `mk-${p.kind}`]} />
+              <span class="pbody">
+                <strong>{p.name}</strong>
+                <small>{p.summary}</small>
+                <small class="when">{p.bestTime}</small>
+              </span>
+            </summary>
+            <div class="pmore">
+              {p.story.map((para) => <p>{para}</p>)}
+              {p.look && <p><b><T k="map.look" />:</b> {p.look}</p>}
+              {p.tip && <p><b><T k="map.tip" />:</b> {p.tip}</p>}
+              <a class="btn" href={`/map/?place=${p.id}`}><T k="guide.onMap" /></a>
+            </div>
+          </details>
+        ))}
       </section>
-    )}
+    ))}
 
     <section>
       <h2 class="h"><T k="plan.sun" /></h2>
@@ -125,18 +152,23 @@ const [outDate, outTime] = h.checkOut.split('T');
   .best { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; }
   .best dt { font-weight: 800; }
   .best dd { margin: 0; }
-  .place {
-    display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start;
-    padding: 12px 14px; margin: 8px 0; border-radius: var(--radius); text-decoration: none;
-    background: var(--card); border: 1.5px solid var(--hair);
-  }
-  .place-hidden { background: var(--jade-tint); border-color: var(--jade); }
+  .story p { margin: 0 0 10px; }
+  .chapters { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .chapters a { display: flex; flex-direction: column; padding: 10px 14px; border-left: 4px solid var(--laterite); background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; text-decoration: none; }
+  .chapters small { color: var(--ink-2); }
+  .place { margin: 8px 0; border-radius: var(--radius); background: var(--card); border: 1.5px solid var(--hair); }
+  .place-idea { background: var(--jade-tint); border-color: var(--jade); }
+  .place summary { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 12px 14px; cursor: pointer; list-style: none; }
+  .place summary::-webkit-details-marker { display: none; }
+  .place[open] summary { border-bottom: 1.5px dashed var(--hair); }
+  .pmore { padding: 10px 14px 14px; }
+  .pmore p { margin: 0 0 10px; }
+  .pmore .btn { min-height: 44px; font-size: 15px; }
+  .when { font-weight: 700; }
   .pbody { display: flex; flex-direction: column; }
   .pbody small { color: var(--ink-2); font-size: 14px; }
-  .pnote { margin-top: 2px; }
   .mk { width: 18px; height: 18px; margin-top: 3px; }
-  .mk-popular { border-radius: 50%; background: var(--lacquer); }
-  .mk-hidden { width: 15px; height: 15px; margin: 5px 0 0 2px; transform: rotate(45deg); background: var(--jade); }
+  .mk-idea { width: 15px; height: 15px; margin: 5px 0 0 2px; }
   .sun { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .sun th { text-align: left; font-weight: 700; }
   .sun th, .sun td { padding: 8px 4px; border-bottom: 1.5px solid var(--hair); }

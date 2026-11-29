@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { guide, timeline } from '../../lib/data';
+import { eventWhen } from '../../lib/timeline';
+
+const sections = [
+  { country: 'VN', key: 'guide.vn' },
+  { country: 'KH', key: 'guide.kh' },
+  { country: 'both', key: 'guide.both' },
+] as const;
+const sorted = [...timeline.events].sort((a, b) => a.year - b.year);
+const first = sorted[0];
+const last = sorted[sorted.length - 1];
+---
+<Base title="Lood">
+  <main class="page">
+    <h1 class="serif title"><T k="guide.title" /></h1>
+    <p class="aside lead"><T k="guide.lead" /></p>
+
+    <a class="timeline-card card-strong" href="/lood/ajajoon/">
+      <span class="label"><T k="guide.timeline" /></span>
+      <strong class="serif span">{eventWhen(first)} – {eventWhen(last)}</strong>
+      <span><T k="guide.timelineLead" /></span>
+      <span class="muted">{timeline.events.length} <T k="guide.events" /> · <T k="guide.open" /> ›</span>
+    </a>
+
+    {sections.map((s) => {
+      const list = guide.chapters.filter((c) => c.country === s.country);
+      return list.length > 0 && (
+        <section>
+          <h2 class="label kicker"><T k={s.key} /></h2>
+          <ul class="chapters">
+            {list.map((c) => (
+              <li>
+                <a href={`/lood/${c.id}/`} class:list={['chapter', `c-${c.country}`]}>
+                  <strong>{c.title}</strong>
+                  <span>{c.lead}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </main>
+</Base>
+
+<style>
+  .title { font-size: 44px; margin-top: 6px; }
+  .lead { font-size: 18px; color: var(--ink-2); margin: 6px 0 18px; }
+  .timeline-card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; text-decoration: none; }
+  .timeline-card .label { color: var(--lacquer); }
+  .timeline-card .span { font-size: 30px; }
+  .kicker { color: var(--lacquer); margin: 26px 0 8px; font-size: 13px; }
+  .chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .chapter {
+    display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; text-decoration: none;
+    background: var(--card); border: 1.5px solid var(--hair); border-left: 5px solid var(--lacquer); border-radius: var(--radius);
+  }
+  .c-KH { border-left-color: var(--laterite); }
+  .c-both { border-left-color: var(--ink); }
+  .chapter strong { font-size: 18px; font-weight: 800; line-height: 1.25; }
+  .chapter span { color: var(--ink-2); font-size: 15px; }
+  @media (min-width: 720px) { .chapters { grid-template-columns: 1fr 1fr; } }
+</style>

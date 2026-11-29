@@ -5,7 +5,7 @@ import { defaultStopId } from './trip';
 export interface StopsData {
   startDate: string;
   endDate: string;
-  stops: { id: string; arrive: string; depart: string; lat: number; lng: number; name: string; country: 'VN' | 'KH'; hotel: { name: string; lat: number; lng: number } }[];
+  stops: { id: string; arrive: string; depart: string; lat: number; lng: number; name: string; country: 'VN' | 'KH'; sideTrip?: boolean; hotel: { name: string; lat: number; lng: number } }[];
 }
 
 export function readStopsData(): StopsData {

@@ -20,6 +20,8 @@ const lat = z.number().min(-90).max(90);
 const lng = z.number().min(-180).max(180);
 const phone = z.string().regex(/^\+?[0-9 ()\-\[\]a-zA-Z.]+$/, 'phone: digits, spaces, + ( ) -');
 const country = z.enum(['VN', 'KH']);
+/** Paragraphs of prose. */
+const paragraphs = z.array(z.string().min(1)).min(1);
 /** Mark every made-up entry; the UI shows a banner while any remain. */
 const placeholder = z.boolean().optional();
 
@@ -65,6 +67,12 @@ export const Stop = z
     arrive: date,
     depart: date,
     blurb: Localized,
+    /** Longer background: why this place, what ties it to the rest of the trip. */
+    story: z.array(z.string().min(1)).default([]),
+    /** Related chapters in guide.json. */
+    chapters: z.array(id).default([]),
+    /** A trip away from the previous stop that returns there (dates may overlap it). */
+    sideTrip: z.boolean().optional(),
     bestTimes: z.array(z.object({ when: Localized, what: Localized }).strict()).default([]),
     hotel: Hotel,
     placeholder,
@@ -85,7 +93,8 @@ export const DayItem = z
 export const Day = z
   .object({
     date,
-    stopId: id,
+    /** Where you are that day; leave out for days spent travelling (planes). */
+    stopId: id.optional(),
     title: Localized,
     note: Localized.optional(),
     items: z.array(DayItem).default([]),
@@ -99,8 +108,9 @@ export const Transfer = z
     date,
     time,
     mode: z.enum(['flight', 'car', 'bus', 'train', 'boat']),
-    fromStopId: id,
-    toStopId: id,
+    /** Leave out for home (Estonia). */
+    fromStopId: id.optional(),
+    toStopId: id.optional(),
     detail: Localized,
     placeholder,
   })
@@ -122,21 +132,72 @@ export const Trip = z
 
 // ---------- places.json ----------
 
+export const THEMES = ['ajalugu', 'usk', 'toit', 'loodus', 'käsitöö', 'eluolu', 'rand', 'õhtu'] as const;
 export const Place = z
   .object({
     id,
     stopId: id,
     name: z.string().min(1),
     nameLocal: z.string().optional(),
-    tier: z.enum(['popular', 'hidden']),
+    /** "plan": in the itinerary · "idea": worth considering. */
+    kind: z.enum(['plan', 'idea']),
+    themes: z.array(z.enum(THEMES)).min(1),
     lat,
     lng,
-    note: Localized,
-    bestTime: Localized,
+    /** One line: what it is. */
+    summary: z.string().min(1),
+    /** What and why, in paragraphs. */
+    story: paragraphs,
+    /** What to notice once you're there. */
+    look: z.string().optional(),
+    /** Practical tip. */
+    tip: z.string().optional(),
+    bestTime: z.string().min(1),
+    /** Coordinates are approximate. */
+    approx: z.boolean().optional(),
     placeholder,
   })
   .strict();
 export const Places = z.object({ places: z.array(Place) }).strict();
+
+// ---------- guide.json ----------
+
+export const Chapter = z
+  .object({
+    id,
+    /** "VN", "KH" or "both" */
+    country: z.enum(['VN', 'KH', 'both']),
+    title: z.string().min(1),
+    /** One-sentence teaser. */
+    lead: z.string().min(1),
+    sections: z.array(z.object({ heading: z.string().optional(), text: paragraphs }).strict()).min(1),
+    placeIds: z.array(id).default([]),
+  })
+  .strict();
+export const Guide = z.object({ chapters: z.array(Chapter).min(1) }).strict();
+
+// ---------- timeline.json ----------
+
+export const TimelineEvent = z
+  .object({
+    id,
+    /** Sort key; negative for BC. */
+    year: z.number().int(),
+    /** Shown instead of the year when it's fuzzy, e.g. "1.–6. saj". */
+    label: z.string().optional(),
+    country: z.enum(['VN', 'KH', 'both']),
+    title: z.string().min(1),
+    text: z.string().min(1),
+    placeIds: z.array(id).default([]),
+    chapterId: id.optional(),
+  })
+  .strict();
+export const Timeline = z
+  .object({
+    eras: z.array(z.object({ from: z.number().int(), to: z.number().int(), title: z.string().min(1) }).strict()).default([]),
+    events: z.array(TimelineEvent).min(1),
+  })
+  .strict();
 
 // ---------- prices.json ----------
 
@@ -266,6 +327,11 @@ export type Prices = z.infer<typeof Prices>;
 export type Phrases = z.infer<typeof Phrases>;
 export type Banknotes = z.infer<typeof Banknotes>;
 export type Emergency = z.infer<typeof Emergency>;
+export type Chapter = z.infer<typeof Chapter>;
+export type Guide = z.infer<typeof Guide>;
+export type Timeline = z.infer<typeof Timeline>;
+export type TimelineEvent = z.infer<typeof TimelineEvent>;
+export type Theme = (typeof THEMES)[number];
 
 export interface AllData {
   trip: Trip;
@@ -274,6 +340,8 @@ export interface AllData {
   phrases: Phrases;
   banknotes: Banknotes;
   emergency: Emergency;
+  guide: Guide;
+  timeline: Timeline;
 }
 
 // ---------- parsing + cross-file checks ----------
@@ -296,6 +364,8 @@ export function parseAll(raw: Record<keyof AllData, unknown>): AllData {
   const phrases = parse('phrases.json', Phrases, raw.phrases);
   const banknotes = parse('banknotes.json', Banknotes, raw.banknotes);
   const emergency = parse('emergency.json', Emergency, raw.emergency);
+  const guide = parse('guide.json', Guide, raw.guide);
+  const timeline = parse('timeline.json', Timeline, raw.timeline);
 
   if (trip && places) {
     const stopIds = new Set(trip.stops.map((s) => s.id));
@@ -321,7 +391,7 @@ export function parseAll(raw: Record<keyof AllData, unknown>): AllData {
       if (s.hotel.checkIn >= s.hotel.checkOut) problems.push(`  trip.json stops.${i} (${s.id}): hotel checkIn must be before checkOut`);
     });
     trip.days.forEach((d, i) => {
-      if (!stopIds.has(d.stopId)) problems.push(`  trip.json days.${i} (${d.date}): unknown stopId "${d.stopId}"`);
+      if (d.stopId && !stopIds.has(d.stopId)) problems.push(`  trip.json days.${i} (${d.date}): unknown stopId "${d.stopId}"`);
       if (d.date < trip.startDate || d.date > trip.endDate) problems.push(`  trip.json days.${i}: ${d.date} is outside the trip dates`);
       d.items.forEach((it, j) => {
         if (it.placeId && !placeIds.has(it.placeId)) problems.push(`  trip.json days.${i}.items.${j}: unknown placeId "${it.placeId}"`);
@@ -329,11 +399,31 @@ export function parseAll(raw: Record<keyof AllData, unknown>): AllData {
     });
     trip.transfers.forEach((t, i) => {
       for (const k of ['fromStopId', 'toStopId'] as const)
-        if (!stopIds.has(t[k])) problems.push(`  trip.json transfers.${i}: unknown ${k} "${t[k]}"`);
+        if (t[k] && !stopIds.has(t[k]!)) problems.push(`  trip.json transfers.${i}: unknown ${k} "${t[k]}"`);
     });
     places.forEach((p, i) => {
       if (!stopIds.has(p.stopId)) problems.push(`  places.json places.${i} (${p.id}): unknown stopId "${p.stopId}"`);
     });
+
+    const chapterIds = new Set(guide?.chapters.map((c) => c.id) ?? []);
+    if (guide) dupes('guide.json chapters', guide.chapters.map((c) => c.id));
+    trip.stops.forEach((s) =>
+      s.chapters.forEach((c) => {
+        if (guide && !chapterIds.has(c)) problems.push(`  trip.json stop ${s.id}: unknown chapter "${c}"`);
+      }),
+    );
+    const checkPlaces = (label: string, ids: string[]) =>
+      ids.forEach((pid) => {
+        if (!placeIds.has(pid)) problems.push(`  ${label}: unknown placeId "${pid}"`);
+      });
+    guide?.chapters.forEach((c) => checkPlaces(`guide.json ${c.id}`, c.placeIds));
+    if (timeline) {
+      dupes('timeline.json events', timeline.events.map((e) => e.id));
+      timeline.events.forEach((e) => {
+        checkPlaces(`timeline.json ${e.id}`, e.placeIds);
+        if (e.chapterId && guide && !chapterIds.has(e.chapterId)) problems.push(`  timeline.json ${e.id}: unknown chapterId "${e.chapterId}"`);
+      });
+    }
   }
   if (banknotes) {
     banknotes.countries.forEach((c, i) => {
@@ -349,7 +439,7 @@ export function parseAll(raw: Record<keyof AllData, unknown>): AllData {
   if (problems.length) {
     throw new Error(`\n\nTrip data is invalid (${problems.length} problem${problems.length > 1 ? 's' : ''}):\n${problems.join('\n')}\n\nSee DATA.md for the expected format.\n`);
   }
-  return { trip, places, prices, phrases, banknotes, emergency };
+  return { trip, places, prices, phrases, banknotes, emergency, guide, timeline };
 }
 
 /** True while any entry anywhere is still marked "placeholder": true. */

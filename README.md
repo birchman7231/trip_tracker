@@ -15,4 +15,4 @@ npm run build      # type-check + validate data + build into dist/
 - UI strings (Estonian/English): `src/i18n/ui.ts` · site settings: `src/config.ts`
 - Pretend it's another date: add `?now=2026-12-21T19:00` to any page.
 
-Tabs: Today · Map · Plan · Wishlist · Kit. Full-screen cards: `/driver/`, `/lost/`, `/beacon/`.
+Estonian only. Tabs: Täna · Kaart · Plaan · Lood (stories + timeline) · Soovid · Abi. Full-screen cards: `/driver/`, `/lost/`, `/beacon/`.

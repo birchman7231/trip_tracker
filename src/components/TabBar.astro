@@ -6,6 +6,7 @@ const tabs: { href: string; key: UiKey; icon: string }[] = [
   { href: '/', key: 'tab.today', icon: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4' },
   { href: '/map/', key: 'tab.map', icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14' },
   { href: '/plan/', key: 'tab.plan', icon: 'M4 6h16v14H4zM4 10h16M8 3v5m8-5v5' },
+  { href: '/lood/', key: 'tab.guide', icon: 'M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5m0-14C14 5 17 4.5 21 5v14c-4-.5-7 0-9 1.5m0-14v14' },
   { href: '/wishlist/', key: 'tab.wishlist', icon: 'M6 3h12v18l-6-5-6 5Z' },
   { href: '/kit/', key: 'tab.kit', icon: 'M8 8V6a4 4 0 0 1 8 0v2m-9 0h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm3 6h4' },
 ];
@@ -24,13 +25,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <style>
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
     background: var(--card); border-top: 2px solid var(--line);
   }
   .tab {
     min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-    border-radius: var(--radius); text-decoration: none; font-size: 13px; font-weight: 700; color: var(--ink);
+    border-radius: var(--radius); text-decoration: none; font-size: 12px; font-weight: 700; color: var(--ink);
   }
   .tab svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   /* Active = filled ink pill, not a colour tint (readable in glare). */

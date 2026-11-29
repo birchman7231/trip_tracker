@@ -5,8 +5,8 @@
 .mkr { display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
 .mkr .shape { width: 32px; height: 32px; display: grid; place-items: center; flex: none; }
 .mkr .shape::before { content: ''; display: block; }
-.mkr-popular .shape::before { width: 24px; height: 24px; border-radius: 50%; background: var(--lacquer); box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
-.mkr-hidden .shape::before { width: 19px; height: 19px; transform: rotate(45deg); background: var(--jade); box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
+.mkr-plan .shape::before { width: 24px; height: 24px; border-radius: 50%; background: var(--lacquer); box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
+.mkr-idea .shape::before { width: 19px; height: 19px; transform: rotate(45deg); background: var(--jade); box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
 .mkr-wishlist .shape::before { width: 20px; height: 26px; background: var(--laterite); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
 .mkr-wishlist.pending .shape { opacity: 0.55; }
 .mkr-hotels .shape { width: 30px; height: 30px; margin: 1px; border-radius: 7px; background: var(--ink); color: var(--on-ink); box-shadow: 0 0 0 2px var(--card); }
@@ -17,9 +17,9 @@
 }
 .mkr-hotels .lbl { background: var(--ink); color: var(--on-ink); }
 .zoom-low .mkr:not(.mkr-hotels) .lbl { display: none; }
-.zoom-low .mkr-popular .shape, .zoom-low .mkr-hidden .shape, .zoom-low .mkr-wishlist .shape { transform: scale(0.7); }
-.zoom-far .mkr-popular, .zoom-far .mkr-hidden, .zoom-far .mkr-wishlist { display: none; }
-.hide-popular .mkr-popular, .hide-hidden .mkr-hidden, .hide-wishlist .mkr-wishlist, .hide-hotels .mkr-hotels { display: none; }
+.zoom-low .mkr-plan .shape, .zoom-low .mkr-idea .shape, .zoom-low .mkr-wishlist .shape { transform: scale(0.7); }
+.zoom-far .mkr-plan, .zoom-far .mkr-idea, .zoom-far .mkr-wishlist { display: none; }
+.hide-plan .mkr-plan, .hide-idea .mkr-idea, .hide-wishlist .mkr-wishlist, .hide-hotels .mkr-hotels { display: none; }
 .me { width: 20px; height: 20px; border-radius: 50%; background: #2f6fdf; border: 3px solid #fff; box-shadow: 0 0 0 10px rgba(47, 111, 223, 0.22); }
 
 /* ---------- top: where + layer chips ---------- */
@@ -39,8 +39,8 @@
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
 .chip[aria-pressed='false'] { color: var(--ink-2); text-decoration: line-through; }
 .chip-mk { display: inline-block; width: 13px; height: 13px; flex: none; }
-.chip-popular .chip-mk, .kind-popular .chip-mk { border-radius: 50%; background: var(--lacquer); box-shadow: 0 0 0 1.5px var(--card); }
-.chip-hidden .chip-mk, .kind-hidden .chip-mk { width: 11px; height: 11px; transform: rotate(45deg); background: var(--jade); box-shadow: 0 0 0 1.5px var(--card); }
+.chip-plan .chip-mk, .kind-plan .chip-mk { border-radius: 50%; background: var(--lacquer); box-shadow: 0 0 0 1.5px var(--card); }
+.chip-idea .chip-mk, .kind-idea .chip-mk { width: 11px; height: 11px; transform: rotate(45deg); background: var(--jade); box-shadow: 0 0 0 1.5px var(--card); }
 .chip-wishlist .chip-mk, .kind-wishlist .chip-mk { width: 11px; height: 14px; background: var(--laterite); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); }
 .chip-hotels .chip-mk, .kind-hotels .chip-mk { border-radius: 3px; background: var(--ink); box-shadow: 0 0 0 2px var(--card); }
 
@@ -73,7 +73,7 @@
 
 /* ---------- sheet ---------- */
 .sheet {
-  position: absolute; left: 0; right: 0; bottom: 90px; z-index: 5; max-height: 55%; overflow-y: auto;
+  position: absolute; left: 0; right: 0; bottom: 90px; z-index: 5; max-height: 68%; overflow-y: auto;
   background: var(--card); border-top: 2px solid var(--line); border-radius: 20px 20px 0 0;
   padding: 16px 20px 18px; box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12);
 }
@@ -90,3 +90,35 @@
 @media (min-width: 900px) {
   .sheet { left: auto; right: 16px; bottom: 100px; width: 380px; border: 2px solid var(--line); border-radius: 20px; }
 }
+
+/* Theme filter: only places with the chosen theme (hotels and wishlist stay), still honouring layers and zoom. */
+.theme-on .mkr-plan, .theme-on .mkr-idea { display: none; }
+.theme-ajalugu:not(.hide-plan):not(.zoom-far) .mkr-plan.th-ajalugu,
+.theme-ajalugu:not(.hide-idea):not(.zoom-far) .mkr-idea.th-ajalugu,
+.theme-usk:not(.hide-plan):not(.zoom-far) .mkr-plan.th-usk,
+.theme-usk:not(.hide-idea):not(.zoom-far) .mkr-idea.th-usk,
+.theme-toit:not(.hide-plan):not(.zoom-far) .mkr-plan.th-toit,
+.theme-toit:not(.hide-idea):not(.zoom-far) .mkr-idea.th-toit,
+.theme-loodus:not(.hide-plan):not(.zoom-far) .mkr-plan.th-loodus,
+.theme-loodus:not(.hide-idea):not(.zoom-far) .mkr-idea.th-loodus,
+.theme-käsitöö:not(.hide-plan):not(.zoom-far) .mkr-plan.th-käsitöö,
+.theme-käsitöö:not(.hide-idea):not(.zoom-far) .mkr-idea.th-käsitöö,
+.theme-eluolu:not(.hide-plan):not(.zoom-far) .mkr-plan.th-eluolu,
+.theme-eluolu:not(.hide-idea):not(.zoom-far) .mkr-idea.th-eluolu,
+.theme-rand:not(.hide-plan):not(.zoom-far) .mkr-plan.th-rand,
+.theme-rand:not(.hide-idea):not(.zoom-far) .mkr-idea.th-rand,
+.theme-õhtu:not(.hide-plan):not(.zoom-far) .mkr-plan.th-õhtu,
+.theme-õhtu:not(.hide-idea):not(.zoom-far) .mkr-idea.th-õhtu { display: flex; }
+.themes { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.themes::-webkit-scrollbar { display: none; }
+.themes button {
+  flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.themes button[aria-pressed='true'] { background: var(--laterite); border-color: var(--laterite); color: #1b1915; }
+.sheet .summary { font-weight: 700; }
+.sheet .note-line { background: var(--fill); border-radius: 10px; padding: 8px 12px; }
+.sheet .events { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.sheet .events a { display: block; padding: 6px 0; border-bottom: 1.5px solid var(--hair); text-decoration: none; }
+.sheet .events b { color: var(--lacquer); margin-right: 6px; }
+.sheet .small { font-size: 13px; }

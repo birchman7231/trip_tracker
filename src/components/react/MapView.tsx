@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Place, Stop, Localized } from '../../data/schema';
+import { THEMES, type Place, type Stop, type Localized, type Theme } from '../../data/schema';
 import { createMap, maplibregl } from '../../lib/mapSetup';
 import { localPins, refresh, PINS_EVENT, type Pin } from '../../lib/pins';
 import { tripNow } from '../../lib/time';
-import { dayNumber, gmapsHref, telHref } from '../../lib/trip';
+import { dayNumber, gmapsHref, telHref, routeCoords } from '../../lib/trip';
 import { Tx, U } from './Tx';
 import './map.css';
 
-type MapStop = Pick<Stop, 'id' | 'name' | 'country' | 'lat' | 'lng'> & { hotel: Pick<Stop['hotel'], 'name' | 'nameLocal' | 'address' | 'phone' | 'lat' | 'lng'> };
-type MapPlace = Pick<Place, 'id' | 'stopId' | 'name' | 'nameLocal' | 'tier' | 'lat' | 'lng' | 'note' | 'bestTime'>;
+type MapStop = Pick<Stop, 'id' | 'name' | 'country' | 'lat' | 'lng' | 'sideTrip'> & { hotel: Pick<Stop['hotel'], 'name' | 'nameLocal' | 'address' | 'phone' | 'lat' | 'lng'> };
+type MapPlace = Pick<Place, 'id' | 'stopId' | 'name' | 'nameLocal' | 'kind' | 'themes' | 'lat' | 'lng' | 'summary' | 'story' | 'look' | 'tip' | 'bestTime' | 'approx'>;
+/** Timeline events that mention a place, for the "on the timeline" links. */
+export type PlaceEvents = Record<string, { id: string; when: string; title: string }[]>;
 interface MapDay {
   date: string;
   stopId: string;
@@ -21,16 +23,17 @@ interface Props {
   stops: MapStop[];
   places: MapPlace[];
   days: MapDay[];
+  events: PlaceEvents;
 }
 
-type Layer = 'popular' | 'hidden' | 'wishlist' | 'hotels';
-const LAYERS: Layer[] = ['popular', 'hidden', 'wishlist', 'hotels'];
+type Layer = 'plan' | 'idea' | 'wishlist' | 'hotels';
+const LAYERS: Layer[] = ['plan', 'idea', 'wishlist', 'hotels'];
 type Selection = { kind: 'place'; place: MapPlace } | { kind: 'hotel'; stop: MapStop } | { kind: 'pin'; pin: WishPin };
 
 const LAYER_KEY = 'tc.mapLayers';
 
 function loadLayers(): Record<Layer, boolean> {
-  const all = { popular: true, hidden: true, wishlist: true, hotels: true };
+  const all = { plan: true, idea: true, wishlist: true, hotels: true };
   try {
     return { ...all, ...JSON.parse(localStorage.getItem(LAYER_KEY) ?? '{}') };
   } catch {
@@ -40,7 +43,7 @@ function loadLayers(): Record<Layer, boolean> {
 
 const SHEET_PAD = { top: 170, bottom: 150, left: 40, right: 40 };
 
-export default function MapView({ startDate, stops, places, days }: Props) {
+export default function MapView({ startDate, stops, places, days, events }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -51,6 +54,7 @@ export default function MapView({ startDate, stops, places, days }: Props) {
   const [activeDay, setActiveDay] = useState<string | null>(null);
   const [today, setToday] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   const stopById = useMemo(() => new Map(stops.map((s) => [s.id, s])), [stops]);
   const placeById = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
@@ -103,7 +107,7 @@ export default function MapView({ startDate, stops, places, days }: Props) {
       map.on('load', () => {
         map!.addSource('route', {
           type: 'geojson',
-          data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: stops.map((s) => [s.lng, s.lat]) } },
+          data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: routeCoords(stops) } },
         });
         map!.addLayer({
           id: 'route',
@@ -124,7 +128,7 @@ export default function MapView({ startDate, stops, places, days }: Props) {
       zoomClass();
 
       for (const p of places) {
-        marker(`mkr-${p.tier}`, p.name, () => {
+        marker(`mkr-${p.kind} ${p.themes.map((t) => `th-${t}`).join(' ')}`, p.name, () => {
           setSel({ kind: 'place', place: p });
           focus(p.lng, p.lat);
         }).setLngLat([p.lng, p.lat]).addTo(map);
@@ -211,7 +215,7 @@ export default function MapView({ startDate, stops, places, days }: Props) {
 
   const active = days.find((d) => d.date === activeDay);
   const activeStop = active && stopById.get(active.stopId);
-  const hidden = LAYERS.filter((l) => !layers[l]).map((l) => `hide-${l}`).join(' ');
+  const hidden = LAYERS.filter((l) => !layers[l]).map((l) => `hide-${l}`).join(' ') + (theme ? ` theme-on theme-${theme}` : '');
 
   return (
     <div ref={wrapRef} className={`mapwrap ${hidden}`}>
@@ -238,6 +242,14 @@ export default function MapView({ startDate, stops, places, days }: Props) {
             </button>
           ))}
         </div>
+        <div className="themes" role="group">
+          <button type="button" aria-pressed={theme === null} onClick={() => setTheme(null)}><U k="theme.all" /></button>
+          {THEMES.map((t) => (
+            <button key={t} type="button" aria-pressed={theme === t} onClick={() => setTheme(theme === t ? null : t)}>
+              <U k={`theme.${t}`} />
+            </button>
+          ))}
+        </div>
       </div>
 
       <button type="button" className={`locate${locating ? ' busy' : ''}`} onClick={locate} aria-label="Minu asukoht / My location">
@@ -258,12 +270,12 @@ export default function MapView({ startDate, stops, places, days }: Props) {
         })}
       </ol>
 
-      {sel && <Sheet sel={sel} onClose={() => setSel(null)} />}
+      {sel && <Sheet sel={sel} events={events} onClose={() => setSel(null)} />}
     </div>
   );
 }
 
-function Sheet({ sel, onClose }: { sel: Selection; onClose: () => void }) {
+function Sheet({ sel, events, onClose }: { sel: Selection; events: PlaceEvents; onClose: () => void }) {
   const lat = sel.kind === 'place' ? sel.place.lat : sel.kind === 'hotel' ? sel.stop.hotel.lat : sel.pin.lat;
   const lng = sel.kind === 'place' ? sel.place.lng : sel.kind === 'hotel' ? sel.stop.hotel.lng : sel.pin.lng;
   return (
@@ -271,11 +283,28 @@ function Sheet({ sel, onClose }: { sel: Selection; onClose: () => void }) {
       <button type="button" className="close" onClick={onClose} aria-label="Sulge / Close">×</button>
       {sel.kind === 'place' && (
         <>
-          <p className={`kind kind-${sel.place.tier}`}><span className="chip-mk" /> <U k={`tier.${sel.place.tier}`} /></p>
+          <p className={`kind kind-${sel.place.kind}`}>
+            <span className="chip-mk" />
+            <span>
+              <U k={`kind.${sel.place.kind}`} /> · {sel.place.themes.map((t, i) => <span key={t}>{i > 0 && ', '}<U k={`theme.${t}`} /></span>)}
+            </span>
+          </p>
           <h2>{sel.place.name}</h2>
           {sel.place.nameLocal && <p className="local">{sel.place.nameLocal}</p>}
-          <p><Tx v={sel.place.note} /></p>
-          <p className="best"><strong><U k="map.bestTime" />:</strong> <Tx v={sel.place.bestTime} /></p>
+          <p className="summary">{sel.place.summary}</p>
+          {sel.place.story.map((para, i) => <p key={i}>{para}</p>)}
+          {sel.place.look && <p className="note-line"><strong><U k="map.look" />:</strong> {sel.place.look}</p>}
+          {sel.place.tip && <p className="note-line"><strong><U k="map.tip" />:</strong> {sel.place.tip}</p>}
+          <p className="best"><strong><U k="map.bestTime" />:</strong> {sel.place.bestTime}</p>
+          {events[sel.place.id]?.length > 0 && (
+            <div className="events">
+              <p className="kind"><U k="map.history" /></p>
+              {events[sel.place.id].map((e) => (
+                <a key={e.id} href={`/lood/ajajoon/#${e.id}`}><b>{e.when}</b> {e.title}</a>
+              ))}
+            </div>
+          )}
+          {sel.place.approx && <p className="small muted"><U k="map.approx" /></p>}
         </>
       )}
       {sel.kind === 'hotel' && (

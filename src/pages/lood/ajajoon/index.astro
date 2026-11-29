@@ -1,0 +1,118 @@
+---
+import Base from '../../../layouts/Base.astro';
+import T from '../../../components/T.astro';
+import { timeline, placeById, chapterById } from '../../../lib/data';
+import { eventWhen } from '../../../lib/timeline';
+
+const events = [...timeline.events].sort((a, b) => a.year - b.year);
+// Era headings go in front of the first event inside each era.
+const eraAt = new Map<string, typeof timeline.eras>();
+for (const era of timeline.eras) {
+  const first = events.find((e) => e.year >= era.from);
+  if (first) eraAt.set(first.id, [...(eraAt.get(first.id) ?? []), era]);
+}
+const fmtYear = (y: number) => (y < 0 ? `${-y} eKr` : String(y));
+---
+<Base title="Ajajoon">
+  <main class="page tl" data-filter="all">
+    <a class="back" href="/lood/">‹ <T k="guide.back" /></a>
+    <h1 class="serif title"><T k="guide.timeline" /></h1>
+    <p class="aside lead"><T k="guide.timelineLead" /></p>
+
+    <div class="bar">
+      <div class="filters" role="group">
+        <button type="button" data-f="all" aria-pressed="true"><T k="guide.all" /></button>
+        <button type="button" data-f="VN" aria-pressed="false"><span class="dot dot-VN" /><T k="guide.vn" /></button>
+        <button type="button" data-f="KH" aria-pressed="false"><span class="dot dot-KH" /><T k="guide.kh" /></button>
+      </div>
+      <span class="now serif" aria-live="polite" data-now>{eventWhen(events[0])}</span>
+    </div>
+
+    <ol class="events">
+      {events.map((e) => (
+        <>
+          {eraAt.get(e.id)?.map((era) => (
+            <li class="era" data-country="both"><span>{era.title}</span> <small>{fmtYear(era.from)}–{fmtYear(era.to)}</small></li>
+          ))}
+          <li class:list={['ev', `ev-${e.country}`]} id={e.id} data-country={e.country} data-when={eventWhen(e)}>
+            <span class:list={['dot', `dot-${e.country}`]} aria-hidden="true" />
+            <div class="ev-body">
+              <p class="when">{eventWhen(e)}</p>
+              <h2>{e.title}</h2>
+              <p>{e.text}</p>
+              {(e.placeIds.length > 0 || e.chapterId) && (
+                <p class="links">
+                  {e.placeIds.map((pid) => <a href={`/map/?place=${pid}`}>◉ {placeById.get(pid)!.name}</a>)}
+                  {e.chapterId && <a href={`/lood/${e.chapterId}/`}>→ {chapterById.get(e.chapterId)!.title}</a>}
+                </p>
+              )}
+            </div>
+          </li>
+        </>
+      ))}
+    </ol>
+  </main>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.tl')!;
+  const buttons = root.querySelectorAll<HTMLButtonElement>('[data-f]');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      root.dataset.filter = b.dataset.f!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }),
+  );
+
+  // Show the year of the event you're reading in the sticky bar.
+  const now = root.querySelector<HTMLElement>('[data-now]')!;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const en of entries) if (en.isIntersecting) now.textContent = (en.target as HTMLElement).dataset.when!;
+    },
+    { rootMargin: '-30% 0px -60% 0px' },
+  );
+  root.querySelectorAll('.ev').forEach((el) => io.observe(el));
+</script>
+
+<style>
+  .back { display: inline-flex; gap: 6px; align-items: center; min-height: var(--tap); font-weight: 800; font-size: 17px; text-decoration: none; }
+  .title { font-size: 44px; }
+  .lead { font-size: 18px; color: var(--ink-2); margin: 6px 0 14px; }
+  .bar {
+    position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin: 0 -20px; padding: 10px 20px; background: var(--paper); border-bottom: 2px solid var(--line);
+  }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px;
+    border: 2px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
+  .now { font-size: 22px; color: var(--lacquer); white-space: nowrap; }
+
+  /* Country markers: Vietnam = lacquer circle, Cambodia = laterite square, both = ink diamond. */
+  .dot { display: inline-block; width: 12px; height: 12px; flex: none; }
+  .dot-VN { border-radius: 50%; background: var(--lacquer); }
+  .dot-KH { border-radius: 2px; background: var(--laterite); }
+  .dot-both { width: 10px; height: 10px; transform: rotate(45deg); background: var(--ink); }
+
+  .events { list-style: none; margin: 0; padding: 12px 0 0; position: relative; }
+  .events::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--hair); }
+  .era { position: relative; margin: 22px 0 10px; padding: 6px 12px; margin-left: 24px; background: var(--ink); color: var(--on-ink); border-radius: 8px; font-weight: 800; }
+  .era small { font-weight: 600; opacity: 0.8; }
+  .ev { position: relative; display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding: 10px 0; scroll-margin-top: 80px; }
+  .ev .dot { margin-top: 8px; position: relative; z-index: 1; box-shadow: 0 0 0 3px var(--paper); }
+  .ev .dot-both { margin-left: 3px; }
+  .ev-body { background: var(--card); border: 1.5px solid var(--hair); border-radius: var(--radius); padding: 10px 14px; }
+  .ev:target .ev-body { border: 2.5px solid var(--lacquer); }
+  .when { margin: 0; font-weight: 800; color: var(--lacquer); font-size: 15px; }
+  .ev-KH .when { color: var(--laterite); }
+  h2 { font-size: 18px; font-weight: 800; margin: 2px 0 4px; line-height: 1.25; }
+  .ev-body p { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px !important; }
+  .links a { font-weight: 700; font-size: 14px; text-decoration: none; color: var(--lacquer); min-height: 32px; display: inline-flex; align-items: center; }
+
+  .tl[data-filter='VN'] [data-country='KH'],
+  .tl[data-filter='KH'] [data-country='VN'] { display: none; }
+</style>

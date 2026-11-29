@@ -34,10 +34,6 @@ const { title, tabs = true, fullscreen = false, banner = true } = Astro.props;
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Reis" />
     <script is:inline>
-      try {
-        var l = localStorage.getItem('tc.lang');
-        if (l === 'et' || l === 'en') { document.documentElement.dataset.lang = l; document.documentElement.lang = l; }
-      } catch (e) {}
       (function () {
         var upd = function () { document.documentElement.classList.toggle('is-offline', !navigator.onLine); };
         upd(); addEventListener('online', upd); addEventListener('offline', upd);

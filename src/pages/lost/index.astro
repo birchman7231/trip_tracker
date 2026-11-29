@@ -7,7 +7,7 @@ import { trip, phrases, emergency } from '../../lib/data';
 import { telHref } from '../../lib/trip';
 const c = emergency.lostContact;
 ---
-<Base title="Olen eksinud · Lost card" tabs={false} banner={false}>
+<Base title="Olen eksinud" tabs={false} banner={false}>
   <main class="sheet-page">
     {trip.stops.map((s) => {
       const lang = s.country === 'KH' ? 'km' : 'vi';

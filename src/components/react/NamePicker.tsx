@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { Traveller } from '../../data/schema';
-import { setLang } from '../../lib/lang';
 import { U } from './Tx';
 import './namepicker.css';
 
@@ -51,10 +50,6 @@ export default function NamePicker({ travellers }: { travellers: Pick<Traveller,
   return (
     <div className="np" role="dialog" aria-modal="true" aria-labelledby="np-title">
       <div className="np-inner">
-        <div className="np-lang">
-          <button type="button" onClick={() => setLang('et')}>ET</button>
-          <button type="button" onClick={() => setLang('en')}>EN</button>
-        </div>
         <p className="label np-kicker"><U k="name.kicker" /></p>
         <h1 id="np-title" className="serif"><U k="name.title" /></h1>
         <p className="np-sub"><U k="name.sub" /></p>

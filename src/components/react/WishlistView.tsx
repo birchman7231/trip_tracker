@@ -78,6 +78,7 @@ export default function WishlistView({ travellers, stops, startDate, endDate }: 
       <p className="muted wl-sum">
         {pins.length} <U k="wish.places" /> · {people} <U k="wish.from" />
       </p>
+      <p className="wl-lead"><U k="wish.lead" /></p>
       {pending > 0 && <span className="pill">{pending} <U k="wish.pending" /></span>}
       <span className="pill offline-pill"><U k="wish.savedCopy" /></span>
 

@@ -1,5 +1,5 @@
 .today-skeleton { min-height: 60vh; }
-.head-label { color: var(--ink-2); margin: 10px 0 8px; padding-right: 120px; }
+.head-label { color: var(--ink-2); margin: 10px 0 8px; }
 .hello { margin: -4px 0 14px; font-weight: 600; }
 .city { font-size: 46px; margin: 4px 0 6px; }
 .sub { margin: 0 0 8px; font-weight: 600; }
@@ -29,8 +29,8 @@
 
 /* Marker shapes match the map: popular = circle, hidden = diamond. */
 .mk { width: 18px; height: 18px; justify-self: center; border: 2.5px solid transparent; }
-.mk-popular { border-radius: 50%; background: var(--lacquer); border-color: var(--lacquer); }
-.mk-hidden { width: 15px; height: 15px; transform: rotate(45deg); background: var(--jade); border-color: var(--jade); }
+.item .mk-idea { width: 15px; height: 15px; border-color: var(--jade); }
+.item .mk-plan { border-color: var(--lacquer); }
 .mk-text { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 
 .info { background: var(--fill); border-radius: var(--radius); padding: 10px 14px; }
@@ -68,3 +68,9 @@
 }
 .route .chip-KH a { background: var(--fill); }
 .route .arrow { font-weight: 800; padding: 0 4px; }
+
+.day-note { margin: 0; padding: 10px 16px 14px; border-top: 1.5px solid var(--hair); color: var(--ink-2); }
+.story-card { display: flex; flex-direction: column; gap: 2px; margin: 14px 0; padding: 14px 16px; text-decoration: none; border-left: 5px solid var(--laterite); }
+.story-card .label { color: var(--laterite); font-size: 12px; }
+.story-card strong { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.story-card .muted { font-size: 15px; }

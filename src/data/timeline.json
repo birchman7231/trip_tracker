@@ -1,0 +1,344 @@
+{
+  "eras": [
+    { "from": -111, "to": 938, "title": "Tuhat aastat Hiina võimu all" },
+    { "from": 802, "to": 1431, "title": "Angkori kuldaeg" },
+    { "from": 1859, "to": 1954, "title": "Prantsuse aeg" },
+    { "from": 1955, "to": 1979, "title": "Sõdade aeg" },
+    { "from": 1986, "to": 2026, "title": "Uus aeg" }
+  ],
+  "events": [
+    {
+      "id": "han",
+      "year": -111,
+      "label": "111 eKr",
+      "country": "VN",
+      "title": "Hiina Hani dünastia vallutab Põhja-Vietnami",
+      "text": "Algab tuhat aastat Hiina võimu. Sellest ajast pärinevad Vietnami kirjatähed, ametnikkond, konfutsiaanlik kord ja pulgad lauas, aga ka visa tahe jääda iseendaks."
+    },
+    {
+      "id": "trung",
+      "year": 40,
+      "label": "40 pKr",
+      "country": "VN",
+      "title": "Õed Trưng tõstavad mässu",
+      "text": "Kaks aadlisoost õde juhivad ülestõusu Hiina võimu vastu ja valitsevad kolm aastat. Nad on tänaseni rahvuskangelased: nende nime kannab tänav peaaegu igas Vietnami linnas."
+    },
+    {
+      "id": "funan",
+      "year": 100,
+      "label": "1.–6. saj",
+      "country": "both",
+      "title": "Funani kuningriik Mekongi deltas",
+      "text": "Deltas õitseb kaubanduslik kuningriik, mille sadamast Óc Eost on leitud Rooma münte ja India ehteid. Funani peetakse khmeeride riigi eelkäijaks: Mekongi delta oli khmeeride maa veel tuhat aastat hiljemgi.",
+      "placeIds": ["ct-khmer-pagoda"],
+      "chapterId": "mekong"
+    },
+    {
+      "id": "jayavarman-ii",
+      "year": 802,
+      "country": "KH",
+      "title": "Jayavarman II kuulutab end jumalkuningaks",
+      "text": "Phnom Kuleni mäel peetud tseremoonia ühendab khmeeride vürstiriigid ja paneb aluse Khmeeri impeeriumile, mis valitseb järgmised 600 aastat suuremat osa Kagu-Aasia mandrist.",
+      "chapterId": "angkor"
+    },
+    {
+      "id": "bakheng",
+      "year": 900,
+      "label": "u 900",
+      "country": "KH",
+      "title": "Esimene pealinn Angkoris",
+      "text": "Kuningas Yasovarman I rajab Yasodharapura linna ja selle keskele künkale Phnom Bakhengi templi. Siit algab Angkor.",
+      "placeIds": ["sr-phnom-bakheng"],
+      "chapterId": "angkor"
+    },
+    {
+      "id": "bach-dang",
+      "year": 938,
+      "country": "VN",
+      "title": "Bạch Đằngi lahing ja iseseisvus",
+      "text": "Ngô Quyền laseb lüüa jõe põhja raudotstega teivad. Mõõna ajal jäävad Hiina sõjalaevad neile otsa ja hävitatakse. Tuhat aastat Hiina võimu on läbi, aga Hiina varju alla jääb Vietnam veel sajanditeks."
+    },
+    {
+      "id": "banteay-srei",
+      "year": 967,
+      "country": "KH",
+      "title": "Pühitsetakse Banteay Srei",
+      "text": "Väike roosa tempel, mille laseb ehitada kuninga nõuandja, mitte kuningas ise. Selle raidkivid on kogu Angkori peenimad.",
+      "placeIds": ["sr-banteay-srei"]
+    },
+    {
+      "id": "angkor-wat",
+      "year": 1113,
+      "label": "1113–1150",
+      "country": "KH",
+      "title": "Angkor Wat",
+      "text": "Suryavarman II laseb ehitada maailma suurima religioosse ehitise, Višnu templi, mis on ka tema hauatempel. Ehitus kestab umbes 30 aastat.",
+      "placeIds": ["sr-angkor-wat"],
+      "chapterId": "angkor-wat"
+    },
+    {
+      "id": "cham",
+      "year": 1177,
+      "country": "KH",
+      "title": "Tšammid rüüstavad Angkori",
+      "text": "Naaberrahva laevastik sõidab Mekongi ja Tonle Sapi kaudu otse pealinna. Lahingut järvel kujutatakse hiljem Bayoni seintel, koos krokodillidega.",
+      "placeIds": ["sr-bayon", "sr-tonle-sap"]
+    },
+    {
+      "id": "jayavarman-vii",
+      "year": 1181,
+      "country": "KH",
+      "title": "Jayavarman VII: Angkor Thom, Bayon, Ta Prohm",
+      "text": "Budistlik kuningas ajab tšammid välja ja ehitab rohkem kui ükski khmeeri kuningas enne teda: uue müüriga pealinna, nägudega Bayoni, ema mälestuseks Ta Prohmi kloostri (1186) ja üle saja haigla.",
+      "placeIds": ["sr-angkor-thom", "sr-bayon", "sr-ta-prohm"],
+      "chapterId": "angkor"
+    },
+    {
+      "id": "zhou",
+      "year": 1296,
+      "country": "KH",
+      "title": "Hiina diplomaat elab aasta Angkoris",
+      "text": "Zhou Daguan kirjutab ainsa säilinud pealtnägija kirjelduse Angkori elust: turud, pidustused, kuninga rongkäigud ja see, kuidas inimesed jões supelsid."
+    },
+    {
+      "id": "ayutthaya",
+      "year": 1431,
+      "country": "KH",
+      "title": "Ayutthaya vallutab Angkori",
+      "text": "Tai kuningriigi rünnakud ja veesüsteemi kokkuvarisemine pikkade põudade järel viivad pealinna lõuna poole. Angkor Watis elavad edasi mungad, aga mets hakkab teisi templeid enda alla võtma.",
+      "chapterId": "angkor"
+    },
+    {
+      "id": "gia-dinh",
+      "year": 1698,
+      "country": "VN",
+      "title": "Rajatakse Gia Định, tulevane Saigon",
+      "text": "Nguyễnite ülem Nguyễn Hữu Cảnh rajab khmeeride Prey Nokori kohale halduskeskuse. Vietnami asunikud liiguvad deltasse ja sajandi lõpuks on see Vietnami oma.",
+      "placeIds": ["ct-khmer-pagoda"],
+      "chapterId": "saigon-nimi"
+    },
+    {
+      "id": "gia-long",
+      "year": 1802,
+      "country": "VN",
+      "title": "Nguyễni dünastia ühendab riigi",
+      "text": "Gia Long ühendab põhja ja lõuna ning 1804. aastal saab riik nimeks Việt Nam. Pealinn on Huế."
+    },
+    {
+      "id": "french-saigon",
+      "year": 1859,
+      "country": "VN",
+      "title": "Prantslased vallutavad Saigoni",
+      "text": "Algab Prantsuse aeg. Saigon saab Kotšiinahiina pealinnaks ja seda ehitatakse ümber Euroopa linna moodi: puiesteed, villad ja kohvikud.",
+      "placeIds": ["sg-notre-dame"],
+      "chapterId": "saigon-nimi"
+    },
+    {
+      "id": "mouhot",
+      "year": 1860,
+      "country": "KH",
+      "title": "Henri Mouhot jõuab Angkorisse",
+      "text": "Prantsuse loodusuurija kirjeldab templeid nii vaimustunult, et Euroopa „avastab“ Angkori. Kohalikud teadsid seda kogu aeg."
+    },
+    {
+      "id": "protectorate",
+      "year": 1863,
+      "country": "KH",
+      "title": "Kambodža saab Prantsuse protektoraadiks",
+      "text": "Kuningas Norodom loodab Prantsusmaa abile Tai ja Vietnami survete vastu. Tulemuseks on 90 aastat Prantsuse võimu."
+    },
+    {
+      "id": "saigon-buildings",
+      "year": 1880,
+      "label": "1880–1891",
+      "country": "VN",
+      "title": "Katedraal ja postkontor",
+      "text": "Saigonis valmivad Prantsusmaalt toodud tellistest katedraal (1880) ja raudtee-jaamasarnane postkontor (1891). Mõlemad on kasutusel tänaseni.",
+      "placeIds": ["sg-notre-dame", "sg-post-office"]
+    },
+    {
+      "id": "indochina",
+      "year": 1887,
+      "country": "both",
+      "title": "Prantsuse Indohiina",
+      "text": "Vietnam ja Kambodža (hiljem ka Laos) ühendatakse üheks koloniaalüksuseks. Sellest ajast pärinevad bánh mì, kohvikultuur ja paljude asjade prantsuse nimed."
+    },
+    {
+      "id": "ben-thanh",
+      "year": 1914,
+      "country": "VN",
+      "title": "Avatakse Bến Thànhi turg",
+      "text": "Kellatorniga turuhoone saab Saigoni sümboliks ja on seda tänaseni.",
+      "placeIds": ["sg-ben-thanh"]
+    },
+    {
+      "id": "hoa-hao",
+      "year": 1939,
+      "country": "VN",
+      "title": "Deltas sünnib Hòa Hảo usk",
+      "text": "Noor prohvet Huỳnh Phú Sổ rajab budismi lihtsa, kodus praktiseeritava vormi. Täna on sellel deltas miljoneid järgijaid.",
+      "chapterId": "usk"
+    },
+    {
+      "id": "independence-1945",
+      "year": 1945,
+      "country": "VN",
+      "title": "Hồ Chí Minh kuulutab välja iseseisvuse",
+      "text": "2. septembril Hà Nộis. Prantslased tulevad tagasi ja algab esimene Indohiina sõda.",
+      "chapterId": "soda"
+    },
+    {
+      "id": "kh-independence",
+      "year": 1953,
+      "country": "KH",
+      "title": "Kambodža iseseisvub",
+      "text": "9. novembril, kuningas Norodom Sihanouki juhtimisel ja ilma sõjata. Sihanouk juhib riiki eri rollides aastakümneid.",
+      "chapterId": "kambodza"
+    },
+    {
+      "id": "geneva",
+      "year": 1954,
+      "country": "VN",
+      "title": "Điện Biên Phủ ja riigi jagamine",
+      "text": "Prantslased saavad lüüa ja Genfi kokkuleppega jagatakse Vietnam 17. laiuskraadil ajutiselt kaheks. Sadu tuhandeid katoliiklasi põgeneb põhjast lõunasse.",
+      "chapterId": "soda"
+    },
+    {
+      "id": "us-troops",
+      "year": 1965,
+      "country": "VN",
+      "title": "USA väed tulevad Vietnami",
+      "text": "Märtsis maabuvad Đà Nẵngis esimesed USA lahinguväed. Sõjas on kõrgeimal hetkel üle poole miljoni USA sõduri. Saigoni lähedal kaevavad sissid Củ Chi tunneleid aina sügavamale.",
+      "placeIds": ["sg-cu-chi", "ht-minh-dam"],
+      "chapterId": "soda"
+    },
+    {
+      "id": "palace",
+      "year": 1966,
+      "country": "VN",
+      "title": "Valmib Iseseisvuse palee",
+      "text": "Arhitekt Ngô Viết Thụ modernistlik palee asendab vana, pommitamises kahjustatud Prantsuse kuberneri palee.",
+      "placeIds": ["sg-independence-palace"]
+    },
+    {
+      "id": "tet-1968",
+      "year": 1968,
+      "country": "VN",
+      "title": "Tếti pealetung",
+      "text": "Uusaasta ajal ründavad põhja väed ja sissid korraga üle saja linna. Sõjaliselt nad kaotavad, aga USA avalik arvamus pöördub sõja vastu.",
+      "chapterId": "soda"
+    },
+    {
+      "id": "khmer-rouge",
+      "year": 1975,
+      "label": "17.04.1975",
+      "country": "KH",
+      "title": "Punased khmeerid võtavad võimu",
+      "text": "Phnom Penh tühjendatakse mõne päevaga. Järgmise nelja aasta jooksul sureb hinnanguliselt 1,5–2 miljonit inimest.",
+      "chapterId": "kambodza"
+    },
+    {
+      "id": "saigon-1975",
+      "year": 1975,
+      "label": "30.04.1975",
+      "country": "VN",
+      "title": "Sõja lõpp Saigonis",
+      "text": "Põhja-Vietnami tank sõidab läbi Iseseisvuse palee värava. 30. aprill on tänaseni Vietnami suurim riigipüha.",
+      "placeIds": ["sg-independence-palace", "sg-war-museum"],
+      "chapterId": "soda"
+    },
+    {
+      "id": "hcmc",
+      "year": 1976,
+      "country": "VN",
+      "title": "Saigonist saab Hồ Chí Minh",
+      "text": "Riik ühendatakse ametlikult ja linn saab uue nime. Kohalikud ütlevad siiani Sài Gòn.",
+      "chapterId": "saigon-nimi"
+    },
+    {
+      "id": "jan-7",
+      "year": 1979,
+      "label": "7.01.1979",
+      "country": "both",
+      "title": "Punaste khmeeride režiim kukub",
+      "text": "Vietnami väed vallutavad Phnom Penhi. Kambodžas on see päev riigipüha. Meie lendame sel kuupäeval koju.",
+      "chapterId": "kambodza"
+    },
+    {
+      "id": "doi-moi",
+      "year": 1986,
+      "country": "VN",
+      "title": "Đổi Mới: uuendus",
+      "text": "Vietnam avab majanduse eraettevõtlusele ja välisinvesteeringutele. Üks maailma vaesemaid riike hakkab kiiresti kasvama, ja Saigonist saab jälle kaubanduslinn.",
+      "placeIds": ["sg-phu-my-hung"],
+      "chapterId": "vn-luhidalt"
+    },
+    {
+      "id": "unesco-angkor",
+      "year": 1992,
+      "country": "KH",
+      "title": "Angkor UNESCO maailmapärandisse",
+      "text": "Aasta hiljem korraldab ÜRO Kambodžas valimised. Rahu toob tagasi turistid ja Siem Reap kasvab külast linnaks.",
+      "placeIds": ["sr-angkor-wat"]
+    },
+    {
+      "id": "christ-vung-tau",
+      "year": 1993,
+      "country": "VN",
+      "title": "Vũng Tàu Kristus valmib",
+      "text": "1974. aastal alustatud 32-meetrine kuju valmib lõpuks pärast sõda ja pausi.",
+      "placeIds": ["ht-vung-tau"]
+    },
+    {
+      "id": "us-relations",
+      "year": 1995,
+      "country": "VN",
+      "title": "Vietnam ja USA taastavad suhted",
+      "text": "Samal aastal ühineb Vietnam ASEAN-iga. Endistest vaenlastest saavad kaubanduspartnerid.",
+      "chapterId": "soda"
+    },
+    {
+      "id": "bridges",
+      "year": 2010,
+      "label": "2000–2010",
+      "country": "VN",
+      "title": "Sillad üle Mekongi",
+      "text": "Mỹ Thuậni sild (2000) ja Cần Thơ sild (2010) ühendavad delta maanteega. Kaup liigub nüüd autodega ja ujuvturud hakkavad kahanema.",
+      "placeIds": ["ct-ninh-kieu", "ct-cai-rang"],
+      "chapterId": "mekong"
+    },
+    {
+      "id": "don-ca",
+      "year": 2013,
+      "country": "VN",
+      "title": "Đờn ca tài tử UNESCO nimekirja",
+      "text": "Mekongi delta amatöörmuusikute traditsioon saab maailma vaimse kultuuripärandi osaks.",
+      "placeIds": ["mk-don-ca-tai-tu"]
+    },
+    {
+      "id": "sai-airport",
+      "year": 2023,
+      "country": "KH",
+      "title": "Siem Reapi uus lennujaam",
+      "text": "Uus rahvusvaheline lennujaam avatakse linnast umbes 50 km kaugusel, et templid oleksid lennukimürast eemal."
+    },
+    {
+      "id": "merger-2025",
+      "year": 2025,
+      "country": "VN",
+      "title": "Provintsid liidetakse",
+      "text": "Vietnam vähendab provintse 63-lt 34-le. Bà Rịa–Vũng Tàu liidetakse Hồ Chí Minhi linnaga, nii et ka Hồ Tràm on nüüd ametlikult „Saigon“.",
+      "placeIds": ["ht-beach"],
+      "chapterId": "saigon-nimi"
+    },
+    {
+      "id": "our-trip",
+      "year": 2026,
+      "label": "16.12.2026",
+      "country": "both",
+      "title": "Meie reis",
+      "text": "Tallinn, Helsingi, Dubai, Saigon. Ja sealt edasi kõik, mis siin lehel on.",
+      "chapterId": "enne-minekut"
+    }
+  ]
+}

@@ -4,8 +4,6 @@
 .b-seg { margin-left: auto; display: flex; background: var(--fill); border-radius: 14px; padding: 4px; }
 .b-seg button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: none; font-weight: 800; font-size: 15px; cursor: pointer; }
 .b-seg button[aria-selected='true'] { background: var(--ink); color: var(--on-ink); }
-.b-lang { display: flex; }
-.b-lang button { min-width: 36px; min-height: 44px; border: 0; background: none; font-weight: 800; font-size: 12px; color: var(--ink-2); cursor: pointer; }
 .b-pick { margin: 8px auto 0; min-height: 44px; max-width: 100%; border: 1.5px solid var(--hair); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 14px var(--font); padding: 0 12px; }
 
 .b-dial-wrap { position: relative; width: min(82vw, 340px); aspect-ratio: 1; margin: 22px auto 10px; }

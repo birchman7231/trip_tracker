@@ -4,8 +4,8 @@ import { trip } from '../lib/data';
 const mini = {
   startDate: trip.startDate,
   endDate: trip.endDate,
-  stops: trip.stops.map(({ id, arrive, depart, lat, lng, name, country, hotel }) => ({
-    id, arrive, depart, lat, lng, name, country,
+  stops: trip.stops.map(({ id, arrive, depart, lat, lng, name, country, sideTrip, hotel }) => ({
+    id, arrive, depart, lat, lng, name, country, sideTrip,
     hotel: { name: hotel.name, lat: hotel.lat, lng: hotel.lng },
   })),
 };

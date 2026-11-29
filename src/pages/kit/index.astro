@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
-import LangToggle from '../../components/LangToggle.astro';
 import StopsData from '../../components/StopsData.astro';
 import { trip, prices, banknotes, phrases, emergency } from '../../lib/data';
 import { telHref } from '../../lib/trip';
@@ -11,9 +10,8 @@ const countries = [
   { code: 'KH' as const, lang: 'km' as const, label: { et: 'Kambodža · $ / ៛', en: 'Cambodia · $ / ៛' } },
 ];
 ---
-<Base title="Abi · Kit">
+<Base title="Abi">
   <main class="page kit" data-country="VN">
-    <div class="corner"><LangToggle /></div>
     <h1 class="serif title"><T k="tab.kit" /></h1>
     <p class="offline-note"><span class="dot" /> <T k="kit.offline" /></p>
 

@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import { guide, timeline, placeById } from '../../lib/data';
+import type { Chapter } from '../../data/schema';
+import { eventWhen } from '../../lib/timeline';
+
+export function getStaticPaths() {
+  return guide.chapters.map((c, i) => ({ params: { chapter: c.id }, props: { chapter: c, next: guide.chapters[(i + 1) % guide.chapters.length] } }));
+}
+interface Props {
+  chapter: Chapter;
+  next: Chapter;
+}
+const { chapter, next } = Astro.props;
+const related = chapter.placeIds.map((id) => placeById.get(id)!);
+const events = timeline.events.filter((e) => e.chapterId === chapter.id).sort((a, b) => a.year - b.year);
+const countryKey = { VN: 'guide.vn', KH: 'guide.kh', both: 'guide.both' } as const;
+---
+<Base title={chapter.title}>
+  <main class="page">
+    <a class="back" href="/lood/">‹ <T k="guide.back" /></a>
+    <header class:list={['head', `c-${chapter.country}`]}>
+      <p class="label kicker"><T k={countryKey[chapter.country]} /></p>
+      <h1 class="serif">{chapter.title}</h1>
+      <p class="aside lead">{chapter.lead}</p>
+    </header>
+
+    <article class="prose">
+      {chapter.sections.map((s) => (
+        <section>
+          {s.heading && <h2>{s.heading}</h2>}
+          {s.text.map((p) => <p>{p}</p>)}
+        </section>
+      ))}
+    </article>
+
+    {events.length > 0 && (
+      <section>
+        <h2 class="h"><T k="guide.onTimeline" /></h2>
+        <ul class="events">
+          {events.map((e) => (
+            <li><a href={`/lood/ajajoon/#${e.id}`}><b>{eventWhen(e)}</b> {e.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section>
+        <h2 class="h"><T k="guide.places" /></h2>
+        <ul class="places">
+          {related.map((p) => (
+            <li>
+              <a href={`/map/?place=${p.id}`}>
+                <span class:list={['mk', `mk-${p.kind}`]} />
+                <span><strong>{p.name}</strong><small>{p.summary}</small></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <a class="next card-strong" href={`/lood/${next.id}/`}>
+      <span class="label"><T k="guide.next" /> ›</span>
+      <strong>{next.title}</strong>
+    </a>
+  </main>
+</Base>
+
+<style>
+  .back { display: inline-flex; gap: 6px; align-items: center; min-height: var(--tap); font-weight: 800; font-size: 17px; text-decoration: none; }
+  .head { border-top: 3px solid var(--lacquer); padding-top: 12px; margin: 6px 0 18px; }
+  .head.c-KH { border-top-color: var(--laterite); }
+  .head.c-both { border-top-color: var(--ink); }
+  .kicker { color: var(--lacquer); margin: 0 0 4px; }
+  .c-KH .kicker { color: var(--laterite); }
+  h1 { font-size: clamp(32px, 9vw, 44px); line-height: 1.08; }
+  .lead { font-size: 19px; color: var(--ink-2); margin: 10px 0 0; }
+  .prose { font-size: 17px; line-height: 1.6; }
+  .prose h2 { font-size: 21px; font-weight: 800; margin: 26px 0 8px; }
+  .prose p { margin: 0 0 14px; max-width: 62ch; }
+  .h { font-size: 20px; font-weight: 800; margin: 26px 0 8px; }
+  .events, .places { list-style: none; padding: 0; margin: 0; }
+  .events a { display: block; padding: 10px 0; border-bottom: 1.5px solid var(--hair); text-decoration: none; font-weight: 600; }
+  .events b { color: var(--lacquer); margin-right: 8px; }
+  .places a { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1.5px solid var(--hair); text-decoration: none; }
+  .places span { display: flex; flex-direction: column; }
+  .places small { color: var(--ink-2); }
+  .mk { width: 16px; height: 16px; margin-top: 3px; }
+  .mk-idea { width: 13px; height: 13px; margin: 5px 0 0 2px; }
+  .next { display: flex; flex-direction: column; gap: 2px; margin-top: 28px; padding: 14px 16px; text-decoration: none; }
+  .next .label { color: var(--lacquer); }
+  .next strong { font-size: 18px; }
+</style>

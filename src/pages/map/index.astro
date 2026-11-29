@@ -1,26 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
-import LangToggle from '../../components/LangToggle.astro';
-import MapView from '../../components/react/MapView';
-import { trip, places } from '../../lib/data';
+import MapView, { type PlaceEvents } from '../../components/react/MapView';
+import { trip, places, timeline } from '../../lib/data';
+import { eventWhen } from '../../lib/timeline';
 
-const stops = trip.stops.map(({ id, name, country, lat, lng, hotel }) => ({
-  id, name, country, lat, lng,
+const stops = trip.stops.map(({ id, name, country, lat, lng, sideTrip, hotel }) => ({
+  id, name, country, lat, lng, sideTrip,
   hotel: { name: hotel.name, nameLocal: hotel.nameLocal, address: hotel.address, phone: hotel.phone, lat: hotel.lat, lng: hotel.lng },
 }));
-const mapPlaces = places.map(({ id, stopId, name, nameLocal, tier, lat, lng, note, bestTime }) => ({ id, stopId, name, nameLocal, tier, lat, lng, note, bestTime }));
-const days = trip.days.map((d) => ({
-  date: d.date, stopId: d.stopId, title: d.title,
-  placeIds: d.items.flatMap((i) => (i.placeId ? [i.placeId] : [])),
+const mapPlaces = places.map(({ id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx }) => ({
+  id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx,
 }));
+// Travel days (in the air) have no place on the map.
+const days = trip.days.flatMap((d) =>
+  d.stopId ? [{ date: d.date, stopId: d.stopId, title: d.title, placeIds: d.items.flatMap((i) => (i.placeId ? [i.placeId] : [])) }] : [],
+);
+const events: PlaceEvents = {};
+for (const e of timeline.events)
+  for (const pid of e.placeIds) (events[pid] ??= []).push({ id: e.id, when: eventWhen(e), title: e.title });
 ---
-<Base title="Kaart · Map" fullscreen>
+<Base title="Kaart" fullscreen>
   <main>
-    <div class="corner map-corner"><LangToggle /></div>
-    <MapView client:only="react" startDate={trip.startDate} stops={stops} places={mapPlaces} days={days} />
+    <MapView client:only="react" startDate={trip.startDate} stops={stops} places={mapPlaces} days={days} events={events} />
   </main>
 </Base>
-
-<style>
-  .map-corner { top: 12px; right: 12px; }
-</style>

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { parseAll, hasPlaceholders } from '../src/data/schema.ts';
 
-const files = ['trip', 'places', 'prices', 'phrases', 'banknotes', 'emergency'] as const;
+const files = ['trip', 'places', 'prices', 'phrases', 'banknotes', 'emergency', 'guide', 'timeline'] as const;
 const raw = Object.fromEntries(
   files.map((f) => {
     const path = `src/data/${f}.json`;

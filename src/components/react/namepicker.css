@@ -1,8 +1,5 @@
 .np { position: fixed; inset: 0; z-index: 100; background: var(--paper); overflow-y: auto; }
 .np-inner { max-width: 520px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom)); }
-.np-lang { align-self: flex-end; display: flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
-.np-lang button { min-width: 48px; min-height: 40px; border: 0; background: var(--card); font-weight: 800; cursor: pointer; }
-html[data-lang='et'] .np-lang button:first-child, html[data-lang='en'] .np-lang button:last-child { background: var(--ink); color: var(--on-ink); }
 .np-kicker { color: var(--lacquer); margin: 24px 0 6px; }
 .np h1 { font-size: 40px; line-height: 1.08; }
 .np-sub { color: var(--ink-2); font-size: 17px; margin: 10px 0 20px; }

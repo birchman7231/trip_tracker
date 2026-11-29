@@ -13,13 +13,16 @@ export function phaseOf(trip: Pick<Trip, 'startDate' | 'endDate'>, date: string)
 export const tripLength = (trip: Pick<Trip, 'startDate' | 'endDate'>) => daysBetween(trip.startDate, trip.endDate) + 1;
 export const dayNumber = (trip: Pick<Trip, 'startDate'>, date: string) => daysBetween(trip.startDate, date) + 1;
 
-/** Where you sleep the night of `date` (none on departure day). */
-export function stopForNight(stops: Stop[], date: string): Stop | undefined {
-  return stops.find((s) => s.arrive <= date && date < s.depart);
+type Stay = Pick<Stop, 'arrive' | 'depart'> & { sideTrip?: boolean };
+
+/** Where you sleep the night of `date` (none on departure day). A side trip wins over its base. */
+export function stopForNight<S extends Stay>(stops: S[], date: string): S | undefined {
+  const here = stops.filter((s) => s.arrive <= date && date < s.depart);
+  return here.find((s) => s.sideTrip) ?? here[0];
 }
 
 /** The stop you are in during `date` (arrival day counts as the new stop). */
-export function stopForDate(stops: Stop[], date: string): Stop | undefined {
+export function stopForDate<S extends Stay>(stops: S[], date: string): S | undefined {
   return stopForNight(stops, date) ?? stops.find((s) => s.depart === date);
 }
 
@@ -67,4 +70,25 @@ export function nearestStop<S extends { lat: number; lng: number }>(stops: S[], 
     if (d < bestD) (best = s), (bestD = d);
   }
   return best;
+}
+
+/** Route line: stops in order; after a side trip, back to its base. */
+export function routeCoords(stops: (Pick<Stop, 'lat' | 'lng'> & { sideTrip?: boolean })[]): [number, number][] {
+  const out: [number, number][] = [];
+  stops.forEach((s, i) => {
+    out.push([s.lng, s.lat]);
+    if (s.sideTrip && i > 0) out.push([stops[i - 1].lng, stops[i - 1].lat]);
+  });
+  return out;
+}
+
+/** Consecutive days grouped by stop (travel days form their own group). */
+export function groupDays<D extends { stopId?: string }>(days: D[]): { stopId?: string; days: D[] }[] {
+  const groups: { stopId?: string; days: D[] }[] = [];
+  for (const d of days) {
+    const last = groups[groups.length - 1];
+    if (last && last.stopId === d.stopId) last.days.push(d);
+    else groups.push({ stopId: d.stopId, days: [d] });
+  }
+  return groups;
 }

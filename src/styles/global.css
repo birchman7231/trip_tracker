@@ -102,3 +102,7 @@ html.is-offline .offline-pill { display: inline-flex; }
 
 body.fullscreen { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 body.fullscreen > main { flex: 1; min-height: 0; position: relative; margin-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+
+/* Place markers everywhere: planned = lacquer circle, idea = jade diamond (shape AND colour). */
+.mk-plan { border-radius: 50%; background: var(--lacquer); border-color: var(--lacquer); }
+.mk-idea { transform: rotate(45deg); background: var(--jade); border-color: var(--jade); }
