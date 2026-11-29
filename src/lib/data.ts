@@ -23,7 +23,19 @@ const raw = {
 
 export const data = parseAll(raw);
 export const { trip, places, prices, phrases, banknotes, emergency, guide, timeline } = data;
-export const showPlaceholderBanner = hasPlaceholders(raw);
+export const hasPlaceholderData = hasPlaceholders(raw);
+
+/** Human-readable list of what is still marked "placeholder" (shown in Abi). */
+export const missingData: string[] = [
+  ...trip.stops.filter((s) => s.hotel.placeholder).map((s) => `Hotelli andmed: ${s.name}`),
+  ...(trip.travellers.some((t) => t.placeholder) ? ['Reisijate nimekiri'] : []),
+  ...(emergency.insurance.placeholder ? ['Reisikindlustus'] : []),
+  ...(emergency.lostContact.placeholder ? ['Kontakt eksimise korral'] : []),
+  ...(emergency.embassies.some((e) => e.placeholder) ? ['Saatkondade kontaktid'] : []),
+  ...(prices.countries.some((c) => c.categories.some((k) => k.items.some((i) => i.placeholder))) ? ['Hinnad (kontrollimata)'] : []),
+  ...(banknotes.countries.some((c) => c.notes.some((n) => n.placeholder)) ? ['Rahatähtede värvid ja eurokurss'] : []),
+  ...(places.some((p) => p.placeholder) ? ['Mõned kohad kaardil'] : []),
+];
 
 export const stopById = new Map(trip.stops.map((s) => [s.id, s]));
 export const placeById = new Map(places.map((p) => [p.id, p]));

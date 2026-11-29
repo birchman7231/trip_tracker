@@ -31,8 +31,8 @@ builds it; a red ✗ in the **Actions** tab means a data error. Click it to see 
 
 - **Language.** The site is Estonian only: write plain strings. (Older fields still
   accept `{ "et": "…", "en": "…" }`; only the Estonian text is shown.)
-- **Placeholder flag.** Every invented entry has `"placeholder": true`. The orange
-  "PLACEHOLDER DATA" banner shows while **any** remain, so delete the flag (or set it
+- **Placeholder flag.** Every invented entry has `"placeholder": true`. The Abi tab
+  lists them under **Veel puudu** (still missing), so delete the flag (or set it
   `false`) as you replace each entry with real data.
 - **Ids** use lowercase letters, digits and dashes: `hoi-an`, `sr-angkor-wat`. Other
   entries refer to them, so rename carefully.

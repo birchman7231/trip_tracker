@@ -18,7 +18,7 @@
   --radius: 14px;
   --radius-lg: 20px;
   --tap: 48px;
-  --tabbar-h: 78px;
+  --tabbar-h: 70px;
   --font: 'Be Vietnam Pro', 'Noto Sans Khmer', system-ui, sans-serif;
   --font-km: 'Noto Sans Khmer', 'Be Vietnam Pro', sans-serif;
   --font-serif: 'Fraunces', Georgia, serif;
@@ -69,7 +69,7 @@ html[data-lang='en'] [data-l='et'] { display: none !important; }
 .page {
   max-width: 720px;
   margin: 0 auto;
-  padding: 20px 20px calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom));
+  padding: 16px 16px calc(var(--tabbar-h) + 32px + env(safe-area-inset-bottom));
 }
 .card { background: var(--card); border: 1.5px solid var(--hair); border-radius: var(--radius); }
 .card-strong { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius-lg); }
@@ -83,7 +83,7 @@ html[data-lang='en'] [data-l='et'] { display: none !important; }
 }
 .btn-primary { background: var(--lacquer); border-color: var(--lacquer); color: var(--lacquer-ink); }
 .btn-ink { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
-.btn-big { min-height: 84px; border-radius: var(--radius-lg); font-size: 19px; }
+.btn-big { min-height: 64px; border-radius: var(--radius-lg); font-size: 18px; }
 
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
@@ -106,3 +106,6 @@ body.fullscreen > main { flex: 1; min-height: 0; position: relative; margin-bott
 /* Place markers everywhere: planned = lacquer circle, idea = jade diamond (shape AND colour). */
 .mk-plan { border-radius: 50%; background: var(--lacquer); border-color: var(--lacquer); }
 .mk-idea { transform: rotate(45deg); background: var(--jade); border-color: var(--jade); }
+
+/* Page titles scale with the screen: 30px on a 320px phone, 44px on larger ones. */
+.title { font-size: clamp(30px, 9.5vw, 44px); }

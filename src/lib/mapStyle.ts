@@ -1,26 +1,71 @@
-// Paper-and-ink basemap for a Protomaps (v4 schema) PMTiles extract.
-import type { StyleSpecification } from 'maplibre-gl';
+// Paper-and-ink basemaps in the app's own colours, for two tile sources:
+// a self-hosted Protomaps (v4 schema) PMTiles extract, or OpenFreeMap (OpenMapTiles schema).
+import type { StyleSpecification, ExpressionSpecification, LineLayerSpecification } from 'maplibre-gl';
 import { MAP } from '../config';
 
+type Palette = typeof LIGHT;
 const LIGHT = {
-  bg: '#f3eadb', green: '#dfe3c6', water: '#a9cfc7', building: '#e6d9c2',
-  road: '#fffaf0', casing: '#d3c3a6', major: '#fffaf0', highway: '#f6d9b5',
-  boundary: '#4b4338', label: '#1b1915', halo: '#f3eadb', minorLabel: '#4b4338',
+  bg: '#efe4cf', // paper, a touch deeper than the cards so they stand out
+  water: '#a3cbc6',
+  waterLabel: '#3e6e6a',
+  forest: '#d2dcb6',
+  grass: '#dce4c3',
+  farm: '#e8e1c2',
+  sand: '#f3e4be',
+  residential: '#e9ddc6',
+  building: '#dfd0b3',
+  buildingLine: '#d0bf9f',
+  minor: '#fffbf2',
+  minorCase: '#d9c8a8',
+  major: '#fff7e8',
+  majorCase: '#d6bc94',
+  motorway: '#f4d4a4',
+  motorwayCase: '#c9a06a',
+  path: '#c4ae89',
+  rail: '#b5a68b',
+  boundary: '#8a7a66',
+  label: '#2b261f',
+  minorLabel: '#5a5044',
+  halo: '#efe4cf',
 };
-const DARK = {
-  bg: '#14120e', green: '#1c2219', water: '#1f3433', building: '#26211a',
-  road: '#3a332a', casing: '#14120e', major: '#4a4135', highway: '#5c4a35',
-  boundary: '#c9bda9', label: '#f5ecdd', halo: '#14120e', minorLabel: '#c9bda9',
+const DARK: Palette = {
+  bg: '#16130f',
+  water: '#1e3b3e',
+  waterLabel: '#7fb3ae',
+  forest: '#1c271c',
+  grass: '#202b1f',
+  farm: '#1f1c16',
+  sand: '#2a2418',
+  residential: '#1c1813',
+  building: '#29231c',
+  buildingLine: '#332b22',
+  minor: '#3a332a',
+  minorCase: '#16130f',
+  major: '#4c4031',
+  majorCase: '#16130f',
+  motorway: '#6a5238',
+  motorwayCase: '#16130f',
+  path: '#4a4136',
+  rail: '#4a4136',
+  boundary: '#a89a86',
+  label: '#ede2cf',
+  minorLabel: '#c9bda9',
+  halo: '#16130f',
 };
+
+const w = (z10: number, z16: number) => ['interpolate', ['exponential', 1.6], ['zoom'], 10, z10, 16, z16] as ExpressionSpecification;
+const roundLine = { 'line-cap': 'round', 'line-join': 'round' } as const;
+
+// ---------- Protomaps (self-hosted PMTiles) ----------
 
 export function protomapsStyle(pmtilesUrl: string, dark: boolean): StyleSpecification {
   const c = dark ? DARK : LIGHT;
-  const kind = (...k: string[]) => ['in', ['get', 'kind'], ['literal', k]] as any;
-  const w = (z10: number, z16: number) => ['interpolate', ['exponential', 1.6], ['zoom'], 10, z10, 16, z16] as any;
+  const kind = (...k: string[]) => ['in', ['get', 'kind'], ['literal', k]] as ExpressionSpecification;
   const font = ['Noto Sans Regular'];
   // MapLibre can't shape Khmer script, so prefer English names; Vietnamese
   // streets usually have no English name and keep their own (Latin) one.
-  const label = ['coalesce', ['get', 'name:en'], ['get', 'name']] as any;
+  const label = ['coalesce', ['get', 'name:en'], ['get', 'name']] as ExpressionSpecification;
+  const src = { source: 'pm' };
   return {
     version: 8,
     glyphs: new URL(MAP.glyphs, location.origin).href.replace(/%7B/g, '{').replace(/%7D/g, '}'),
@@ -29,21 +74,71 @@ export function protomapsStyle(pmtilesUrl: string, dark: boolean): StyleSpecific
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': c.bg } },
-      { id: 'earth', type: 'fill', source: 'pm', 'source-layer': 'earth', paint: { 'fill-color': c.bg } },
-      { id: 'landcover', type: 'fill', source: 'pm', 'source-layer': 'landcover', filter: kind('forest', 'grassland', 'scrub'), paint: { 'fill-color': c.green, 'fill-opacity': 0.6 } },
-      { id: 'landuse', type: 'fill', source: 'pm', 'source-layer': 'landuse', filter: kind('park', 'forest', 'wood', 'nature_reserve', 'garden', 'grass', 'farmland', 'golf_course', 'cemetery'), paint: { 'fill-color': c.green } },
-      { id: 'water', type: 'fill', source: 'pm', 'source-layer': 'water', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': c.water } },
-      { id: 'water-line', type: 'line', source: 'pm', 'source-layer': 'water', filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': c.water, 'line-width': w(1, 4) } },
-      { id: 'buildings', type: 'fill', source: 'pm', 'source-layer': 'buildings', minzoom: 14, paint: { 'fill-color': c.building } },
-      { id: 'boundaries', type: 'line', source: 'pm', 'source-layer': 'boundaries', filter: kind('country'), paint: { 'line-color': c.boundary, 'line-width': 1.5, 'line-dasharray': [3, 2] } },
-      { id: 'road-path', type: 'line', source: 'pm', 'source-layer': 'roads', minzoom: 14, filter: kind('path'), paint: { 'line-color': c.casing, 'line-width': 1.2, 'line-dasharray': [2, 1.5] } },
-      { id: 'road-minor-case', type: 'line', source: 'pm', 'source-layer': 'roads', minzoom: 12, filter: kind('minor_road', 'other'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c.casing, 'line-width': w(1, 9) } },
-      { id: 'road-major-case', type: 'line', source: 'pm', 'source-layer': 'roads', filter: kind('major_road', 'highway'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c.casing, 'line-width': w(2.5, 14) } },
-      { id: 'road-minor', type: 'line', source: 'pm', 'source-layer': 'roads', minzoom: 12, filter: kind('minor_road', 'other'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c.road, 'line-width': w(0.5, 7) } },
-      { id: 'road-major', type: 'line', source: 'pm', 'source-layer': 'roads', filter: kind('major_road'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c.major, 'line-width': w(1.5, 11) } },
-      { id: 'road-highway', type: 'line', source: 'pm', 'source-layer': 'roads', filter: kind('highway'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c.highway, 'line-width': w(2, 12) } },
-      { id: 'road-label', type: 'symbol', source: 'pm', 'source-layer': 'roads', minzoom: 14, filter: kind('major_road', 'minor_road'), layout: { 'symbol-placement': 'line', 'text-field': label, 'text-font': font, 'text-size': 12 }, paint: { 'text-color': c.minorLabel, 'text-halo-color': c.halo, 'text-halo-width': 1.5 } },
-      { id: 'place-label', type: 'symbol', source: 'pm', 'source-layer': 'places', filter: kind('locality', 'neighbourhood', 'macrohood', 'region', 'country'), layout: { 'text-field': label, 'text-font': font, 'text-size': ['match', ['get', 'kind'], 'country', 15, 'locality', 14, 12], 'text-max-width': 8 }, paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 2 } },
+      { id: 'earth', type: 'fill', ...src, 'source-layer': 'earth', paint: { 'fill-color': c.bg } },
+      { id: 'farm', type: 'fill', ...src, 'source-layer': 'landuse', filter: kind('farmland', 'orchard', 'allotments'), paint: { 'fill-color': c.farm } },
+      { id: 'residential', type: 'fill', ...src, 'source-layer': 'landuse', filter: kind('residential', 'neighbourhood'), paint: { 'fill-color': c.residential } },
+      { id: 'forest', type: 'fill', ...src, 'source-layer': 'landcover', filter: kind('forest', 'scrub'), paint: { 'fill-color': c.forest } },
+      { id: 'grass', type: 'fill', ...src, 'source-layer': 'landuse', filter: kind('park', 'forest', 'wood', 'nature_reserve', 'garden', 'grass', 'golf_course', 'cemetery', 'national_park'), paint: { 'fill-color': c.grass } },
+      { id: 'sand', type: 'fill', ...src, 'source-layer': 'landuse', filter: kind('beach', 'sand'), paint: { 'fill-color': c.sand } },
+      { id: 'water', type: 'fill', ...src, 'source-layer': 'water', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': c.water } },
+      { id: 'water-line', type: 'line', ...src, 'source-layer': 'water', filter: ['==', ['geometry-type'], 'LineString'], paint: { 'line-color': c.water, 'line-width': w(1, 4) } },
+      { id: 'buildings', type: 'fill', ...src, 'source-layer': 'buildings', minzoom: 14, paint: { 'fill-color': c.building, 'fill-outline-color': c.buildingLine } },
+      { id: 'boundaries', type: 'line', ...src, 'source-layer': 'boundaries', filter: kind('country'), paint: { 'line-color': c.boundary, 'line-width': 1.5, 'line-dasharray': [3, 2] } },
+      { id: 'road-path', type: 'line', ...src, 'source-layer': 'roads', minzoom: 14, filter: kind('path'), paint: { 'line-color': c.path, 'line-width': 1.2, 'line-dasharray': [2, 1.5] } },
+      { id: 'road-minor-case', type: 'line', ...src, 'source-layer': 'roads', minzoom: 12, filter: kind('minor_road', 'other'), layout: roundLine, paint: { 'line-color': c.minorCase, 'line-width': w(1.5, 10) } },
+      { id: 'road-major-case', type: 'line', ...src, 'source-layer': 'roads', filter: kind('major_road'), layout: roundLine, paint: { 'line-color': c.majorCase, 'line-width': w(2.5, 14) } },
+      { id: 'road-highway-case', type: 'line', ...src, 'source-layer': 'roads', filter: kind('highway'), layout: roundLine, paint: { 'line-color': c.motorwayCase, 'line-width': w(3, 15) } },
+      { id: 'road-minor', type: 'line', ...src, 'source-layer': 'roads', minzoom: 12, filter: kind('minor_road', 'other'), layout: roundLine, paint: { 'line-color': c.minor, 'line-width': w(0.6, 8) } },
+      { id: 'road-major', type: 'line', ...src, 'source-layer': 'roads', filter: kind('major_road'), layout: roundLine, paint: { 'line-color': c.major, 'line-width': w(1.5, 12) } },
+      { id: 'road-highway', type: 'line', ...src, 'source-layer': 'roads', filter: kind('highway'), layout: roundLine, paint: { 'line-color': c.motorway, 'line-width': w(2, 13) } },
+      { id: 'road-label', type: 'symbol', ...src, 'source-layer': 'roads', minzoom: 14, filter: kind('major_road', 'minor_road'), layout: { 'symbol-placement': 'line', 'text-field': label, 'text-font': font, 'text-size': 12 }, paint: { 'text-color': c.minorLabel, 'text-halo-color': c.halo, 'text-halo-width': 1.5 } },
+      { id: 'place-label', type: 'symbol', ...src, 'source-layer': 'places', filter: kind('locality', 'neighbourhood', 'macrohood', 'region', 'country'), layout: { 'text-field': label, 'text-font': font, 'text-size': ['match', ['get', 'kind'], 'country', 15, 'locality', 14, 12], 'text-max-width': 8 }, paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 2 } },
+    ],
+  };
+}
+
+// ---------- OpenFreeMap (OpenMapTiles schema) ----------
+
+export function openMapTilesStyle(dark: boolean): StyleSpecification {
+  const c = dark ? DARK : LIGHT;
+  const cls = (...k: string[]) => ['in', ['get', 'class'], ['literal', k]] as ExpressionSpecification;
+  const line = ['==', ['geometry-type'], 'LineString'] as ExpressionSpecification;
+  // name:latin keeps Vietnamese diacritics and transliterates Khmer (which MapLibre can't shape).
+  const label = ['coalesce', ['get', 'name:latin'], ['get', 'name']] as ExpressionSpecification;
+  const src = { source: 'omt' };
+  const road = (id: string, classes: string[], color: string, width: ExpressionSpecification, minzoom = 0): LineLayerSpecification => ({
+    id, type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom,
+    filter: ['all', line, cls(...classes), ['!=', ['get', 'brunnel'], 'tunnel']],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': color, 'line-width': width },
+  });
+  return {
+    version: 8,
+    glyphs: MAP.fallbackGlyphs,
+    sources: { omt: { type: 'vector', url: MAP.fallbackTiles, attribution: '© OpenStreetMap · OpenFreeMap' } },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': c.bg } },
+      { id: 'residential', type: 'fill', ...src, 'source-layer': 'landuse', filter: cls('residential', 'suburb', 'neighbourhood'), paint: { 'fill-color': c.residential } },
+      { id: 'farm', type: 'fill', ...src, 'source-layer': 'landcover', filter: cls('farmland'), paint: { 'fill-color': c.farm } },
+      { id: 'forest', type: 'fill', ...src, 'source-layer': 'landcover', filter: cls('wood', 'forest'), paint: { 'fill-color': c.forest } },
+      { id: 'grass', type: 'fill', ...src, 'source-layer': 'landcover', filter: cls('grass', 'wetland', 'scrub'), paint: { 'fill-color': c.grass } },
+      { id: 'sand', type: 'fill', ...src, 'source-layer': 'landcover', filter: cls('sand', 'beach'), paint: { 'fill-color': c.sand } },
+      { id: 'park', type: 'fill', ...src, 'source-layer': 'park', paint: { 'fill-color': c.grass, 'fill-opacity': 0.8 } },
+      { id: 'water', type: 'fill', ...src, 'source-layer': 'water', paint: { 'fill-color': c.water } },
+      { id: 'waterway', type: 'line', ...src, 'source-layer': 'waterway', paint: { 'line-color': c.water, 'line-width': w(1, 4) } },
+      { id: 'buildings', type: 'fill', ...src, 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': c.building, 'fill-outline-color': c.buildingLine } },
+      { id: 'boundary', type: 'line', ...src, 'source-layer': 'boundary', filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': c.boundary, 'line-width': 1.5, 'line-dasharray': [3, 2] } },
+      { id: 'path', type: 'line', ...src, 'source-layer': 'transportation', minzoom: 14, filter: ['all', line, cls('path', 'track')], paint: { 'line-color': c.path, 'line-width': 1.2, 'line-dasharray': [2, 1.5] } },
+      { id: 'rail', type: 'line', ...src, 'source-layer': 'transportation', minzoom: 11, filter: ['all', line, cls('rail', 'transit')], paint: { 'line-color': c.rail, 'line-width': 1.5, 'line-dasharray': [3, 3] } },
+      road('minor-case', ['minor', 'service', 'tertiary'], c.minorCase, w(1.5, 10), 12),
+      road('major-case', ['primary', 'secondary', 'trunk'], c.majorCase, w(2.5, 14)),
+      road('motorway-case', ['motorway'], c.motorwayCase, w(3, 15)),
+      road('minor', ['minor', 'service', 'tertiary'], c.minor, w(0.6, 8), 12),
+      road('major', ['primary', 'secondary', 'trunk'], c.major, w(1.5, 12)),
+      road('motorway', ['motorway'], c.motorway, w(2, 13)),
+      { id: 'water-label', type: 'symbol', ...src, 'source-layer': 'water_name', layout: { 'text-field': label, 'text-font': ['Noto Sans Italic'], 'text-size': 13, 'text-max-width': 8 }, paint: { 'text-color': c.waterLabel, 'text-halo-color': c.halo, 'text-halo-width': 1.5 } },
+      { id: 'road-label', type: 'symbol', ...src, 'source-layer': 'transportation_name', minzoom: 14, layout: { 'symbol-placement': 'line', 'text-field': label, 'text-font': ['Noto Sans Regular'], 'text-size': 12 }, paint: { 'text-color': c.minorLabel, 'text-halo-color': c.halo, 'text-halo-width': 1.5 } },
+      { id: 'place-label', type: 'symbol', ...src, 'source-layer': 'place', filter: cls('country', 'state', 'city', 'town', 'village', 'suburb'), layout: { 'text-field': label, 'text-font': ['match', ['get', 'class'], ['country', 'city'], ['literal', ['Noto Sans Bold']], ['literal', ['Noto Sans Regular']]], 'text-size': ['match', ['get', 'class'], 'country', 15, 'city', 15, 'town', 13, 12], 'text-max-width': 8 }, paint: { 'text-color': c.label, 'text-halo-color': c.halo, 'text-halo-width': 2 } },
     ],
   };
 }
@@ -53,19 +148,26 @@ export function blankStyle(dark: boolean): StyleSpecification {
   return { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': (dark ? DARK : LIGHT).bg } }] };
 }
 
-/** Pick the best available style: own PMTiles → OpenFreeMap → blank. */
-export async function resolveStyle(dark: boolean): Promise<StyleSpecification | string> {
+/** Is the self-hosted PMTiles file there? Reads only its first bytes. */
+export async function hasOwnTiles(): Promise<boolean> {
   try {
     const r = await fetch(MAP.pmtiles, { headers: { Range: 'bytes=0-6' }, credentials: 'same-origin' });
     // Read only the first chunk, in case a server ignores Range and sends the whole file.
     const reader = r.body?.getReader();
     const first = reader && (await reader.read()).value;
     reader?.cancel().catch(() => {});
-    if (r.ok && first && new TextDecoder().decode(first.slice(0, 7)) === 'PMTiles') return protomapsStyle(MAP.pmtiles, dark);
-  } catch {}
+    return r.ok && !!first && new TextDecoder().decode(first.slice(0, 7)) === 'PMTiles';
+  } catch {
+    return false;
+  }
+}
+
+/** Pick the best available style: own PMTiles → OpenFreeMap (cached offline by the service worker) → blank. */
+export async function resolveStyle(dark: boolean): Promise<StyleSpecification> {
+  if (await hasOwnTiles()) return protomapsStyle(MAP.pmtiles, dark);
   try {
-    const r = await fetch(MAP.fallbackStyle);
-    if (r.ok) return await r.json();
+    const r = await fetch(MAP.fallbackTiles);
+    if (r.ok) return openMapTilesStyle(dark);
   } catch {}
   return blankStyle(dark);
 }

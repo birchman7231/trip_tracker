@@ -23,18 +23,19 @@
 .me { width: 20px; height: 20px; border-radius: 50%; background: #2f6fdf; border: 3px solid #fff; box-shadow: 0 0 0 10px rgba(47, 111, 223, 0.22); }
 
 /* ---------- top: where + layer chips ---------- */
-.map-top { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 3; pointer-events: none; }
+.map-top { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 3; pointer-events: none; }
 .map-top > * { pointer-events: auto; }
 .where {
-  display: inline-flex; flex-direction: column; max-width: calc(100% - 120px);
-  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 8px 14px; font-size: 17px;
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 6px 12px; font-size: 15px;
 }
-.where .pill { margin-top: 4px; align-self: flex-start; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.where strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chips { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
 .chip {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px;
   border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--ink);
-  font-weight: 800; font-size: 14px; cursor: pointer;
+  font-weight: 800; font-size: 13px; cursor: pointer;
 }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--on-ink); }
 .chip[aria-pressed='false'] { color: var(--ink-2); text-decoration: line-through; }
@@ -46,8 +47,8 @@
 
 /* ---------- locate ---------- */
 .locate {
-  position: absolute; right: 14px; bottom: 104px; z-index: 3;
-  width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--ink);
+  position: absolute; right: 12px; bottom: 88px; z-index: 3;
+  width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--ink);
   display: grid; place-items: center; cursor: pointer;
 }
 .locate.busy svg { animation: spin 1.2s linear infinite; }
@@ -56,16 +57,16 @@
 /* ---------- day strip ---------- */
 .strip {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; margin: 0; list-style: none;
-  display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; scrollbar-width: none;
+  display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; scrollbar-width: none;
   background: var(--card); border-top: 2px solid var(--line);
 }
 .strip::-webkit-scrollbar { display: none; }
 .dayb {
-  min-width: 64px; height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 54px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   border: 1.5px solid var(--hair); border-radius: 12px; background: var(--card); cursor: pointer; padding: 0 6px;
 }
-.dnum { font-size: 22px; font-weight: 800; line-height: 1.05; }
-.dstop { font-size: 11px; font-weight: 800; text-transform: uppercase; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dnum { font-size: 19px; font-weight: 800; line-height: 1.05; }
+.dstop { font-size: 10px; font-weight: 800; text-transform: uppercase; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dayb.past { opacity: 0.55; }
 .dayb.active { border: 2.5px solid var(--line); }
 .dayb.today { background: var(--lacquer); border-color: var(--lacquer); color: var(--lacquer-ink); opacity: 1; }
@@ -73,11 +74,11 @@
 
 /* ---------- sheet ---------- */
 .sheet {
-  position: absolute; left: 0; right: 0; bottom: 90px; z-index: 5; max-height: 68%; overflow-y: auto;
+  position: absolute; left: 0; right: 0; bottom: 74px; z-index: 5; max-height: 70%; overflow-y: auto;
   background: var(--card); border-top: 2px solid var(--line); border-radius: 20px 20px 0 0;
-  padding: 16px 20px 18px; box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12);
+  padding: 14px 16px 16px; box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12);
 }
-.sheet h2 { font-size: 24px; font-weight: 800; margin: 2px 48px 4px 0; }
+.sheet h2 { font-size: 22px; font-weight: 800; margin: 2px 48px 4px 0; }
 .sheet p { margin: 6px 0; }
 .sheet .kind { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
 .sheet .local { color: var(--ink-2); font-weight: 600; margin-top: 0; }
@@ -86,7 +87,7 @@
 .sheet-actions .btn { flex: 1 1 auto; font-size: 16px; }
 
 .maplibregl-ctrl-attrib { font-size: 10px; }
-.mapwrap .maplibregl-ctrl-bottom-right { bottom: 92px; }
+.mapwrap .maplibregl-ctrl-bottom-right { bottom: 76px; }
 @media (min-width: 900px) {
   .sheet { left: auto; right: 16px; bottom: 100px; width: 380px; border: 2px solid var(--line); border-radius: 20px; }
 }
@@ -109,11 +110,11 @@
 .theme-rand:not(.hide-idea):not(.zoom-far) .mkr-idea.th-rand,
 .theme-õhtu:not(.hide-plan):not(.zoom-far) .mkr-plan.th-õhtu,
 .theme-õhtu:not(.hide-idea):not(.zoom-far) .mkr-idea.th-õhtu { display: flex; }
-.themes { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.themes { display: flex; gap: 6px; margin-top: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .themes::-webkit-scrollbar { display: none; }
 .themes button {
-  flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line);
-  background: var(--card); color: var(--ink); font-weight: 700; font-size: 13px; cursor: pointer;
+  flex: none; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink); font-weight: 700; font-size: 12.5px; cursor: pointer;
 }
 .themes button[aria-pressed='true'] { background: var(--laterite); border-color: var(--laterite); color: #1b1915; }
 .sheet .summary { font-weight: 700; }

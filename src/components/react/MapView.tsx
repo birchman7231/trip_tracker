@@ -105,6 +105,8 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
       mapRef.current = map;
 
       map.on('load', () => {
+        // Keep the attribution folded into its (i) button so it doesn't cover the controls.
+        mapEl.current?.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
         map!.addSource('route', {
           type: 'geojson',
           data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: routeCoords(stops) } },
@@ -151,8 +153,6 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
       if (place) {
         setSel({ kind: 'place', place });
         map.jumpTo({ center: [place.lng, place.lat], zoom: 15 });
-        const day = days.find((d) => d.placeIds.includes(place.id));
-        if (day) setActiveDay(day.date);
       } else if (pinParam) {
         const pin = (await localPins()).find((p) => p.id === pinParam);
         if (pin) {

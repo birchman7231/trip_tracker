@@ -137,7 +137,7 @@ const [outDate, outTime] = h.checkOut.split('T');
   .back { display: inline-flex; gap: 6px; align-items: center; min-height: var(--tap); font-weight: 800; font-size: 17px; text-decoration: none; }
   .head { border-top: 3px solid var(--line); border-bottom: 1.5px solid var(--line); padding: 12px 0 14px; margin: 8px 0 16px; }
   .kicker { color: var(--lacquer); margin: 0 0 4px; }
-  h1 { font-size: 44px; }
+  h1 { font-size: clamp(32px, 10vw, 44px); }
   .local { margin: 4px 0 0; font-size: 18px; font-weight: 700; color: var(--ink-2); }
   .blurb { margin: 6px 0 0; font-size: 17px; color: var(--ink-2); }
   .hotel { padding: 14px; }

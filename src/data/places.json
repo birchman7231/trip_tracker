@@ -466,11 +466,12 @@
     {
       "id": "ht-beach",
       "stopId": "ho-tram",
-      "name": "Hồ Trámi rand",
+      "name": "Hồ Tràmi rand",
       "kind": "idea",
       "themes": ["rand", "loodus"],
-      "lat": 10.487,
-      "lng": 107.43,
+      "lat": 10.4702,
+      "lng": 107.4372,
+      "approx": true,
       "summary": "Kilomeetreid liiva, männid ja lained otse villa ees.",
       "story": [
         "Rand on pikk ja enamasti vaikne, sest suur osa sellest kuulub kuurortidele. Hommikuti tulevad kalurid oma ümarate korvpaatidega (thúng chai) kaldale, ja päeval on rannas rohkem tuult kui inimesi.",
@@ -491,7 +492,7 @@
       "lng": 107.553,
       "summary": "Geotermilised allikad metsas, kus vesi tuleb maapinnale kuni 80-kraadisena.",
       "story": [
-        "Umbes 20 km Hồ Trámist kirdes tuleb maa seest kuuma mineraalvett. Allikate ümber on spaa ja basseinid erineva temperatuuriga vee ja mudavannidega.",
+        "Umbes 20 km Hồ Tràmist kirdes tuleb maa seest kuuma mineraalvett. Allikate ümber on spaa ja basseinid erineva temperatuuriga vee ja mudavannidega.",
         "Kõige kuumemates allikates keedetakse mune: ostad korvikese mune, lased need vette ja mõne minuti pärast on need valmis. Seda teevad ka kohalikud ja see on kogu koha kõige lõbusam asi."
       ],
       "look": "Aur, mis tõuseb metsast ka palava päeva keskel.",

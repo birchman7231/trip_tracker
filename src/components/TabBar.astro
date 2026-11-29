@@ -16,7 +16,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <nav class="tabbar" aria-label="Tabs">
   {tabs.map((tab) => (
     <a href={tab.href} class:list={['tab', { active: isActive(tab.href) }]} aria-current={isActive(tab.href) ? 'page' : undefined}>
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d={tab.icon} /></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={tab.icon} /></svg>
       <span><T k={tab.key} /></span>
     </a>
   ))}
@@ -26,11 +26,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
     display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
-    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     background: var(--card); border-top: 2px solid var(--line);
   }
   .tab {
-    min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     border-radius: var(--radius); text-decoration: none; font-size: 12px; font-weight: 700; color: var(--ink);
   }
   .tab svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

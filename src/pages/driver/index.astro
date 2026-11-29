@@ -6,7 +6,7 @@ import StopsData from '../../components/StopsData.astro';
 import { trip, phrases } from '../../lib/data';
 import { telHref } from '../../lib/trip';
 ---
-<Base title="Näita juhile" tabs={false} banner={false}>
+<Base title="Näita juhile" tabs={false}>
   <main class="sheet-page">
     <CardChrome instruction="card.show" />
     {trip.stops.map((s) => {

@@ -150,7 +150,7 @@
       "blurb": "Delta suurim linn ja kuulsaim ujuvturg. Varane äratus on seda väärt.",
       "story": [
         "Cần Thơ on Mekongi delta keskus: ülikool, haiglad, lennujaam ja pikk jõeäärne promenaad. Linnas elab ka palju khmeere, sest enne Vietnami võimu oli see kõik Khmeeri riigi ala. Seda on näha nende budistlikest templitest, mis meenutavad pigem Kambodžat kui Vietnami.",
-        "Kõige parem vaade linnale on vee pealt. Ööbime jõe ääres ja kell kuus hommikul läheme paadiga Cái Răngi ujuvturule. Turg algab enne päikesetõusu ja hõreneb kella üheksaks, nii et uni tuleb jätta bussisõiduks Hồ Trámi."
+        "Kõige parem vaade linnale on vee pealt. Ööbime jõe ääres ja kell kuus hommikul läheme paadiga Cái Răngi ujuvturule. Turg algab enne päikesetõusu ja hõreneb kella üheksaks, nii et uni tuleb jätta bussisõiduks Hồ Tràmi."
       ],
       "chapters": [
         "mekong",
@@ -185,8 +185,8 @@
       "name": "Hồ Tràm",
       "nameLocal": "Hồ Tràm",
       "country": "VN",
-      "lat": 10.488,
-      "lng": 107.428,
+      "lat": 10.473,
+      "lng": 107.435,
       "bbox": [
         107.33,
         10.42,
@@ -227,8 +227,8 @@
         "address": "Ho Tram hamlet, Phuoc Thuan, Xuyen Moc, Ba Ria – Vung Tau",
         "addressLocal": "Khu nghỉ dưỡng Sanctuary Hồ Tràm, ấp Hồ Tràm, xã Phước Thuận, huyện Xuyên Mộc, Bà Rịa – Vũng Tàu",
         "phone": "+84 [number]",
-        "lat": 10.488,
-        "lng": 107.428,
+        "lat": 10.4712,
+        "lng": 107.44,
         "checkIn": "2026-12-21T15:00",
         "checkOut": "2027-01-07T12:00",
         "hint": "Sanctuary Hồ Tràm, villa nr [ ]",
@@ -448,7 +448,7 @@
         },
         {
           "time": "10:00",
-          "text": "Umbes 6 tundi sõitu Hồ Trámi"
+          "text": "Umbes 6 tundi sõitu Hồ Tràmi"
         },
         {
           "time": "16:30",
@@ -686,7 +686,7 @@
       "mode": "car",
       "fromStopId": "can-tho",
       "toStopId": "ho-tram",
-      "detail": "Eraauto Hồ Trámi, umbes 6 h"
+      "detail": "Eraauto Hồ Tràmi, umbes 6 h"
     },
     {
       "id": "flight-siem-reap",

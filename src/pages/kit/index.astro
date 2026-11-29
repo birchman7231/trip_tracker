@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
 import StopsData from '../../components/StopsData.astro';
-import { trip, prices, banknotes, phrases, emergency } from '../../lib/data';
+import { trip, prices, banknotes, phrases, emergency, missingData } from '../../lib/data';
 import { telHref } from '../../lib/trip';
 
 const countries = [
@@ -146,6 +146,14 @@ const countries = [
 
     <p class="tip"><T k="kit.tip" /></p>
 
+    {missingData.length > 0 && (
+      <section class="missing">
+        <h2 class="h3"><T k="kit.missing" /></h2>
+        <ul>{missingData.map((m) => <li>{m}</li>)}</ul>
+        <p class="small muted"><T k="kit.missingNote" /></p>
+      </section>
+    )}
+
     <dialog id="big" class="big-dialog">
       <form method="dialog"><button class="big-close" aria-label="Sulge / Close">×</button></form>
       <p class="big-text" />
@@ -200,16 +208,15 @@ const countries = [
 </script>
 
 <style>
-  .title { font-size: 44px; margin-top: 6px; }
   .offline-note { display: flex; align-items: center; gap: 6px; margin: 4px 0 16px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
   .dot { width: 8px; height: 8px; border-radius: 50%; border: 2px solid currentColor; }
   .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .quick .btn { min-height: 76px; border-radius: var(--radius-lg); justify-content: flex-start; padding: 0 18px; text-align: left; line-height: 1.15; }
+  .quick .btn { min-height: 62px; border-radius: var(--radius-lg); justify-content: flex-start; padding: 0 18px; text-align: left; line-height: 1.15; }
   .ic { font-size: 22px; }
   .me { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; margin: 14px 0; }
   .me .btn { min-height: 44px; font-size: 15px; padding: 0 14px; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--fill); border-radius: var(--radius); padding: 4px; margin: 14px 0; }
-  .seg button { min-height: 48px; border: 0; border-radius: 10px; background: none; font-weight: 800; cursor: pointer; }
+  .seg button { min-height: 48px; padding: 0 6px; border: 0; border-radius: 10px; background: none; font-weight: 800; font-size: clamp(13px, 3.8vw, 16px); white-space: nowrap; cursor: pointer; }
   .seg button[aria-selected='true'] { background: var(--ink); color: var(--on-ink); }
   .kit[data-country='VN'] [data-only='KH'], .kit[data-country='KH'] [data-only='VN'] { display: none; }
 
@@ -262,6 +269,9 @@ const countries = [
   .line b { white-space: nowrap; }
   .emb { padding: 6px 0 10px; border-bottom: 1.5px solid var(--hair); }
   .emb p { margin: 2px 0; }
+  .missing { margin-top: 18px; padding: 10px 14px; border: 1.5px dashed var(--laterite); border-radius: var(--radius); }
+  .missing .h3 { margin: 0 0 4px; }
+  .missing ul { margin: 0 0 6px; padding-left: 18px; }
   .tip { margin: 24px 0 0; padding: 12px 14px; border: 1.5px dashed var(--hair); border-radius: var(--radius); font-weight: 600; }
 
   .big-dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #fff; color: #000; }

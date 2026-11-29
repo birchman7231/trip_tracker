@@ -21,4 +21,4 @@ try {
   console.error((e as Error).message);
   process.exit(1);
 }
-console.log(`Data OK.${hasPlaceholders(raw) ? ' (Placeholder entries remain — the banner will show.)' : ''}`);
+console.log(`Data OK.${hasPlaceholders(raw) ? ' (Placeholder entries remain — listed in Abi → Veel puudu.)' : ''}`);

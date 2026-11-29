@@ -22,7 +22,7 @@ const phone = z.string().regex(/^\+?[0-9 ()\-\[\]a-zA-Z.]+$/, 'phone: digits, sp
 const country = z.enum(['VN', 'KH']);
 /** Paragraphs of prose. */
 const paragraphs = z.array(z.string().min(1)).min(1);
-/** Mark every made-up entry; the UI shows a banner while any remain. */
+/** Mark every made-up entry; the Abi tab lists what is still missing. */
 const placeholder = z.boolean().optional();
 
 // ---------- trip.json ----------
