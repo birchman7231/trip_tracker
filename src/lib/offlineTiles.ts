@@ -3,10 +3,10 @@
 // public/sw-tiles.js), otherwise OpenFreeMap's tiles (cached by Workbox).
 import { PMTiles } from 'pmtiles';
 import { MAP } from '../config';
-import { hasOwnTiles } from './mapStyle';
+import { hasOwnTiles, hasRelay } from './mapStyle';
 
 type BBox = [number, number, number, number];
-export type TileSource = 'own' | 'openfreemap';
+export type TileSource = 'own' | 'relay' | 'openfreemap';
 
 const lon2x = (lng: number, z: number) => Math.floor(((lng + 180) / 360) * 2 ** z);
 const lat2y = (lat: number, z: number) => {
@@ -31,9 +31,10 @@ export function planFor(bbox: BBox, source: TileSource = 'own') {
   return { tiles, estimateMb: Math.round((tiles.length * MAP.avgTileKb) / 1024) };
 }
 
-/** Which tiles can be saved: own file, OpenFreeMap, or none reachable. */
+/** Which tiles can be saved: own file, OpenFreeMap via our server or direct, or none reachable. */
 export async function tileSource(): Promise<TileSource | null> {
   if (await hasOwnTiles()) return 'own';
+  if (await hasRelay()) return 'relay';
   try {
     if ((await fetch(MAP.fallbackTiles)).ok) return 'openfreemap';
   } catch {}
@@ -49,12 +50,13 @@ export async function saveTiles(bbox: BBox, source: TileSource, onProgress: (don
     const pm = new PMTiles(new URL(MAP.pmtiles, location.origin).href);
     get = (z, x, y) => pm.getZxy(z, x, y);
   } else {
-    const template: string = (await (await fetch(MAP.fallbackTiles)).json()).tiles[0];
+    const template: string =
+      source === 'relay' ? `${MAP.relay}?z={z}&x={x}&y={y}` : (await (await fetch(MAP.fallbackTiles)).json()).tiles[0];
     get = async (z, x, y) => {
       const r = await fetch(template.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y)));
       if (!r.ok && r.status !== 204 && r.status !== 404) throw new Error(String(r.status));
     };
-    glyphs = MAP.fallbackGlyphs;
+    glyphs = source === 'relay' ? `${MAP.relay}?font={fontstack}&range={range}` : MAP.fallbackGlyphs;
   }
   let next = 0, done = 0, failed = 0;
   const worker = async () => {

@@ -102,7 +102,19 @@ If Plesk pulls `main` into a folder such as `/var/www/vhosts/<domain>/kaifu.ee` 
 `npm ci && npm run build`, zip the **contents** of `dist/`, Plesk File Manager →
 `httpdocs` → Upload → Extract.
 
-## 4. Map tiles (once, and again only if you want fresher maps)
+## 4. Map tiles
+
+**Nothing to do by default.** The map uses OpenFreeMap tiles through the site's own
+relay, `api/tiles.php`. The server fetches each tile once and keeps it in
+`private/tile-cache/` (capped at 500 MB in `api/pins.config.php`), and phones only ever
+talk to kaifu.ee. Some phones and networks can't reach tiles.openfreemap.org directly,
+which is why the relay exists. Check it with `https://kaifu.ee/api/tiles.php?probe=1`:
+it should show `{"ok":true}`. If it doesn't, the server can't make outgoing HTTPS requests
+(ask your host), and the map then tries OpenFreeMap directly.
+`https://kaifu.ee/map/?debug` shows which source a phone is using.
+
+**Optional: your own extract** (only if you want a fully self-hosted map, e.g. if
+OpenFreeMap ever goes away). Once uploaded, it takes priority over the relay:
 
 1. Install the `pmtiles` CLI: download from <https://github.com/protomaps/go-pmtiles/releases>.
 2. Run `scripts/extract-tiles.sh` (optionally `scripts/extract-tiles.sh 20261020 14`).
