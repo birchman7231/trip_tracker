@@ -4,7 +4,9 @@ export const MAP = {
   pmtiles: '/tiles/vietnam-cambodia.pmtiles',
   /** Self-hosted label fonts for the PMTiles style. */
   glyphs: '/tiles/glyphs/{fontstack}/{range}.pbf',
-  /** OpenFreeMap, used (in our own colours) when the PMTiles file isn't on the server. */
+  /** Tile relay on our own server (public/api/tiles.php): OpenFreeMap tiles via kaifu.ee. */
+  relay: '/api/tiles.php',
+  /** OpenFreeMap direct, used (in our own colours) when neither own tiles nor the relay are available, e.g. local development. */
   fallbackTiles: 'https://tiles.openfreemap.org/planet',
   fallbackGlyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
   /** Highest zoom in the extract; the map overzooms beyond it. */

@@ -99,7 +99,10 @@ export function protomapsStyle(pmtilesUrl: string, dark: boolean): StyleSpecific
 
 // ---------- OpenFreeMap (OpenMapTiles schema) ----------
 
-export function openMapTilesStyle(dark: boolean): StyleSpecification {
+/** Through our own server (relay) or straight from OpenFreeMap (direct). */
+export type OmtVia = 'relay' | 'direct';
+
+export function openMapTilesStyle(dark: boolean, via: OmtVia = 'direct'): StyleSpecification {
   const c = dark ? DARK : LIGHT;
   const cls = (...k: string[]) => ['in', ['get', 'class'], ['literal', k]] as ExpressionSpecification;
   const line = ['==', ['geometry-type'], 'LineString'] as ExpressionSpecification;
@@ -114,8 +117,13 @@ export function openMapTilesStyle(dark: boolean): StyleSpecification {
   });
   return {
     version: 8,
-    glyphs: MAP.fallbackGlyphs,
-    sources: { omt: { type: 'vector', url: MAP.fallbackTiles, attribution: '© OpenStreetMap · OpenFreeMap' } },
+    glyphs: via === 'relay' ? `${location.origin}${MAP.relay}?font={fontstack}&range={range}` : MAP.fallbackGlyphs,
+    sources: {
+      omt:
+        via === 'relay'
+          ? { type: 'vector', tiles: [`${location.origin}${MAP.relay}?z={z}&x={x}&y={y}`], minzoom: 0, maxzoom: 14, attribution: '© OpenStreetMap · OpenFreeMap' }
+          : { type: 'vector', url: MAP.fallbackTiles, attribution: '© OpenStreetMap · OpenFreeMap' },
+    },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': c.bg } },
       { id: 'residential', type: 'fill', ...src, 'source-layer': 'landuse', filter: cls('residential', 'suburb', 'neighbourhood'), paint: { 'fill-color': c.residential } },
@@ -150,7 +158,7 @@ export function blankStyle(dark: boolean): StyleSpecification {
 
 /** What happened while picking the base map; shown by /map/?debug. */
 // `tiles` = base-map features drawn on screen at the last check.
-export const mapDiag: { own?: string; openfreemap?: string; style?: 'own' | 'openfreemap' | 'blank'; tiles: number; errors: string[] } = {
+export const mapDiag: { own?: string; relay?: string; openfreemap?: string; style?: 'own' | 'relay' | 'openfreemap' | 'blank'; tiles: number; errors: string[] } = {
   tiles: 0,
   errors: [],
 };
@@ -172,11 +180,32 @@ export async function hasOwnTiles(): Promise<boolean> {
   }
 }
 
-/** Pick the best available style: own PMTiles → OpenFreeMap (cached offline by the service worker) → blank. */
+/** Is the tile relay on our server working? */
+export async function hasRelay(): Promise<boolean> {
+  try {
+    const r = await fetch(`${MAP.relay}?probe=1`, { credentials: 'same-origin', cache: 'no-store' });
+    const ok = r.ok && (await r.json()).ok === true;
+    mapDiag.relay = String(r.status);
+    return ok;
+  } catch (e) {
+    mapDiag.relay = `error: ${(e as Error).message}`;
+    return false;
+  }
+}
+
+/**
+ * Pick the best available style: own PMTiles → OpenFreeMap through our server
+ * → OpenFreeMap direct → blank. Tiles are cached offline by the service worker.
+ */
 export async function resolveStyle(dark: boolean): Promise<StyleSpecification> {
   if (await hasOwnTiles()) {
     mapDiag.style = 'own';
     return protomapsStyle(MAP.pmtiles, dark);
+  }
+  if (!navigator.onLine || (await hasRelay())) {
+    // Offline we can't probe; the relay's tiles are what the service worker cached.
+    mapDiag.style = 'relay';
+    return openMapTilesStyle(dark, 'relay');
   }
   try {
     const r = await fetch(MAP.fallbackTiles);
