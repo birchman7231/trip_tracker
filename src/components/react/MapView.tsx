@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { THEMES, type Place, type Stop, type Localized, type Theme } from '../../data/schema';
-import { createMap, maplibregl } from '../../lib/mapSetup';
+import { createMap, maplibregl, mapDiag, baseRendered } from '../../lib/mapSetup';
 import { localPins, refresh, PINS_EVENT, type Pin } from '../../lib/pins';
 import { tripNow } from '../../lib/time';
 import { dayNumber, gmapsHref, telHref, routeCoords } from '../../lib/trip';
@@ -55,6 +55,8 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
   const [today, setToday] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
   const [theme, setTheme] = useState<Theme | null>(null);
+  const [baseFailed, setBaseFailed] = useState(false);
+  const [debug, setDebug] = useState<string | null>(null);
 
   const stopById = useMemo(() => new Map(stops.map((s) => [s.id, s])), [stops]);
   const placeById = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
@@ -103,6 +105,23 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
       const dark = created.dark;
       if (cancelled) return map.remove();
       mapRef.current = map;
+      // Never fail silently: say so when the base map didn't come.
+      if (created.base === 'blank') setBaseFailed(navigator.onLine);
+      else setTimeout(() => !cancelled && navigator.onLine && !baseRendered(map!) && setBaseFailed(true), 8000);
+      if (new URLSearchParams(location.search).has('debug')) {
+        const show = () => {
+          baseRendered(map!);
+          setDebug(
+            JSON.stringify(
+              { ...mapDiag, online: navigator.onLine, sw: !!navigator.serviceWorker?.controller, zoom: Math.round(map!.getZoom() * 10) / 10, ua: navigator.userAgent },
+              null,
+              1,
+            ),
+          );
+        };
+        show();
+        setInterval(show, 1500);
+      }
 
       map.on('load', () => {
         // Keep the attribution folded into its (i) button so it doesn't cover the controls.
@@ -269,6 +288,14 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
           );
         })}
       </ol>
+
+      {baseFailed && !sel && (
+        <div className="base-failed" role="status">
+          <span><U k="map.baseFailed" /></span>
+          <button type="button" onClick={() => location.reload()}><U k="map.retry" /></button>
+        </div>
+      )}
+      {debug && <pre className="map-debug">{debug}</pre>}
 
       {sel && <Sheet sel={sel} events={events} onClose={() => setSel(null)} />}
     </div>

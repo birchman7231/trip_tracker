@@ -4,7 +4,7 @@ import { Protocol } from 'pmtiles';
 // MapLibre locates its worker relative to its own file, which bundling breaks.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { resolveStyle } from './mapStyle';
+import { resolveStyle, mapDiag } from './mapStyle';
 import { MAP } from '../config';
 
 let ready = false;
@@ -29,9 +29,20 @@ export async function createMap(container: HTMLElement, options: Omit<maplibregl
     ...options,
   });
   map.touchZoomRotate.disableRotation();
-  // Missing tiles offline are expected; keep the console quiet.
-  map.on('error', () => {});
-  return { map, dark };
+  // Missing tiles offline are expected; keep the console quiet but remember them for /map/?debug.
+  map.on('error', (e) => {
+    const err = e.error as Error & { url?: string; status?: number };
+    if (mapDiag.errors.length < 8) mapDiag.errors.push(`${err?.status ?? ''} ${err?.message ?? 'error'} ${err?.url ?? ''}`.trim());
+  });
+  return { map, dark, base: mapDiag.style };
 }
 
-export { maplibregl };
+/** Does the base map show anything (not counting our route line and markers)? */
+export function baseRendered(map: maplibregl.Map): boolean {
+  const layers = (map.getStyle()?.layers ?? []).filter((l) => l.type !== 'background' && l.id !== 'route').map((l) => l.id);
+  const n = layers.length ? map.queryRenderedFeatures({ layers }).length : 0;
+  mapDiag.tiles = n;
+  return n > 0;
+}
+
+export { maplibregl, mapDiag };

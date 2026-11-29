@@ -148,6 +148,13 @@ export function blankStyle(dark: boolean): StyleSpecification {
   return { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': (dark ? DARK : LIGHT).bg } }] };
 }
 
+/** What happened while picking the base map; shown by /map/?debug. */
+// `tiles` = base-map features drawn on screen at the last check.
+export const mapDiag: { own?: string; openfreemap?: string; style?: 'own' | 'openfreemap' | 'blank'; tiles: number; errors: string[] } = {
+  tiles: 0,
+  errors: [],
+};
+
 /** Is the self-hosted PMTiles file there? Reads only its first bytes. */
 export async function hasOwnTiles(): Promise<boolean> {
   try {
@@ -156,18 +163,31 @@ export async function hasOwnTiles(): Promise<boolean> {
     const reader = r.body?.getReader();
     const first = reader && (await reader.read()).value;
     reader?.cancel().catch(() => {});
-    return r.ok && !!first && new TextDecoder().decode(first.slice(0, 7)) === 'PMTiles';
-  } catch {
+    const ok = r.ok && !!first && new TextDecoder().decode(first.slice(0, 7)) === 'PMTiles';
+    mapDiag.own = `${r.status}${ok ? ' PMTiles' : ''}`;
+    return ok;
+  } catch (e) {
+    mapDiag.own = `error: ${(e as Error).message}`;
     return false;
   }
 }
 
 /** Pick the best available style: own PMTiles → OpenFreeMap (cached offline by the service worker) → blank. */
 export async function resolveStyle(dark: boolean): Promise<StyleSpecification> {
-  if (await hasOwnTiles()) return protomapsStyle(MAP.pmtiles, dark);
+  if (await hasOwnTiles()) {
+    mapDiag.style = 'own';
+    return protomapsStyle(MAP.pmtiles, dark);
+  }
   try {
     const r = await fetch(MAP.fallbackTiles);
-    if (r.ok) return openMapTilesStyle(dark);
-  } catch {}
+    mapDiag.openfreemap = String(r.status);
+    if (r.ok) {
+      mapDiag.style = 'openfreemap';
+      return openMapTilesStyle(dark);
+    }
+  } catch (e) {
+    mapDiag.openfreemap = `error: ${(e as Error).message}`;
+  }
+  mapDiag.style = 'blank';
   return blankStyle(dark);
 }

@@ -39,6 +39,8 @@ export const ui = {
   'map.look': { et: 'Vaata', en: 'Look for' },
   'map.tip': { et: 'Nõuanne', en: 'Tip' },
   'map.history': { et: 'Ajajoonel', en: 'On the timeline' },
+  'map.baseFailed': { et: 'Aluskaart ei laadinud.', en: 'The base map did not load.' },
+  'map.retry': { et: 'Proovi uuesti', en: 'Retry' },
   'map.approx': { et: 'Asukoht on umbkaudne.', en: 'Location is approximate.' },
   'guide.title': { et: 'Lood', en: 'Stories' },
   'guide.lead': { et: 'Mida me näeme ja miks see nii on: Vietnami ja Kambodža lugu meie reisi jaoks.', en: 'What we will see and why.' },
