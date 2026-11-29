@@ -27,7 +27,17 @@ export const hasPlaceholderData = hasPlaceholders(raw);
 
 /** Human-readable list of what is still marked "placeholder" (shown in Abi). */
 export const missingData: string[] = [
-  ...trip.stops.filter((s) => s.hotel.placeholder).map((s) => `Hotelli andmed: ${s.name}`),
+  // Per hotel: which fields still hold a "[…]" placeholder.
+  ...trip.stops.flatMap((s) => {
+    const h = s.hotel;
+    const gaps = [
+      h.name.includes('[') && 'nimi',
+      (h.address.includes('[') || h.addressLocal.includes('[')) && 'aadress',
+      h.phone.includes('[') && 'telefon',
+      typeof h.hint === 'string' && h.hint.includes('[') && 'villa number',
+    ].filter(Boolean);
+    return gaps.length ? [`${s.name}: ${gaps.join(', ')}`] : [];
+  }),
   ...(trip.travellers.some((t) => t.placeholder) ? ['Reisijate nimekiri'] : []),
   ...(emergency.insurance.placeholder ? ['Reisikindlustus'] : []),
   ...(emergency.lostContact.placeholder ? ['Kontakt eksimise korral'] : []),

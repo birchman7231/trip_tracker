@@ -5,8 +5,8 @@
   "endDate": "2027-01-08",
   "travellers": [
     {
-      "id": "anneli",
-      "name": "Anneli",
+      "id": "annel",
+      "name": "Annel",
       "color": "#1D6A4F"
     },
     {
@@ -128,8 +128,7 @@
         "lng": 105.998,
         "checkIn": "2026-12-19T13:00",
         "checkOut": "2026-12-20T09:00",
-        "hint": "An Bìnhi saar, paadiga Vĩnh Longi kailt",
-        "placeholder": true
+        "hint": "An Bìnhi saar, paadiga Vĩnh Longi kailt"
       }
     },
     {
@@ -222,7 +221,7 @@
         }
       ],
       "hotel": {
-        "name": "Sanctuary Ho Tram, beachfront villa",
+        "name": "Ho Tram Sanctuary, beachfront villa",
         "nameLocal": "Sanctuary Hồ Tràm",
         "address": "Ho Tram hamlet, Phuoc Thuan, Xuyen Moc, Ba Ria – Vung Tau",
         "addressLocal": "Khu nghỉ dưỡng Sanctuary Hồ Tràm, ấp Hồ Tràm, xã Phước Thuận, huyện Xuyên Mộc, Bà Rịa – Vũng Tàu",
@@ -397,7 +396,8 @@
           "placeId": "mk-cooking"
         }
       ],
-      "stopId": "mekong"
+      "stopId": "mekong",
+      "note": "Lõuna ja õhtusöök on hinna sees. Õhtusöögi teete koos pere liikmetega."
     },
     {
       "date": "2026-12-20",
@@ -428,7 +428,8 @@
           "placeId": "ct-ninh-kieu"
         }
       ],
-      "stopId": "can-tho"
+      "stopId": "can-tho",
+      "note": "Hommiku- ja lõunasöök on hinna sees."
     },
     {
       "date": "2026-12-21",
@@ -455,7 +456,8 @@
           "text": "Saabumine villasse"
         }
       ],
-      "stopId": "ho-tram"
+      "stopId": "ho-tram",
+      "note": "Hommikusöök on hinna sees. Ujuvturule minnakse enne sööki."
     },
     {
       "date": "2026-12-22",
@@ -509,7 +511,7 @@
         },
         {
           "time": "19:30",
-          "text": "Lend Siem Reapi"
+          "text": "Väljumine Siem Reapi (lend; kontrolli piletilt, kust väljub)"
         },
         {
           "time": "21:00",
@@ -695,7 +697,7 @@
       "mode": "flight",
       "fromStopId": "ho-tram",
       "toStopId": "siem-reap",
-      "detail": "Lend Siem Reapi; enne seda auto lennujaama"
+      "detail": "Siem Reapi; enne seda auto lennujaama. Kontrolli piletilt, kust väljub."
     },
     {
       "id": "flight-back",
@@ -704,7 +706,7 @@
       "mode": "flight",
       "fromStopId": "siem-reap",
       "toStopId": "ho-tram",
-      "detail": "Lend tagasi, öösel auto villasse"
+      "detail": "Tagasi Siem Reapist, öösel villasse"
     },
     {
       "id": "flight-home",
