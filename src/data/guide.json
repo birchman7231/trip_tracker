@@ -49,7 +49,7 @@
       "country": "VN",
       "title": "Sõda, mida siin kutsutakse Ameerika sõjaks",
       "lead": "Kolmkümmend aastat sõda, mis lõppes 1975. Kuidas seda mäletatakse ja miks inimesed on ikka nii sõbralikud.",
-      "placeIds": ["sg-independence-palace", "sg-war-museum", "sg-cu-chi", "ht-minh-dam"],
+      "placeIds": ["sg-independence-palace", "sg-war-museum", "sg-cu-chi", "sg-can-gio", "ht-minh-dam", "ht-con-dao"],
       "sections": [
         {
           "text": [
@@ -77,7 +77,7 @@
       "country": "VN",
       "title": "Mekong: üheksa draakoni jõgi",
       "lead": "Jõgi, mis toidab kuut riiki ja toob deltasse igal aastal uue maa. Ja miks ujuvturud kaovad.",
-      "placeIds": ["mk-an-binh", "mk-tan-phong", "ct-cai-rang", "mk-catfish", "ct-khmer-pagoda", "sr-tonle-sap"],
+      "placeIds": ["mk-an-binh", "mk-tan-phong", "ct-cai-rang", "mk-catfish", "ct-khmer-pagoda", "mk-tra-vinh", "ct-soc-trang", "sr-tonle-sap"],
       "sections": [
         {
           "text": [
@@ -106,7 +106,7 @@
       "country": "VN",
       "title": "Esivanemad, Buddha ja Jeesus ühes majas",
       "lead": "Miks vietnamlaste usk on nii segane ja miks see neid ei häiri.",
-      "placeIds": ["sg-jade-emperor", "sg-notre-dame", "mk-cai-be", "ht-dinh-co"],
+      "placeIds": ["sg-jade-emperor", "sg-thien-hau", "sg-cao-dai", "sg-notre-dame", "mk-cai-be", "ht-dinh-co", "ht-long-son"],
       "sections": [
         {
           "text": [
@@ -253,7 +253,7 @@
       "country": "KH",
       "title": "Angkor: impeerium, mis jäi metsa alla",
       "lead": "Kuidas khmeerid ehitasid keskaja suurima linna ja miks see hääbus.",
-      "placeIds": ["sr-angkor-wat", "sr-angkor-thom", "sr-bayon", "sr-ta-prohm", "sr-banteay-srei", "sr-phnom-bakheng"],
+      "placeIds": ["sr-angkor-wat", "sr-angkor-thom", "sr-bayon", "sr-ta-prohm", "sr-preah-khan", "sr-baphuon", "sr-banteay-srei", "sr-phnom-bakheng", "sr-beng-mealea", "sr-phnom-kulen"],
       "sections": [
         {
           "text": [
@@ -311,7 +311,7 @@
       "country": "KH",
       "title": "Kambodža täna ja tema haav",
       "lead": "Kuldajastu, prantslased, punased khmeerid ja noor riik, mis on kiiresti taastunud.",
-      "placeIds": ["sr-phare", "sr-old-market"],
+      "placeIds": ["sr-phare", "sr-apopo", "sr-landmine-museum", "sr-artisans", "sr-old-market"],
       "sections": [
         {
           "text": [

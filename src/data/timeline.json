@@ -39,6 +39,7 @@
       "country": "KH",
       "title": "Jayavarman II kuulutab end jumalkuningaks",
       "text": "Phnom Kuleni mäel peetud tseremoonia ühendab khmeeride vürstiriigid ja paneb aluse Khmeeri impeeriumile, mis valitseb järgmised 600 aastat suuremat osa Kagu-Aasia mandrist.",
+      "placeIds": ["sr-phnom-kulen"],
       "chapterId": "angkor"
     },
     {
@@ -77,6 +78,15 @@
       "chapterId": "angkor-wat"
     },
     {
+      "id": "baphuon",
+      "year": 1060,
+      "label": "u 1060",
+      "country": "KH",
+      "title": "Baphuon, kuninga templimägi",
+      "text": "Udayadityavarman II ehitab oma pealinna keskele hiiglasliku templi. 900 aastat hiljem saab sellest „maailma suurim pusle“.",
+      "placeIds": ["sr-baphuon", "sr-west-baray"]
+    },
+    {
       "id": "cham",
       "year": 1177,
       "country": "KH",
@@ -90,7 +100,7 @@
       "country": "KH",
       "title": "Jayavarman VII: Angkor Thom, Bayon, Ta Prohm",
       "text": "Budistlik kuningas ajab tšammid välja ja ehitab rohkem kui ükski khmeeri kuningas enne teda: uue müüriga pealinna, nägudega Bayoni, ema mälestuseks Ta Prohmi kloostri (1186) ja üle saja haigla.",
-      "placeIds": ["sr-angkor-thom", "sr-bayon", "sr-ta-prohm"],
+      "placeIds": ["sr-angkor-thom", "sr-bayon", "sr-ta-prohm", "sr-preah-khan", "sr-neak-pean", "sr-elephants"],
       "chapterId": "angkor"
     },
     {
@@ -130,7 +140,7 @@
       "country": "VN",
       "title": "Prantslased vallutavad Saigoni",
       "text": "Algab Prantsuse aeg. Saigon saab Kotšiinahiina pealinnaks ja seda ehitatakse ümber Euroopa linna moodi: puiesteed, villad ja kohvikud.",
-      "placeIds": ["sg-notre-dame"],
+      "placeIds": ["sg-notre-dame", "ht-vung-tau-lighthouse"],
       "chapterId": "saigon-nimi"
     },
     {
@@ -161,7 +171,8 @@
       "year": 1887,
       "country": "both",
       "title": "Prantsuse Indohiina",
-      "text": "Vietnam ja Kambodža (hiljem ka Laos) ühendatakse üheks koloniaalüksuseks. Sellest ajast pärinevad bánh mì, kohvikultuur ja paljude asjade prantsuse nimed."
+      "text": "Vietnam ja Kambodža (hiljem ka Laos) ühendatakse üheks koloniaalüksuseks. Sellest ajast pärinevad bánh mì, kohvikultuur ja paljude asjade prantsuse nimed.",
+      "placeIds": ["ht-bach-dinh", "ht-con-dao", "mk-sa-dec"]
     },
     {
       "id": "ben-thanh",
@@ -204,12 +215,21 @@
       "chapterId": "soda"
     },
     {
+      "id": "dong-khoi",
+      "year": 1960,
+      "country": "VN",
+      "title": "Đồng Khởi Bến Tres",
+      "text": "Mekongi delta talupojad tõusevad Lõuna-Vietnami valitsuse vastu. Seda peetakse lõunas relvastatud vastupanu alguseks.",
+      "placeIds": ["mk-ben-tre"],
+      "chapterId": "soda"
+    },
+    {
       "id": "us-troops",
       "year": 1965,
       "country": "VN",
       "title": "USA väed tulevad Vietnami",
       "text": "Märtsis maabuvad Đà Nẵngis esimesed USA lahinguväed. Sõjas on kõrgeimal hetkel üle poole miljoni USA sõduri. Saigoni lähedal kaevavad sissid Củ Chi tunneleid aina sügavamale.",
-      "placeIds": ["sg-cu-chi", "ht-minh-dam"],
+      "placeIds": ["sg-cu-chi", "ht-minh-dam", "sg-can-gio"],
       "chapterId": "soda"
     },
     {
@@ -235,6 +255,7 @@
       "country": "KH",
       "title": "Punased khmeerid võtavad võimu",
       "text": "Phnom Penh tühjendatakse mõne päevaga. Järgmise nelja aasta jooksul sureb hinnanguliselt 1,5–2 miljonit inimest.",
+      "placeIds": ["sr-landmine-museum", "sr-apopo"],
       "chapterId": "kambodza"
     },
     {
