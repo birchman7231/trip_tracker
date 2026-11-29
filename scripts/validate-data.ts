@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { parseAll, hasPlaceholders } from '../src/data/schema.ts';
 
-const files = ['trip', 'places', 'prices', 'phrases', 'banknotes', 'emergency'] as const;
+const files = ['trip', 'places', 'prices', 'phrases', 'banknotes', 'emergency', 'guide', 'timeline'] as const;
 const raw = Object.fromEntries(
   files.map((f) => {
     const path = `src/data/${f}.json`;
@@ -21,4 +21,4 @@ try {
   console.error((e as Error).message);
   process.exit(1);
 }
-console.log(`Data OK.${hasPlaceholders(raw) ? ' (Placeholder entries remain — the banner will show.)' : ''}`);
+console.log(`Data OK.${hasPlaceholders(raw) ? ' (Placeholder entries remain — listed in Abi → Veel puudu.)' : ''}`);

@@ -46,6 +46,19 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         importScripts: ['/sw-tiles.js'],
         runtimeCaching: [
+          // OpenFreeMap (used when our own tile file isn't on the server): the
+          // tile index network-first, tiles and fonts cache-first, so viewed and
+          // saved areas work offline.
+          {
+            urlPattern: ({ url }) => url.origin === 'https://tiles.openfreemap.org' && url.pathname === '/planet',
+            handler: 'NetworkFirst',
+            options: { cacheName: 'ofm-index', networkTimeoutSeconds: 4 },
+          },
+          {
+            urlPattern: ({ url }) => url.origin === 'https://tiles.openfreemap.org',
+            handler: 'CacheFirst',
+            options: { cacheName: 'ofm-tiles', expiration: { maxEntries: 8000, maxAgeSeconds: 60 * 24 * 3600 }, cacheableResponse: { statuses: [200] } },
+          },
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/tiles/glyphs/'),
             handler: 'CacheFirst',

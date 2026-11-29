@@ -1,24 +1,24 @@
 .today-skeleton { min-height: 60vh; }
-.head-label { color: var(--ink-2); margin: 10px 0 8px; padding-right: 120px; }
+.head-label { color: var(--ink-2); margin: 10px 0 8px; }
 .hello { margin: -4px 0 14px; font-weight: 600; }
-.city { font-size: 46px; margin: 4px 0 6px; }
+.city { font-size: clamp(32px, 10.5vw, 46px); margin: 4px 0 6px; }
 .sub { margin: 0 0 8px; font-weight: 600; }
 .offline-pill { margin-bottom: 4px; }
 
-.sun-row, .info-row, .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
-.sun { padding: 10px 14px; }
+.sun-row, .info-row, .actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 14px 0; }
+.sun { padding: 8px 12px; }
 .sun .label { color: var(--ink-2); margin: 0; font-size: 12px; }
-.sun-time { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.sun-time { margin: 0; font-size: clamp(24px, 7.5vw, 32px); font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 
 .stops header { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 16px 8px; border-bottom: 1.5px solid var(--hair); }
 .stops h2 { font-size: 18px; font-weight: 800; }
 .stops .link { color: var(--lacquer); font-weight: 800; font-size: 15px; }
 .stops ol { list-style: none; margin: 0; padding: 0; }
 .stops .empty { padding: 14px 16px; margin: 0; }
-.item { display: grid; grid-template-columns: 64px 22px 1fr; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1.5px solid var(--hair); }
+.item { display: grid; grid-template-columns: 54px 20px minmax(0, 1fr); align-items: center; gap: 8px; padding: 10px 14px; border-top: 1.5px solid var(--hair); }
 .item:first-child { border-top: 0; }
-.item .time { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.item .what { display: flex; flex-direction: column; font-weight: 800; font-size: 17px; line-height: 1.25; }
+.item .time { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.item .what { display: flex; flex-direction: column; font-weight: 800; font-size: 16px; line-height: 1.25; }
 .item .what a { text-decoration: none; }
 .item small { font-weight: 500; font-size: 14px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .item.past .time { text-decoration: line-through; color: var(--ink-2); }
@@ -29,8 +29,8 @@
 
 /* Marker shapes match the map: popular = circle, hidden = diamond. */
 .mk { width: 18px; height: 18px; justify-self: center; border: 2.5px solid transparent; }
-.mk-popular { border-radius: 50%; background: var(--lacquer); border-color: var(--lacquer); }
-.mk-hidden { width: 15px; height: 15px; transform: rotate(45deg); background: var(--jade); border-color: var(--jade); }
+.item .mk-idea { width: 15px; height: 15px; border-color: var(--jade); }
+.item .mk-plan { border-color: var(--lacquer); }
 .mk-text { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 
 .info { background: var(--fill); border-radius: var(--radius); padding: 10px 14px; }
@@ -41,15 +41,16 @@
 .actions {
   /* Key actions stay in thumb reach, just above the tab bar. */
   position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px); z-index: 4;
-  margin: 22px -20px 0; padding: 10px 20px 0;
+  margin: 22px -16px 0; padding: 8px 16px 0;
   background: linear-gradient(to bottom, transparent, var(--paper) 14px);
 }
-.actions .btn-big { min-height: 76px; }
-.actions .btn { justify-content: flex-start; padding: 0 22px; text-align: left; line-height: 1.15; }
+.actions .btn-big { min-height: 60px; font-size: 17px; padding: 0 14px; }
+@media (max-height: 700px) { .actions .btn-big { min-height: 52px; } }
+.actions .btn { justify-content: flex-start; text-align: left; line-height: 1.15; }
 
 .countdown { position: relative; padding: 18px 20px 20px; margin: 8px 0 22px; }
-.countdown .big { font-size: 128px; line-height: 0.95; color: var(--lacquer); }
-.countdown .big-label { font-size: 26px; font-weight: 800; margin: 4px 0 2px; }
+.countdown .big { font-size: clamp(88px, 30vw, 128px); line-height: 0.95; color: var(--lacquer); }
+.countdown .big-label { font-size: clamp(21px, 6.5vw, 26px); font-weight: 800; margin: 4px 0 2px; }
 .countdown hr { border: 0; border-top: 1.5px dashed var(--hair); margin: 14px 0; }
 .countdown .quip, .done-title + .quip { font-size: 17px; margin: 0; }
 .done-title { font-size: 40px; margin: 6px 0 12px; }
@@ -68,3 +69,9 @@
 }
 .route .chip-KH a { background: var(--fill); }
 .route .arrow { font-weight: 800; padding: 0 4px; }
+
+.day-note { margin: 0; padding: 10px 16px 14px; border-top: 1.5px solid var(--hair); color: var(--ink-2); }
+.story-card { display: flex; flex-direction: column; gap: 2px; margin: 14px 0; padding: 14px 16px; text-decoration: none; border-left: 5px solid var(--laterite); }
+.story-card .label { color: var(--laterite); font-size: 12px; }
+.story-card strong { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.story-card .muted { font-size: 15px; }

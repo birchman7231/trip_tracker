@@ -1,0 +1,394 @@
+{
+  "chapters": [
+    {
+      "id": "vn-luhidalt",
+      "country": "VN",
+      "title": "Vietnam ühe hingetõmbega",
+      "lead": "Pikk ja kitsas maa, kolm erinevat iseloomu ja rahvas, kes on harjunud ellu jääma.",
+      "sections": [
+        {
+          "text": [
+            "Vietnam on kaardil nagu S-täht: põhjast lõunasse üle 1600 kilomeetri, aga kitsamas kohas vaid 50 km lai. Elanikke on üle saja miljoni, keskmine vanus on umbes 33 aastat. Eestist on see ligi kümme aastat noorem.",
+            "Vietnamlased ise räägivad kolmest maast. Põhi on ametlikum, vanem ja külmem, pealinn Hà Nội. Keskosa on keisrite Huế ja kaubalinn Hội An. Lõuna, kuhu me sõidame, on soe, kiire ja ettevõtlik: siin on rohkem raha, rohkem mopeede ja suurem tahe uut proovida."
+          ]
+        },
+        {
+          "heading": "Mis teeb Vietnamist Vietnami",
+          "text": [
+            "Tuhat aastat Hiina võimu all (kuni 938) ja tuhat aastat sõdu Hiinaga pärast seda on jätnud jälje: kirjasüsteem oli kuni 20. sajandini hiina märkidel, kombed on konfutsiaanlikud ja pere on kõige tähtsam. Täna kasutatakse ladina tähestikku, mille töötasid 17. sajandil välja Portugali ja Prantsuse misjonärid. Kõik need diakriitilised märgid tähistavad toone: sama silp võib kuues eri toonis tähendada kuut eri asja.",
+            "Ametlikult on Vietnam kommunistlik riik, aga igapäevaelu on läbinisti ettevõtlik. 1986. aasta reformidest (Đổi Mới) peale on riik tõusnud ühest maailma vaesemast riigist keskmise sissetulekuga riigiks. Tänaval näed seda kõikjal: igaüks müüb midagi ja igal kõnniteel on keegi oma äriga."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saigon-nimi",
+      "country": "VN",
+      "title": "Saigon või Hồ Chí Minh?",
+      "lead": "Linnal on olnud vähemalt neli nime ja igaüks räägib oma loo.",
+      "placeIds": ["sg-post-office", "sg-independence-palace", "sg-notre-dame"],
+      "sections": [
+        {
+          "text": [
+            "Kunagi oli siin khmeeride kalurilinnake nimega Prey Nokor, „metsalinn“. 17. sajandil hakkasid lõuna poole liikuma Vietnami asunikud ja 1698. aastal rajas Nguyễni dünastia siia oma halduskeskuse Gia Định.",
+            "Prantslased vallutasid linna 1859. aastal ja tegid sellest oma Kotšiinahiina koloonia pealinna. Neist pärinevad laiad puiesteed, katedraal, postkontor ja ooperimaja. Euroopas kutsuti linna „Ida Pariisiks“.",
+            "1955–1975 oli Saigon Lõuna-Vietnami pealinn. Pärast sõja lõppu 30. aprillil 1975 ja riigi ühendamist sai linn 1976. aastal ametliku nime Thành phố Hồ Chí Minh, revolutsioonijuhi järgi."
+          ]
+        },
+        {
+          "heading": "Kuidas seda kasutada",
+          "text": [
+            "Kohalikud ütlevad endiselt „Sài Gòn“, eriti kesklinna kohta, ja see ei ole poliitiline: nimi on lihtsalt lühem ja armsam. Lennujaama kood on SGN.",
+            "2025. aastal liideti linnaga kaks naaberprovintsi, Bình Dương ja Bà Rịa–Vũng Tàu. Nüüd ulatub Hồ Chí Minhi linn mereni ja ka Hồ Tràm on paberil linna osa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soda",
+      "country": "VN",
+      "title": "Sõda, mida siin kutsutakse Ameerika sõjaks",
+      "lead": "Kolmkümmend aastat sõda, mis lõppes 1975. Kuidas seda mäletatakse ja miks inimesed on ikka nii sõbralikud.",
+      "placeIds": ["sg-independence-palace", "sg-war-museum", "sg-cu-chi", "ht-minh-dam"],
+      "sections": [
+        {
+          "text": [
+            "Pärast Teist maailmasõda tahtis Prantsusmaa oma koloonia tagasi. Hồ Chí Minhi juhitud Việt Minh võitles prantslaste vastu ja 1954. aastal said prantslased Điện Biên Phủ juures lüüa. Genfi kokkuleppega jagati riik ajutiselt kaheks: kommunistlik põhi ja USA toetatud lõuna.",
+            "Ühendamiseks lubatud valimisi ei toimunud, ja sõda lõuna sees ning põhja ja lõuna vahel kasvas üle suureks sõjaks, millesse 1965. aastal sekkusid otse USA väed. Sõda kestis 1975. aasta aprillini, nõudis kahe-kolme miljoni vietnamlase ja üle 58 000 ameeriklase elu ja jättis maa pommiaukudesse ning oranži agendi mürgi alla."
+          ]
+        },
+        {
+          "heading": "Kuidas seda täna mäletatakse",
+          "text": [
+            "Vietnamis on see „Ameerika sõda“ või „vastupanusõda ameeriklaste vastu“. Muuseumides on lugu räägitud võitjate vaatenurgast ja see on emotsionaalne. Lõunas on paljudel peredel ka teine mälu: pered, kes olid teisel pool, inimesed, kes 1975 järel lahkusid paatidega.",
+            "Ometi on vietnamlased ameeriklaste ja eurooplaste vastu väga sõbralikud. Üle poole elanikest on sündinud pärast 1990. aastat ja nende jaoks on sõda vanavanemate lugu. Riigi suhtumist võtab hästi kokku üks kohalik ütlus: minevikku ei unustata, aga sellega ei elata."
+          ]
+        },
+        {
+          "heading": "Mida seoses sellega teha ja mida mitte",
+          "text": [
+            "Küsi julgelt, aga ära vaidle. Vanemad inimesed räägivad meelsasti, kui küsida austusega, ja nende lood on teistsugused kui raamatutes. Poliitikast räägi pigem vähem ja kuula rohkem."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mekong",
+      "country": "VN",
+      "title": "Mekong: üheksa draakoni jõgi",
+      "lead": "Jõgi, mis toidab kuut riiki ja toob deltasse igal aastal uue maa. Ja miks ujuvturud kaovad.",
+      "placeIds": ["mk-an-binh", "mk-tan-phong", "ct-cai-rang", "mk-catfish", "ct-khmer-pagoda", "sr-tonle-sap"],
+      "sections": [
+        {
+          "text": [
+            "Mekong algab Tiibeti platoolt ja voolab läbi Hiina, Myanmari, Laose, Tai ja Kambodža. Mereni jõudes laguneb ta harudeks. Vietnamlased kutsuvad deltat Cửu Longiks, „Üheksaks draakoniks“, üheksa suudme järgi (tänaseks on mõni neist mudaga täitunud).",
+            "Jõgi toob igal aastal miljoneid tonne muda ja sellest on ehitatud kogu delta, tasane ja viljakas maa, kus riisi saab kasvatada kaks või kolm korda aastas. Delta on Vietnami riisiaitt ja kasvatab ka suure osa riigi puuviljadest ja kalast."
+          ]
+        },
+        {
+          "heading": "Kelle maa see on?",
+          "text": [
+            "Veel 17. sajandil oli delta Khmeeri riigi osa. Vietnami asunikud tulid siia järk-järgult põhjast (seda nimetatakse Nam tiến, „lõunasse marss“), ja 18. sajandi lõpuks oli delta Vietnami valitsuse all. Khmeerid jäid vähemuseks ja elavad siin tänaseni. Neid kutsutakse khmer kromiks. Nende templid on Kambodža stiilis ja keel on khmeeri keel.",
+            "See seob kogu meie reisi kokku: Mekongi delta ja Angkori templid on sama rahva ajalugu, ainult et nüüd jäävad need kahte eri riiki."
+          ]
+        },
+        {
+          "heading": "Elu vee peal ja miks see muutub",
+          "text": [
+            "Sajandeid oli paat siin auto. Turud olid jõel, sest kanalid olid ainsad teed. Kui 1990ndatest alates hakati ehitama teid ja sildu (Mỹ Thuậni sild valmis 2000, Cần Thơ oma 2010), läks kaup üle maale ja ujuvturud hakkasid kahanema.",
+            "Delta seisab ka suurte probleemide ees. Ülesvoolu ehitatud tammid peavad muda kinni ja delta vajub, sest liiva kaevandatakse jõest ja põhjavett pumbatakse. Kuival hooajal tungib merevesi kanalitesse ja rikub riisipõlde. Kui kohalikud räägivad soolasest veest, siis sellest nad räägivad."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usk",
+      "country": "VN",
+      "title": "Esivanemad, Buddha ja Jeesus ühes majas",
+      "lead": "Miks vietnamlaste usk on nii segane ja miks see neid ei häiri.",
+      "placeIds": ["sg-jade-emperor", "sg-notre-dame", "mk-cai-be", "ht-dinh-co"],
+      "sections": [
+        {
+          "text": [
+            "Kui küsid vietnamlaselt, mis usku ta on, kostab tihti „mitte ühtegi“. Ja samas on peaaegu igas kodus ja poes altar: esivanemate fotod, viirukipulgad, puuviljad ja tass teed. Esivanemate austamine ei ole niivõrd usk kui kohustus: surnud pereliikmed on endiselt pere osa ja nende eest hoolitsetakse.",
+            "Selle peale on kihid: budism (Mahayana, nagu Hiinas), konfutsianism (kuidas peab perekond ja ühiskond käituma) ja taoism (vaimud ja jumalad, õnn ja tasakaal). Neid kutsutakse kokku Tam giáo, „kolm õpetust“. Ühes templis võivad kõrvuti seista Buddha, taoistlik jumal ja kohalik merehaldjas."
+          ]
+        },
+        {
+          "heading": "Ristirahvas",
+          "text": [
+            "Katoliiklasi on umbes seitse protsenti, aga lõunas ja Mekongi deltas on kogukonnad suured ja kirikud uhked. Katoliku usk tuli siia 16.–17. sajandil koos misjonäridega ja levis eriti prantsuse ajal. 1954. aastal põgenes põhjast lõunasse sadu tuhandeid katoliiklasi, ja paljud asusid elama just Saigoni ja Vũng Tàu vahele.",
+            "Deltas on ka kaks kohalikku usku: Cao Đài, kelle pühakute hulgas on Victor Hugo, ja Hòa Hảo, budismi vorm, mis sündis 1939. aastal deltas ja millel on siin miljoneid järgijaid."
+          ]
+        },
+        {
+          "heading": "Templi juures",
+          "text": [
+            "Kingad jäävad ukse taha, kui teised seda teevad. Õlad ja põlved on kaetud. Pilti tehes ära seisa seljaga altari poole ja ära pildista palvetavaid inimesi lähedalt. Vaikselt ja aeglaselt on alati õige."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toit",
+      "country": "VN",
+      "title": "Miks toit on nii värske",
+      "lead": "Ürdid, kalakaste, riis ja tasakaal. Ja miks jääkohvil on kondenspiim.",
+      "placeIds": ["sg-food-tour", "sg-ben-thanh", "mk-cooking", "ct-hu-tieu", "ct-cai-rang", "ht-phuoc-hai"],
+      "sections": [
+        {
+          "text": [
+            "Vietnami köök on tasakaalu otsimine: magus, hapu, soolane, vürtsikas ja mõru, kuum ja külm, krõbe ja pehme. Seepärast on igal laual ürdikorv (piparmünt, koriander, Tai basiilik, perilla) ja kastmekauss, ja igaüks paneb oma kausi kokku nii, nagu talle meeldib.",
+            "Kõige alus on nước mắm, kalakaste. Anšoovised ja sool kääritatakse puust tünnides kuude kaupa. Lõhn on tugev, maitse on sügav ja ilma selleta ei maitse miski vietnamipäraselt."
+          ]
+        },
+        {
+          "heading": "Lõuna eripära",
+          "text": [
+            "Lõuna köök on magusam ja rikkalikum kui põhja oma, sest delta annab kõike külluses: kookospiim, suhkruroog, puuviljad ja ürdid. Proovi bánh xèo'd (krõbe kurkumi-pannkook), cơm tấmi (murtud riis grillitud seaga, kunagi vaeste toit, nüüd Saigoni lemmik), gỏi cuốni (värskerullid) ja hủ tiếud.",
+            "Bánh mì on Prantsuse aja pärand: baguette, aga õhem ja krõbedam (riisijahu tõttu), ja seest täis pateed, sealiha, marineeritud porgandit, koriandrit ja tšillit."
+          ]
+        },
+        {
+          "heading": "Kohvi lugu",
+          "text": [
+            "Prantslased tõid kohvi Vietnami 19. sajandil. Täna on Vietnam maailma suuruselt teine kohvi tootja, peamiselt robustat, mis on kangem ja mõrum kui araabika. Värsket piima oli vähe ja see läks kiiresti hapuks, nii et kohvi hakati jooma magustatud kondenspiimaga. Nii sündis cà phê sữa đá.",
+            "Kohvi tilgub laua peal väikesest metallfiltrist (phin) aeglaselt, ja keegi ei kiirusta. See on rahu hetk keset mopeedimüra."
+          ]
+        },
+        {
+          "heading": "Kuidas tänaval süüa",
+          "text": [
+            "Vali koht, kus on palju kohalikke ja kiire läbikäik. Madalad plasttoolid on normaalsed. Pulgad, lusikas ja salvrätik on tavaliselt laual karbis. Jäätükid joogis on tänapäeval tavaliselt tehases tehtud ja ohutud, aga kõhu kaitseks võib esimesed päevad küsida ilma jääta: „không đá“."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liiklus",
+      "country": "VN",
+      "title": "Kuidas ületada tänavat Saigonis",
+      "lead": "Mopeediookean ja üks lihtne reegel, mis päästab elu.",
+      "sections": [
+        {
+          "text": [
+            "Saigonis on miljoneid mopeede. Need veavad peresid, külmkappe, kanu ja pulmatorte. Liiklus tundub kaootiline, aga sellel on oma loogika: kõik liiguvad sujuvalt ja ennustatavalt, keegi ei tee järske liigutusi.",
+            "Tänava ületamise reegel: kõnni aeglaselt ja ühtlaselt, ära jookse ega peatu järsku. Mopeedid sõidavad sinust mööda, sest nad näevad, kuhu sa liigud. Kõige ohtlikum on ootamatult tagasi astuda."
+          ]
+        },
+        {
+          "heading": "Grab",
+          "text": [
+            "Grab on Kagu-Aasia Uber, ja see töötab ka Kambodžas. Hind on näha enne ja maksta saab kaardiga. Grab Bike on mopeed juhiga, kiire ja odav. Grab Car on auto. Kiiver antakse mopeedil, ja selle peab panema pähe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etikett",
+      "country": "VN",
+      "title": "Viisakus ja nägu",
+      "lead": "Vietnamlased on sõbralikud ja kannatlikud. Paar asja, millega neid mitte solvata.",
+      "sections": [
+        {
+          "text": [
+            "Kõige tähtsam mõiste on „nägu“ (thể diện). Avalikult pahandada, häält tõsta või kedagi parandada kaotab näo, mitte ainult temal, vaid ka sinul. Probleemi lahendab naeratus ja kannatlikkus palju kiiremini kui vihane hääl.",
+            "Asju antakse ja võetakse kahe käega, eriti vanematele. Pead ei puudutata, isegi mitte lastel. Jalgu ei suunata inimeste ega altari poole. Inimest ei viibata sõrmega, vaid kogu käega, peopesa all."
+          ]
+        },
+        {
+          "heading": "Pere juures",
+          "text": [
+            "Majja astudes võta kingad ära. Söögilauas alusta siis, kui vanim on alustanud. Kui pakutakse, maitse vähemalt natuke. Pulgad ei jäeta püsti riisikausi sisse.",
+            "Kauplemine on turgudel normaalne ja isegi oodatud, aga mängu ja naljaga, mitte vihaga. Restoranides ja poodides, kus hinnad on kirjas, ei kaubelda. Jootraha ei ole kohustuslik, aga see on alati tänuga vastu võetud."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilm",
+      "country": "both",
+      "title": "Detsember: parim aeg",
+      "lead": "Kuiv ja päikseline, aga meri on tuuline. Mida oodata.",
+      "placeIds": ["ht-beach"],
+      "sections": [
+        {
+          "text": [
+            "Detsembris ja jaanuaris on Vietnami lõunas ja Kambodžas kuiv aeg. Vihma sajab harva, päeval on 30–33 kraadi ja öösel 22–24. Kambodžas on see aasta jahedaim ja parim aeg Angkoriks.",
+            "Päike on ekvaatori lähedal palju tugevam kui Eestis. Põletuse saab ka pilvise ilmaga, ja juba poole tunniga. Müts, SPF 50 ja vari kella 11–15 vahel ei ole liialdus."
+          ]
+        },
+        {
+          "heading": "Meri Hồ Tràmis",
+          "text": [
+            "Talvel puhub kirdemussoon. See toob kuiva ilma, aga ka tuule ja lained. Rannikul on tugevad tagasivoolud, mis tõmbavad ujujat kaldast eemale. Kui see juhtub: ära uju voolu vastu, vaid paralleelselt kaldaga, kuni vool lõpeb.",
+            "Punane lipp tähendab, et vette ei minda. Kollane tähendab ettevaatust. Lapsed ainult koos täiskasvanuga."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joulud",
+      "country": "VN",
+      "title": "Jõulud ja aastavahetus troopikas",
+      "lead": "Vietnamlased armastavad jõule, aga uus aasta tuleb neil alles veebruaris.",
+      "sections": [
+        {
+          "text": [
+            "Kuigi kristlasi on vähe, on jõulud Vietnami linnades suur pidu. Ostukeskused ja kirikud on tuledes, ja jõuluõhtul (24. detsembril) lähevad noored ja pered välja jalutama, pildistama ja sõpradega sööma. Katoliku piirkondades on kesköömissa ja kirikute ümber rahvast täis.",
+            "Me tähistame jõule nagu eestlased, 24. detsembri õhtul. Kohalikud tähistavad samal õhtul, nii et ses mõttes sobime suurepäraselt."
+          ]
+        },
+        {
+          "heading": "Kaks uut aastat",
+          "text": [
+            "1. jaanuar on Vietnamis riigipüha, aga vaikne. Kuurortides on ilutulestik ja muusika. Päris uusaasta on Tết, kuuaasta algus, mis 2027. aastal on veebruari alguses. Siis sõidab kogu riik koju, poed on nädala kinni ja kõik on punane ja kuldne.",
+            "Kui näete teede ääres kollaseid õitsvaid puid ja mandariinipuid potis, siis need on juba Tếti ettevalmistused."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angkor",
+      "country": "KH",
+      "title": "Angkor: impeerium, mis jäi metsa alla",
+      "lead": "Kuidas khmeerid ehitasid keskaja suurima linna ja miks see hääbus.",
+      "placeIds": ["sr-angkor-wat", "sr-angkor-thom", "sr-bayon", "sr-ta-prohm", "sr-banteay-srei", "sr-phnom-bakheng"],
+      "sections": [
+        {
+          "text": [
+            "Aastal 802 kuulutas kuningas Jayavarman II end Phnom Kuleni mäel „jumalkuningaks“ ja ühendas khmeeride vürstiriigid. Nii algas Khmeeri impeerium, mis valitses järgnevad 600 aastat suuremat osa Kagu-Aasia mandrist: tänapäeva Kambodžat, Taid, Laost ja Mekongi deltat.",
+            "Angkor ei olnud ainult templid. See oli tohutu linn, mille ümber oli võrgustik kanaleid, tamme ja veehoidlaid (barai). Need hoidsid vihmaperioodi vett kuivaks ajaks. Laserskaneerimine (LiDAR) on näidanud, et linnasüsteemi pindala oli üle 1000 km², ja seal võis elada kuni miljon inimest. Templid olid kivist, aga majad, ka kuningalossid, olid puust ning on ammu kadunud."
+          ]
+        },
+        {
+          "heading": "Kaks suurt kuningat",
+          "text": [
+            "Suryavarman II (valitses umbes 1113–1150) lasi ehitada Angkor Wati, hindu templi jumal Višnule ja arvatavasti ka iseenda hauaks.",
+            "Jayavarman VII (1181–umbes 1218) tuli võimule pärast seda, kui naaberrahvas tšammid olid Angkori rüüstanud. Ta oli budist ja suur ehitaja: Angkor Thom, Bayon, Ta Prohm, aga ka teed, sillad ja üle saja haigla üle kogu riigi."
+          ]
+        },
+        {
+          "heading": "Miks see lõppes",
+          "text": [
+            "15. sajandil kolis khmeeride pealinn lõuna poole, Phnom Penhi kanti. Põhjusi oli mitu: Tai Ayutthaya kuningriigi rünnakud (1431 vallutati Angkor), kliima kõikumine pikkade põudade ja üleujutustega, mis lõhkus veesüsteemi, ja kaubanduse liikumine merele.",
+            "Angkor ei olnud kunagi „kadunud“. Kohalikud teadsid seda ja Angkor Watis elasid mungad läbi sajandite. Euroopas kuulsaks tegi selle prantsuse loodusuurija Henri Mouhot oma 1860. aasta reisikirjadega."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angkor-wat",
+      "country": "KH",
+      "title": "Kuidas Angkor Wati lugeda",
+      "lead": "Tempel on kivist kosmose mudel. Mida vaadata, et seda mõista.",
+      "placeIds": ["sr-angkor-wat", "sr-ticket"],
+      "sections": [
+        {
+          "text": [
+            "Angkor Wat on ehitatud nagu hindu maailmapilt. Viis keskmist torni on Meru mägi, jumalate kodu ja maailma telg. Galeriid on mägedeahelikud ja 190 meetri laiune kraav on maailmameri. Kui kõnnid läänest üle kivisilla templi poole, kõnnid nii maailma servast selle keskmesse.",
+            "Tempel vaatab läände, ja see on Angkoris erandlik. Lääs on Višnu ja ka surma suund, ja seepärast arvatakse, et Angkor Wat oli ka kuninga hauatempel."
+          ]
+        },
+        {
+          "heading": "Mida vaadata",
+          "text": [
+            "Esimese galerii seintel on peaaegu 800 meetrit reljeefe. Idaseina lõunapoolses osas on kõige kuulsam: Piimaookeani kloppimine. Jumalad ja deemonid tõmbavad madu Vasuki nagu köit, et ookeanist surematuse eliksiiri välja kloppida, ja keskel juhib kõike Višnu.",
+            "Templis on üle 1700 apsara, taevase tantsijatari, kujutist. Peaaegu igal on erinev soeng, ehted ja ilme. Otsi ka seda ainsat, kes naeratab hambad näha.",
+            "Kõige ülemine osa, Bakan, on püha keskus. Sinna viivad väga järsud trepid ja sinna lastakse ainult kaetud õlgade ja põlvedega. Budistlikel pühadel on see suletud."
+          ]
+        },
+        {
+          "heading": "Päikesetõus",
+          "text": [
+            "Kõige kuulsam vaade on läänest, peegeltiigi äärest, kus viis torni peegelduvad vees ja päike tõuseb nende taga. Detsembris tõuseb päike umbes kell 6.15, nii et kohal tasub olla enne 5.30. Pärast päikesetõusu minnakse hommikusöögile ja tempel tühjeneb natukeseks: siis on hea aeg sisse minna."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kambodza",
+      "country": "KH",
+      "title": "Kambodža täna ja tema haav",
+      "lead": "Kuldajastu, prantslased, punased khmeerid ja noor riik, mis on kiiresti taastunud.",
+      "placeIds": ["sr-phare", "sr-old-market"],
+      "sections": [
+        {
+          "text": [
+            "Kambodža oli 1863–1953 Prantsuse protektoraat. Iseseisvuse tõi kuningas Norodom Sihanouk, kes juhtis riiki eri rollides aastakümneid. 1960ndatel oli Phnom Penh rahulik ja moodne linn, aga naabruses käis Vietnami sõda ja see jõudis ka Kambodžasse: pommitamised, riigipööre 1970 ja kodusõda.",
+            "17. aprillil 1975 võtsid võimu punased khmeerid, Pol Poti juhitud radikaalne liikumine. Linnad tühjendati, raha, koolid ja religioon kaotati ning inimesed aeti maale tööle. Nelja aastaga suri hukkamiste, nälja ja haiguste tõttu hinnanguliselt 1,5–2 miljonit inimest, peaaegu veerand rahvast."
+          ]
+        },
+        {
+          "heading": "Pärast",
+          "text": [
+            "7. jaanuaril 1979 vallutasid Vietnami väed Phnom Penhi ja punaste khmeeride režiim kukkus. See päev on Kambodžas tänaseni riigipüha. Sel päeval lendame meie koju.",
+            "Riik on taastunud uskumatult kiiresti. Umbes kaks kolmandikku kambodžalastest on alla 35-aastased: noored, kes õpivad inglise keelt, teevad äri ja kasutavad telefone nagu kõik teised. Sõjast ja režiimist ei räägita palju, aga see on peaaegu igas peres olemas."
+          ]
+        },
+        {
+          "heading": "Usk",
+          "text": [
+            "Üle 90% kambodžalastest on theravaada budistid, nagu Tais ja Laoses. Safranivärvi rüüs munki näed kõikjal, ka templite vahel. Paljud noored mehed lähevad mõneks ajaks kloostrisse, see on osa kasvamisest."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etikett-kh",
+      "country": "KH",
+      "title": "Templite ja munkade juures",
+      "lead": "Lühike juhend, et Angkoris kõik sujuks.",
+      "placeIds": ["sr-angkor-wat", "sr-bayon"],
+      "sections": [
+        {
+          "text": [
+            "Riietus: õlad ja põlved peavad olema kaetud, kõigil. See ei ole soovitus: Angkor Wati ülemisse ossa ja paljudesse templitesse ilma selleta ei lasta. Kerged pikad püksid või seelik ja lühikeste varrukatega särk sobivad hästi.",
+            "Munkade juures: naised ei puuduta munka ega anna talle asju otse kätte. Munkadest pildistamine on sageli lubatud, aga küsi enne. Templis istudes ära suuna jalgu Buddha kuju poole.",
+            "Tervitus on sampeah: peopesad koos rinna ees, kerge kummardus. Mida vanem või austusväärsem inimene, seda kõrgemale käed."
+          ]
+        },
+        {
+          "heading": "Raha",
+          "text": [
+            "Kambodžas makstakse dollarites. Riel on tagasirahaks alla dollari (umbes 4000 rieli on üks dollar). Võta kaasa väikesed ja terved dollaritähed: rebenenud või kortsus kupüüre ei võeta vastu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enne-minekut",
+      "country": "both",
+      "title": "Enne minekut: viisad, raha, telefon",
+      "lead": "Kõige tähtsamad praktilised asjad. Kontrolli kõik ametlikest allikatest üle.",
+      "sections": [
+        {
+          "heading": "Viisad",
+          "text": [
+            "Vietnam: Eesti tavapassiga on vaja e-viisat (evisa.gov.vn). Tähtis: me lahkume 28.12 Kambodžasse ja tuleme 30.12 tagasi. Viisa peab olema mitmekordse sisenemisega (multiple entry). Ühekordse viisaga ei pruugi tagasi Vietnami pääseda.",
+            "Kambodža: e-viisa (evisa.gov.kh) või viisa lennujaamas. Enne lendu tuleb täita ka elektrooniline saabumiskaart. Pass peab kehtima vähemalt kuus kuud pärast reisi."
+          ]
+        },
+        {
+          "heading": "Raha",
+          "text": [
+            "Vietnamis on đồng. Ühe euro eest saab umbes 30 000 đồngi, nii et 100 000 đồngi on umbes 3 eurot. Rusikareegel: jäta kolm nulli ära ja jaga kolmekümnega. Kaardid töötavad linnades, aga turgudel ja tänavatoiduks on vaja sularaha. Pangaautomaadid on igal pool.",
+            "Kambodžas maksa dollarites (vt „Templite ja munkade juures“)."
+          ]
+        },
+        {
+          "heading": "Telefon ja äpid",
+          "text": [
+            "eSIM (näiteks Airalo või Holafly) või kohalik SIM lennujaamast. Kasulikud äpid: Grab (transport ja toit), Google Translate koos vietnami ja khmeeri keele võrguühenduseta paketiga, Google Maps koos allalaaditud kaartidega ning see leht."
+          ]
+        },
+        {
+          "heading": "Lennujaam 28.12",
+          "text": [
+            "Saigoni uus Long Thànhi lennujaam avatakse 24. detsembril 2026. Kontrollige, kummast lennujaamast Siem Reapi lend väljub: Long Thành on Hồ Tràmile palju lähemal kui Tân Sơn Nhất."
+          ]
+        }
+      ]
+    }
+  ]
+}

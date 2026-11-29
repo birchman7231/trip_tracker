@@ -1,42 +1,61 @@
 ---
 import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
-import LangToggle from '../../components/LangToggle.astro';
 import DayCard from '../../components/DayCard.astro';
 import MarkToday from '../../components/MarkToday.astro';
-import { trip } from '../../lib/data';
+import { trip, stopById } from '../../lib/data';
 import { fmtRange } from '../../lib/time';
-import { tripLength } from '../../lib/trip';
+import { tripLength, groupDays } from '../../lib/trip';
 
 const countries = new Set(trip.stops.map((s) => s.country)).size;
+const groups = groupDays(trip.days);
+const seen = new Set<string>();
 ---
-<Base title="Plaan · Plan">
+<Base title="Plaan">
   <main class="page">
-    <div class="corner"><LangToggle /></div>
     <h1 class="serif title"><T k="tab.plan" /></h1>
     <p class="muted summary">
       {tripLength(trip)} <T k="plan.days" /> · {countries} <T k="plan.countries" /> · {trip.stops.length} <T k="plan.stops" />
     </p>
     <span class="pill offline-pill"><T k="offline" /></span>
 
-    {trip.stops.map((stop, i) => (
-      <section class="stop">
-        <header>
-          <div>
-            <p class="label kicker"><T k={`country.${stop.country}`} /> · <span data-l="et">{i + 1}. peatus</span><span data-l="en">stop {i + 1}</span></p>
-            <h2><span class="name">{stop.name}</span> <span class="range"><T v={fmtRange(stop.arrive, stop.depart)} /></span></h2>
-          </div>
-          <a class="guide" href={`/plan/${stop.id}/`}><T k="plan.cityGuide" /> ›</a>
-        </header>
-        {trip.days.filter((d) => d.stopId === stop.id).map((day) => <DayCard day={day} />)}
-      </section>
-    ))}
+    {groups.map((g) => {
+      const stop = g.stopId ? stopById.get(g.stopId) : undefined;
+      const again = stop && seen.has(stop.id);
+      if (stop) seen.add(stop.id);
+      const first = g.days[0].date;
+      const last = g.days[g.days.length - 1].date;
+      return (
+        <section class="stop">
+          <header>
+            <div>
+              <p class="label kicker">
+                {stop ? (
+                  <>
+                    <T k={`country.${stop.country}`} />
+                    {stop.sideTrip && <> · <T k="plan.sideTrip" /></>}
+                    {again && <> · <T k="plan.backTo" /></>}
+                  </>
+                ) : (
+                  <T k="today.travel" />
+                )}
+              </p>
+              <h2>
+                <span class="name">{stop ? stop.name : <T v={g.days[0].title} />}</span>{' '}
+                <span class="range"><T v={fmtRange(first, last)} /></span>
+              </h2>
+            </div>
+            {stop && <a class="guide" href={`/plan/${stop.id}/`}><T k="plan.cityGuide" /> ›</a>}
+          </header>
+          {g.days.map((day) => <DayCard day={day} />)}
+        </section>
+      );
+    })}
   </main>
   <MarkToday />
 </Base>
 
 <style>
-  .title { font-size: 44px; margin-top: 6px; }
   .summary { margin: 4px 0 8px; font-weight: 600; }
   .stop { margin-top: 26px; }
   .stop header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; border-bottom: 2px solid var(--line); padding-bottom: 8px; }

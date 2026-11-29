@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import LangToggle from '../components/LangToggle.astro';
 import TodayView from '../components/react/TodayView';
-import { trip, places } from '../lib/data';
+import { trip, places, guide } from '../lib/data';
 
 // Only what the island needs, to keep the page small.
-const slimPlaces = places.map(({ id, name, tier, note }) => ({ id, name, tier, note }));
+const slimPlaces = places.map(({ id, name, kind, summary }) => ({ id, name, kind, summary }));
+const chapters = guide.chapters.map(({ id, title, lead }) => ({ id, title, lead }));
 ---
-<Base title="Täna · Today">
+<Base title="Täna">
   <main class="page">
-    <div class="corner"><LangToggle /></div>
-    <TodayView client:load trip={trip} places={slimPlaces} />
+    <TodayView client:load trip={trip} places={slimPlaces} chapters={chapters} />
   </main>
 </Base>

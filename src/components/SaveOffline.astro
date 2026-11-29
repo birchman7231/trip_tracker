@@ -24,7 +24,7 @@ const { stop } = Astro.props;
 </section>
 
 <script>
-  import { planFor, saveTiles, storageUsedMb, tilesAvailable } from '../lib/offlineTiles';
+  import { planFor, saveTiles, storageUsedMb, tileSource } from '../lib/offlineTiles';
 
   document.querySelectorAll<HTMLElement>('[data-save]').forEach(async (box) => {
     const id = box.dataset.save!;
@@ -39,7 +39,8 @@ const { stop } = Astro.props;
       $('[data-used]').textContent = mb == null ? '—' : `${mb} MB`;
     };
 
-    const plan = planFor(bbox);
+    const source = await tileSource();
+    const plan = planFor(bbox, source ?? 'own');
     $('[data-est]').innerHTML = `${plan.estimateMb} MB · ${plan.tiles.length} ${msg('tiles')}`;
     showUsed();
     let saved: string | null = null;
@@ -52,11 +53,12 @@ const { stop } = Astro.props;
     go.addEventListener('click', async () => {
       if (!navigator.onLine) return say(msg('offline'));
       if (!navigator.serviceWorker?.controller) return say(msg('noSw'));
-      if (!(await tilesAvailable())) return say(msg('noTiles'));
+      const src = source ?? (await tileSource());
+      if (!src) return say(msg('noTiles'));
       go.disabled = true;
       bar.hidden = false;
       say(msg('saving'));
-      const { failed } = await saveTiles(bbox, (d, t) => {
+      const { failed } = await saveTiles(bbox, src, (d, t) => {
         bar.value = d / t;
         status.innerHTML = `${msg('saving')} ${Math.round((d / t) * 100)}%`;
       });

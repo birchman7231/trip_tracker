@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import TabBar from '../components/TabBar.astro';
-import PlaceholderBanner from '../components/PlaceholderBanner.astro';
 import NamePicker from '../components/react/NamePicker';
 import { DEFAULT_LANG } from '../i18n/ui';
 import { trip } from '../lib/data';
@@ -12,10 +11,8 @@ interface Props {
   tabs?: boolean;
   /** Full-height app screen (map): no page scroll. */
   fullscreen?: boolean;
-  /** Cards shown to strangers (driver, lost) skip the placeholder banner. */
-  banner?: boolean;
 }
-const { title, tabs = true, fullscreen = false, banner = true } = Astro.props;
+const { title, tabs = true, fullscreen = false } = Astro.props;
 ---
 <!doctype html>
 <html lang={DEFAULT_LANG} data-lang={DEFAULT_LANG}>
@@ -34,10 +31,6 @@ const { title, tabs = true, fullscreen = false, banner = true } = Astro.props;
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Reis" />
     <script is:inline>
-      try {
-        var l = localStorage.getItem('tc.lang');
-        if (l === 'et' || l === 'en') { document.documentElement.dataset.lang = l; document.documentElement.lang = l; }
-      } catch (e) {}
       (function () {
         var upd = function () { document.documentElement.classList.toggle('is-offline', !navigator.onLine); };
         upd(); addEventListener('online', upd); addEventListener('offline', upd);
@@ -45,7 +38,6 @@ const { title, tabs = true, fullscreen = false, banner = true } = Astro.props;
     </script>
   </head>
   <body class:list={{ fullscreen }}>
-    {banner && <PlaceholderBanner />}
     <slot />
     {tabs && <TabBar />}
     <script>
@@ -55,6 +47,6 @@ const { title, tabs = true, fullscreen = false, banner = true } = Astro.props;
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       }
     </script>
-    {tabs && <NamePicker client:idle travellers={trip.travellers.map(({ id, name, color }) => ({ id, name, color }))} />}
+    {tabs && <NamePicker client:idle travellers={trip.travellers.filter((t) => !t.placeholder).map(({ id, name, color }) => ({ id, name, color }))} />}
   </body>
 </html>

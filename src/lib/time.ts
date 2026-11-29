@@ -85,6 +85,7 @@ export const fmtShort = (date: string) => {
 /** "20.–24. dets" / "20–24 Dec", across months "29. dets – 3. jaan" / "29 Dec – 3 Jan" */
 export function fmtRange(a: string, b: string): Localized {
   const A = md(a), B = md(b);
+  if (a === b) return { et: `${A.d}. ${MON.et[A.m]}`, en: `${A.d} ${MON.en[A.m]}` };
   if (A.m === B.m) return { et: `${A.d}.–${B.d}. ${MON.et[B.m]}`, en: `${A.d}–${B.d} ${MON.en[B.m]}` };
   return { et: `${A.d}. ${MON.et[A.m]} – ${B.d}. ${MON.et[B.m]}`, en: `${A.d} ${MON.en[A.m]} – ${B.d} ${MON.en[B.m]}` };
 }

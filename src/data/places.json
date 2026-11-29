@@ -1,476 +1,826 @@
 {
   "places": [
     {
-      "id": "hanoi-hoan-kiem",
-      "stopId": "hanoi",
-      "name": "Hồ Hoàn Kiếm",
-      "tier": "popular",
-      "lat": 21.0287,
-      "lng": 105.8524,
-      "note": {
-        "et": "Järv vanalinna südames; nädalavahetustel autovaba.",
-        "en": "Lake at the heart of the Old Quarter; car-free on weekends."
-      },
-      "bestTime": {
-        "et": "koidikul",
-        "en": "dawn"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hanoi-temple-literature",
-      "stopId": "hanoi",
-      "name": "Văn Miếu",
-      "tier": "popular",
-      "lat": 21.0293,
-      "lng": 105.8355,
-      "note": {
-        "et": "Kirjanduse tempel, Vietnami esimene ülikool.",
-        "en": "Temple of Literature, Vietnam's first university."
-      },
-      "bestTime": {
-        "et": "avamisel 08:00",
-        "en": "at opening, 08:00"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hanoi-long-bien",
-      "stopId": "hanoi",
-      "name": "Cầu Long Biên",
-      "tier": "hidden",
-      "lat": 21.0434,
-      "lng": 105.8592,
-      "note": {
-        "et": "Vana raudsild; jalgsi üle, rongid mööda.",
-        "en": "Old iron bridge; walk across as trains pass."
-      },
-      "bestTime": {
-        "et": "päikesetõus",
-        "en": "sunrise"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hanoi-flower-market",
-      "stopId": "hanoi",
-      "name": "Chợ hoa Quảng Bá",
-      "tier": "hidden",
-      "lat": 21.0657,
-      "lng": 105.8268,
-      "note": {
-        "et": "Öine lilleturg, hulgimüük.",
-        "en": "Night wholesale flower market."
-      },
-      "bestTime": "02:00–05:00",
-      "placeholder": true
-    },
-    {
-      "id": "nb-trang-an",
-      "stopId": "ninh-binh",
-      "name": "Tràng An",
-      "tier": "popular",
-      "lat": 20.2546,
-      "lng": 105.9161,
-      "note": {
-        "et": "Sõudepaat koobaste vahel, 2–3 h.",
-        "en": "Rowing boat through caves, 2–3 h."
-      },
-      "bestTime": {
-        "et": "enne 08:00",
-        "en": "before 08:00"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "nb-hang-mua",
-      "stopId": "ninh-binh",
-      "name": "Hang Múa",
-      "tier": "popular",
-      "lat": 20.2353,
-      "lng": 105.9283,
-      "note": {
-        "et": "500 trepiastet, vaade riisipõldudele.",
-        "en": "500 steps, view over the rice fields."
-      },
-      "bestTime": {
-        "et": "päikeseloojang",
-        "en": "sunset"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "nb-am-tien",
-      "stopId": "ninh-binh",
-      "name": "Động Am Tiên",
-      "tier": "hidden",
-      "lat": 20.2939,
-      "lng": 105.9047,
-      "note": {
-        "et": "Vaikne koopatempel orus, vähe külastajaid.",
-        "en": "Quiet cave temple in a valley, few visitors."
-      },
-      "bestTime": {
-        "et": "pärastlõuna",
-        "en": "afternoon"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hoian-chua-cau",
-      "stopId": "hoi-an",
-      "name": "Chùa Cầu",
-      "tier": "popular",
-      "lat": 15.877,
-      "lng": 108.3263,
-      "note": {
-        "et": "Jaapani sild, linna sümbol.",
-        "en": "Japanese bridge, the town's symbol."
-      },
-      "bestTime": {
-        "et": "enne rahvamassi, enne 08:00",
-        "en": "before the crowds, before 08:00"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hoian-lanterns",
-      "stopId": "hoi-an",
-      "name": "Phố cổ Hội An",
-      "tier": "popular",
-      "lat": 15.8768,
-      "lng": 108.329,
-      "note": {
-        "et": "Vanalinna laternad. Paadisõit An Hội silla juurest.",
-        "en": "Old town lanterns. Boat ride from An Hội bridge."
-      },
-      "bestTime": {
-        "et": "pärast 18:00",
-        "en": "after 18:00"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hoian-an-bang",
-      "stopId": "hoi-an",
-      "name": "Biển An Bàng",
-      "tier": "popular",
-      "lat": 15.9136,
-      "lng": 108.3417,
-      "note": {
-        "et": "Rand, 5 km vanalinnast.",
-        "en": "Beach, 5 km from the old town."
-      },
-      "bestTime": {
-        "et": "hommikuti",
-        "en": "mornings"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hoian-my-son",
-      "stopId": "hoi-an",
-      "name": "Mỹ Sơn",
-      "tier": "popular",
-      "lat": 15.764,
-      "lng": 108.124,
-      "note": {
-        "et": "Tšampa templivaremed džunglis, 1 h autoga.",
-        "en": "Cham temple ruins in the jungle, 1 h by car."
-      },
-      "bestTime": {
-        "et": "avamisel 06:00",
-        "en": "at opening, 06:00"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hoian-tra-que",
-      "stopId": "hoi-an",
-      "name": "Làng rau Trà Quế",
-      "tier": "hidden",
-      "lat": 15.903,
-      "lng": 108.338,
-      "note": {
-        "et": "Ürdiaiad, rattaga 3 km.",
-        "en": "Herb gardens, 3 km by bike."
-      },
-      "bestTime": {
-        "et": "hommik",
-        "en": "morning"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "hoian-thanh-ha",
-      "stopId": "hoi-an",
-      "name": "Làng gốm Thanh Hà",
-      "tier": "hidden",
-      "lat": 15.879,
-      "lng": 108.3,
-      "note": {
-        "et": "Keraamikaküla, 3 km lääne.",
-        "en": "Pottery village, 3 km west."
-      },
-      "bestTime": {
-        "et": "pärastlõuna",
-        "en": "afternoon"
-      },
-      "placeholder": true
-    },
-    {
-      "id": "saigon-ben-thanh",
+      "id": "sg-phu-my-hung",
       "stopId": "saigon",
-      "name": "Chợ Bến Thành",
-      "tier": "popular",
-      "lat": 10.7725,
-      "lng": 106.698,
-      "note": {
-        "et": "Suur turg; kauple.",
-        "en": "Big market; haggle."
-      },
-      "bestTime": {
-        "et": "hommik",
-        "en": "morning"
-      },
-      "placeholder": true
+      "name": "Phú Mỹ Hưng ja Crescent Lake",
+      "kind": "idea",
+      "themes": ["eluolu", "õhtu"],
+      "lat": 10.729,
+      "lng": 106.7187,
+      "summary": "Hotelli lähedal: järveäärne promenaad, kus kohalikud õhtuti jalutavad.",
+      "story": [
+        "See linnaosa ehitati 1990ndatel madala soomaa peale ja tundub peaaegu teine riik: laiad tänavad, puud, pingid ja poolkuu kujuline järv. Siin elab palju Korea ja Taiwani perekondi, nii et ka toit on segane ja hea.",
+        "Esimeseks õhtuks on see ideaalne. Pole vaja kesklinna kaosesse sõita, aga Vietnam on ikka ümberringi: perekonnad pildistavad, lapsed sõidavad rulluiskudega, tänavamüüjad müüvad grillitud maisi."
+      ],
+      "look": "Starlight Bridge, sild, mille tuled õhtuti värvi vahetavad.",
+      "tip": "Grabiga on hotellist siia 5–10 minutit.",
+      "bestTime": "pärast päikeseloojangut",
+      "approx": true
     },
     {
-      "id": "saigon-war-remnants",
+      "id": "sg-post-office",
       "stopId": "saigon",
-      "name": "Bảo tàng Chứng tích Chiến tranh",
-      "tier": "popular",
+      "name": "Saigoni keskpostkontor",
+      "nameLocal": "Bưu điện Thành phố",
+      "kind": "idea",
+      "themes": ["ajalugu"],
+      "lat": 10.7799,
+      "lng": 106.7,
+      "summary": "Prantsuse aja raudtee-jaama moodi postkontor, mis töötab siiani.",
+      "story": [
+        "Postkontor valmis 1891. aastal, kui Saigon oli Prantsuse Kotšiinahiina pealinn. Hoone kaarjas raudkonstruktsiooniga saal meenutab vana Euroopa raudteejaama. Sageli öeldakse, et selle projekteeris Gustave Eiffel, aga tegelik arhitekt oli Alfred Foulhoux.",
+        "Vietnamlastele ei ole see muuseum, vaid päris postkontor. Siit saab kaarte saata, ja see on üks väheseid kohti, kus koloniaalaeg ja tänane Vietnam rahumeeli kõrvuti elavad."
+      ],
+      "look": "Saali otsas on suur Hồ Chí Minhi portree ja seintel vanad kaardid Saigonist ja Kambodžast.",
+      "tip": "Saada siit postkaart koju. See jõuab kohale ilmselt pärast teid.",
+      "bestTime": "hommikul"
+    },
+    {
+      "id": "sg-notre-dame",
+      "stopId": "saigon",
+      "name": "Saigoni Jumalaema katedraal",
+      "nameLocal": "Nhà thờ Đức Bà",
+      "kind": "idea",
+      "themes": ["usk", "ajalugu"],
+      "lat": 10.7798,
+      "lng": 106.699,
+      "summary": "Punastest tellistest katedraal, mis ehitati Prantsusmaalt toodud materjalist.",
+      "story": [
+        "Prantslased ehitasid katedraali aastatel 1863–1880 ja tõid punased tellised laevadega Prantsusmaalt. Need on aastakümneid püsinud ilma krohvita. Katoliiklasi on Vietnamis umbes seitse protsenti, Aasia mõistes palju, ja lõunas on neid eriti.",
+        "Katedraal on olnud aastaid renoveerimisel. Väljast on see ikka vaatamist väärt, sisse ei pruugi pääseda."
+      ],
+      "look": "Esiväljakul on Neitsi Maarja kuju, mis 2005. aastal väidetavalt „nuttis“ ja tõi kohale tuhandeid inimesi.",
+      "tip": "Postkontor on üle tee, nii et need kaks käib läbi ühe korraga.",
+      "bestTime": "hommikul"
+    },
+    {
+      "id": "sg-independence-palace",
+      "stopId": "saigon",
+      "name": "Iseseisvuse palee",
+      "nameLocal": "Dinh Độc Lập",
+      "kind": "idea",
+      "themes": ["ajalugu"],
+      "lat": 10.777,
+      "lng": 106.6953,
+      "summary": "Lõuna-Vietnami presidendipalee, kus 30. aprillil 1975 sõda lõppes.",
+      "story": [
+        "Hoone on 1960ndate modernismi ilus näide, selle projekteeris Vietnami arhitekt Ngô Viết Thụ. Siin töötas Lõuna-Vietnami president. 30. aprillil 1975 sõitis Põhja-Vietnami tank läbi värava, ja just see pilt on Vietnami ajalooraamatutes sõja lõpp.",
+        "Sees on kõik jäetud nagu 1975. aastal: nõupidamissaalid, kinosaal, katusel helikopteriplats ja keldris punkri sideruumid oma vanade raadiotega."
+      ],
+      "look": "Õuel seisvad kaks tanki on koopiad neist, mis väravast sisse sõitsid. Keldris on sõjaaegsed kaardid seintel.",
+      "tip": "Ostke pilet kassast. Lõunapausi ajal (umbes 11.30–13) on uksed kinni.",
+      "bestTime": "kohe avamisel"
+    },
+    {
+      "id": "sg-war-museum",
+      "stopId": "saigon",
+      "name": "Sõjamuuseum",
+      "nameLocal": "Bảo tàng Chứng tích Chiến tranh",
+      "kind": "idea",
+      "themes": ["ajalugu"],
       "lat": 10.7795,
       "lng": 106.6921,
-      "note": {
-        "et": "Sõjamuuseum. Raske, aga oluline.",
-        "en": "War Remnants Museum. Heavy but important."
-      },
-      "bestTime": {
-        "et": "avamisel",
-        "en": "at opening"
-      },
-      "placeholder": true
+      "summary": "Raske, aga oluline muuseum sõjast vietnamlaste vaatenurgast.",
+      "story": [
+        "Muuseum näitab Vietnami sõda sellisena, nagu seda siin mäletatakse: pommitamised, napalm ja oranž agent, mille tagajärjed on tunda tänaseni. Fotod on tehtud suures osas välismaa sõjafotograafide poolt, ka nende, kes sõjas hukkusid.",
+        "See ei ole tasakaalustatud ajalookäsitlus ja ei püüagi olla. Aga selle järel saad aru, miks vanemad vietnamlased räägivad „Ameerika sõjast“ ja miks nad on sellest hoolimata ameeriklaste vastu nii sõbralikud."
+      ],
+      "look": "Õuel on lennukid, helikopterid ja vangla „tiigripuurid“.",
+      "tip": "Väga emotsionaalne näitus, eriti oranži agendi saal. Noorematega tasub enne rääkida, mida seal näeb.",
+      "bestTime": "hommikul, 1–2 tundi"
     },
     {
-      "id": "saigon-ho-thi-ky",
+      "id": "sg-ben-thanh",
       "stopId": "saigon",
-      "name": "Hẻm Hồ Thị Kỷ",
-      "tier": "hidden",
-      "lat": 10.7658,
-      "lng": 106.6797,
-      "note": {
-        "et": "Toidu-allee, kohalikud söövad siin.",
-        "en": "Food alley where locals eat."
-      },
-      "bestTime": {
-        "et": "õhtu",
-        "en": "evening"
-      },
-      "placeholder": true
+      "name": "Bến Thànhi turg",
+      "nameLocal": "Chợ Bến Thành",
+      "kind": "idea",
+      "themes": ["toit", "eluolu"],
+      "lat": 10.7725,
+      "lng": 106.698,
+      "summary": "Saigoni kuulsaim turg kellatorniga, valmis 1914.",
+      "story": [
+        "Turg on olnud siin üle saja aasta ja selle kellatorn on üks linna sümboleid. Sees on kõike: kangad, kohv, kuivatatud kala, suveniirid ja hommikuti söögiputkad, kus kohalikud enne tööd söövad.",
+        "Turistide jaoks on hinnad siin kõrgemad kui mujal. Kaubelda tuleb, viisakalt ja naeratades. Toiduputkad on aga turu parim osa."
+      ],
+      "look": "Turu keskel on söögiosa, kus võib proovida bánh xèo'd (krõbe riisipannkook) või cơm tấmi (murtud riis grilllihaga).",
+      "tip": "Õhtul, kui turg sulgub, avatakse ümber turu tänavatoiduputkad.",
+      "bestTime": "hommikul või õhtul"
     },
     {
-      "id": "saigon-cafe-apartments",
+      "id": "sg-cafe-apartments",
       "stopId": "saigon",
-      "name": "Chung cư 42 Nguyễn Huệ",
-      "tier": "hidden",
+      "name": "Kohvikumaja Nguyễn Huệ 42",
+      "nameLocal": "Chung cư 42 Nguyễn Huệ",
+      "kind": "idea",
+      "themes": ["eluolu", "toit"],
       "lat": 10.774,
       "lng": 106.704,
-      "note": {
-        "et": "Vana kortermaja täis kohvikuid.",
-        "en": "Old apartment block full of cafés."
-      },
-      "bestTime": {
-        "et": "pärastlõuna",
-        "en": "afternoon"
-      },
-      "placeholder": true
+      "summary": "Vana kortermaja, mille iga korter on nüüd väike kohvik.",
+      "story": [
+        "1960ndatel ehitatud kortermaja kõrvale tuli jalakäijate tänav, ja korterite asemele kohvikud, teepoed ja väikesed butiigid. Igal korrusel on uks, mille taga on keegi oma maailm.",
+        "Vietnam on kohvimaa: maailmas toodab rohkem kohvi ainult Brasiilia. Siin on hea koht proovida cà phê sữa đá'd, magusat jääkohvi kondenspiimaga, või kookoskohvi."
+      ],
+      "look": "Rõdudelt avaneb vaade Nguyễn Huệ jalakäijate tänavale ja raekojale.",
+      "tip": "Lift on tasuline (paar tuhat đồngi), trepp on tasuta ja põnevam.",
+      "bestTime": "pärastlõunal"
     },
     {
-      "id": "cantho-cai-rang",
-      "stopId": "can-tho",
-      "name": "Chợ nổi Cái Răng",
-      "tier": "popular",
-      "lat": 10.009,
-      "lng": 105.747,
-      "note": {
-        "et": "Ujuvturg; paat kaldalt.",
-        "en": "Floating market; boat from the quay."
-      },
-      "bestTime": "05:30–08:00",
-      "placeholder": true
+      "id": "sg-jade-emperor",
+      "stopId": "saigon",
+      "name": "Jade keisri pagood",
+      "nameLocal": "Chùa Ngọc Hoàng",
+      "kind": "idea",
+      "themes": ["usk"],
+      "lat": 10.792,
+      "lng": 106.6981,
+      "summary": "Suitsune taoistlik tempel, mille ehitasid Hiina sisserändajad 1909.",
+      "story": [
+        "Templi ehitas Kantoni kogukond 20. sajandi alguses ja see on pühendatud Jade keisrile, taoistliku taeva valitsejale. Sees on hämar, viiruk põleb ja puust kujud vaatavad igalt seinalt.",
+        "Siin on hästi näha, kuidas vietnamlaste usk on segu: budism, taoism, konfutsianism ja esivanemate austamine elavad ühes majas, ja keegi ei näe selles vastuolu."
+      ],
+      "look": "Templi kõrval on tiik kilpkonnadega, ja üks saal on pühendatud jumalannale, kes aitab lapsi saada.",
+      "tip": "Õlad ja põlved kaetud, häält ei tõsteta.",
+      "bestTime": "hommikul"
     },
     {
-      "id": "cantho-binh-thuy",
+      "id": "sg-food-tour",
+      "stopId": "saigon",
+      "name": "Öine söögiralli mopeedi tagaistmel",
+      "kind": "idea",
+      "themes": ["toit", "õhtu"],
+      "lat": 10.77,
+      "lng": 106.695,
+      "summary": "Soovitatud: giidid sõidutavad mopeediga mööda linna ja peatuvad tänavatoidu juures.",
+      "story": [
+        "Saigoni tänavatoitu on võimatu üksi läbi süüa, sest parimad kohad on alleedes, plastiktaburetid kõnniteel ja menüü ainult vietnami keeles. Söögituuril istud juhi taga ja sõidad läbi linna, mis öösel alles ärkab.",
+        "Tavaliselt proovitakse kuut-seitset asja: grillitud teod, bánh mì, bò lá lốt (veiseliha betellehes), magusad supid ja lõpuks midagi, millest sa poleks julgenud tellida."
+      ],
+      "look": "Kuidas kogu liiklus voolab nagu vesi ümber kivide.",
+      "tip": "Broneeri ette. Kiivrid antakse, aga pikad püksid on mopeedil mõistlikud. Ütle ette, kui midagi ei söö.",
+      "bestTime": "18:00–22:00",
+      "approx": true
+    },
+    {
+      "id": "sg-milonga",
+      "stopId": "saigon",
+      "name": "Milonga: Miss Saigon Tango",
+      "kind": "plan",
+      "themes": ["õhtu"],
+      "lat": 10.7905,
+      "lng": 106.6905,
+      "summary": "Reede õhtul tango Tân Định linnaosas (Anneli plaan).",
+      "story": [
+        "Tango on Saigonis väike, aga väga elav kogukond. Miss Saigon Tango on üks linna tangokluppe ja korraldab koos teistega ka Saigoni tangonädalavahetusi ja maratone.",
+        "Milonga on tantsuõhtu, kus kehtivad samad koodid kui Buenos Aireses: kutse silmside ja noogutusega (cabeceo), kolm-neli lugu ühes tandas. Kohalikud on külaliste suhtes uudishimulikud ja sõbralikud."
+      ],
+      "look": "Tân Định linnaosa ise: siin on roosa kirik ja öine turg.",
+      "tip": "Aadress on Nguyễn Hữu Cầu 85, Tân Định. Kontrolli Facebookist, kas sel reedel on milonga ja mis kell.",
+      "bestTime": "reede õhtu",
+      "approx": true
+    },
+    {
+      "id": "sg-bui-vien",
+      "stopId": "saigon",
+      "name": "Bùi Viện",
+      "kind": "idea",
+      "themes": ["õhtu"],
+      "lat": 10.7673,
+      "lng": 106.693,
+      "summary": "Seljakotirändurite pidutänav: vali muusika, õlu ja inimeste vaatamine.",
+      "story": [
+        "Õhtuti suletakse tänav autodele ja see muutub üheks suureks baariks. Plasttoolid seisavad otse tänaval, muusika kõlab igast uksest ja kõik on veidi liiga vali.",
+        "See ei ole „päris Vietnam“, aga Saigoni öö ühe osana tasub korra läbi jalutada."
+      ],
+      "look": "Kohalikud müüjad, kes pakuvad grillitud kalmaare ja tuld neelavaid etendusi.",
+      "tip": "Telefon ja rahakott hoia esitaskus. Taskuvargaid on siin rohkem kui mujal.",
+      "bestTime": "pärast 21:00"
+    },
+    {
+      "id": "sg-cu-chi",
+      "stopId": "saigon",
+      "name": "Củ Chi tunnelid",
+      "nameLocal": "Địa đạo Củ Chi",
+      "kind": "idea",
+      "themes": ["ajalugu"],
+      "lat": 11.143,
+      "lng": 106.464,
+      "summary": "Sissisõja maa-alune linn: üle 200 km kitsaid tunneleid.",
+      "story": [
+        "Tunnelid kaevati käsitsi juba Prantsuse sõja ajal ja neid laiendati Ameerika sõja ajal. Siin olid haiglad, köögid, magamiskohad ja laskemoonaladud, kõik nii kitsad, et suur eurooplane mahub sinna vaevu.",
+        "Tunnelid asuvad Saigonist umbes poolteist tundi põhja pool, nii et see on poolepäevane käik. Meie plaani see praegu ei mahu, aga kui reede on vaba, on see võimalus."
+      ],
+      "look": "Bến Dượci tunnelites on mõned lõigud turistidele laiemaks tehtud, aga ka need on kitsad.",
+      "tip": "Klaustrofoobia korral jää maapinnale, seal on palju vaadata.",
+      "bestTime": "hommikul"
+    },
+    {
+      "id": "mk-cai-be",
+      "stopId": "mekong",
+      "name": "Cái Bè ja selle kirik",
+      "kind": "plan",
+      "themes": ["usk", "eluolu"],
+      "lat": 10.336,
+      "lng": 106.032,
+      "summary": "Jõeäärne linnake, mille gooti stiilis kirikut vaatame paadist.",
+      "story": [
+        "Cái Bè oli kunagi kuulus oma ujuvturu poolest. Nüüd, kui teed ja sillad on paadid välja vahetanud, on turg peaaegu kadunud, aga jõgi on endiselt linna peatänav.",
+        "Kaldal seisev kirik on prantsuse ajast. Mekongi deltas on palju katoliku kogukondi ja kirik keset rohelust ja kookospalme on üks delta tüüpilisemaid vaateid."
+      ],
+      "look": "Majad kaldal on postide peal ja uks vaatab jõe poole, sest just sealt saabub külaline.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "mk-tan-phong",
+      "stopId": "mekong",
+      "name": "Tân Phongi saar ja sõudepaat",
+      "nameLocal": "Cù lao Tân Phong",
+      "kind": "plan",
+      "themes": ["loodus", "eluolu"],
+      "lat": 10.305,
+      "lng": 106.045,
+      "summary": "Väikeste kanalite labürint, kus paati liigutab sõudja aer.",
+      "story": [
+        "Suurel jõel on mootorpaadid, aga saarte sees on kanalid nii kitsad ja madalad, et seal liigutakse sõudepaadiga. Sõudja seisab paadi taga ja lükkab aeru sellise rütmiga, mida ta on teinud lapsest saati.",
+        "Kanalite kohal on vesipalmid (dừa nước), mille lehtedest tehti varem majade katuseid. Nende vilju müüakse ka magusaks joogiks."
+      ],
+      "look": "Väikesed sillad, mis on tehtud ühest-kahest puutüvest. Neid kutsutakse „ahvisildadeks“.",
+      "tip": "Päikeseprillid ja müts. Vesi peegeldab rohkem, kui arvad.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "mk-don-ca-tai-tu",
+      "stopId": "mekong",
+      "name": "Viljaaed ja đờn ca tài tử",
+      "kind": "plan",
+      "themes": ["toit", "eluolu"],
+      "lat": 10.302,
+      "lng": 106.05,
+      "summary": "Troopilised viljad, tee ja lõuna-Vietnami rahvamuusika, mis on UNESCO pärandi nimekirjas.",
+      "story": [
+        "Đờn ca tài tử on Mekongi delta muusika, mis sündis 19. sajandi lõpus: väike ansambel keelpillidega ja laulja, kes laulab armastusest, kodust ja jõest. Algselt mängisid seda amatöörid oma rõõmuks, sellest ka nimi, mis tähendab umbes „amatööride muusika“. 2013 kanti see UNESCO vaimse kultuuripärandi nimekirja.",
+        "Laual on sel ajal see, mida aed annab: pomelo, rambutan, draakonivili, longan, ja kui veab, siis sapodilla."
+      ],
+      "look": "Kitarr, mille kaelal on vahed sügavaks õõnestatud (đàn ghi-ta phím lõm). Nii saab keelt painutada ja noot hakkab värisema nagu laulja hääl.",
+      "tip": "Kui tuuakse puuvilju soola-pipra-tšilli seguga, proovi. Nii süüakse siin ananassi, mangot ja guajaavi.",
+      "bestTime": "keskpäeval",
+      "approx": true
+    },
+    {
+      "id": "mk-hyacinth",
+      "stopId": "mekong",
+      "name": "Rattaga küla vahel ja vesihüatsindi punumine",
+      "kind": "plan",
+      "themes": ["käsitöö", "eluolu"],
+      "lat": 10.299,
+      "lng": 106.04,
+      "summary": "Küla igapäevaelu: aiad, kool, kirik, pagood ja käsitöökoda.",
+      "story": [
+        "Vesihüatsint tuli Vietnami 20. sajandi alguses ilutaimena Lõuna-Ameerikast, aga levis nii kiiresti, et ummistas kanaleid ja jõgesid. Mekongi inimesed leidsid sellele kasutuse: varred kuivatatakse ja punutakse korvideks, kottideks, mattideks ja kingadeks.",
+        "Rattasõit läbi küla näitab, kuidas siin elatakse: kool, kus lapsed tulevad rattaga, pagood ja kirik peaaegu kõrvuti, ja majad, mille ees on altar esivanematele."
+      ],
+      "look": "Esivanemate altar peaaegu iga maja ees või sees: foto, viiruk ja puuviljad.",
+      "tip": "Rattad on lihtsad ja ilma käikudeta. Rajad on kitsad, nii et mopeedidele tuleb teed anda.",
+      "bestTime": "keskpäeval",
+      "approx": true
+    },
+    {
+      "id": "mk-an-binh",
+      "stopId": "mekong",
+      "name": "Üle Mekongi An Bìnhi saarele",
+      "nameLocal": "Cù lao An Bình",
+      "kind": "plan",
+      "themes": ["loodus", "eluolu"],
+      "lat": 10.268,
+      "lng": 105.998,
+      "summary": "Paadisõit üle ühe maailma pikima jõe ja ööbimine pere juures.",
+      "story": [
+        "Mekong algab Tiibeti mägedest ja voolab umbes 4900 km läbi Hiina, Myanmari, Laose, Tai ja Kambodža, enne kui jõuab siia. Vietnamlased kutsuvad seda Cửu Longiks, „Üheksaks draakoniks“, sest delta laguneb mereni jõudes üheksaks suudmeks.",
+        "An Bình on üks suuremaid saari jõe sees ja selle pinnas on viljakas: igal aastal toob vesi uut muda. Siin kasvavad longanid, rambutanid ja apelsinid, ja siin ööbime Út Trinhi pere juures."
+      ],
+      "look": "Jõe värv: pruun nagu kakao. See ei ole reostus, vaid muda, mis toob põldudele toitu.",
+      "tip": "Homestays on lihtne, aga puhas. Taskulamp ja putukatõrjevahend kuluvad ära.",
+      "bestTime": "pärastlõunal"
+    },
+    {
+      "id": "mk-workshops",
+      "stopId": "mekong",
+      "name": "Riisipaber, kookoskommid ja paisutatud riis",
+      "kind": "plan",
+      "themes": ["käsitöö", "toit"],
+      "lat": 10.271,
+      "lng": 106.002,
+      "summary": "Väikesed perefirmad, kus näeb, kuidas igapäevased maiustused valmivad.",
+      "story": [
+        "Riisipaber valmib nii: riisitaigen valatakse õhukeseks kihiks auru kohal, tõstetakse bambusmattidele ja kuivatatakse päikese käes. Mattide võre jääb paberile mustriks.",
+        "Kookoskommid keedetakse kookospiimast ja suhkrust, ja paisutatud riis valmib kuumas liivas, kus see pauguga lahti hüppab. Kõik on tehtud käsitsi ja suures osas samamoodi nagu sada aastat tagasi."
+      ],
+      "look": "Kuidas kookoskommid lõigatakse ja pakitakse käsitsi, kiiremini, kui silm jälgida jõuab.",
+      "tip": "Kookoskommid on head kingitused koju. Vaata, et oleks hermeetiline pakend.",
+      "bestTime": "pärastlõunal",
+      "approx": true
+    },
+    {
+      "id": "mk-cooking",
+      "stopId": "mekong",
+      "name": "Õhtusöök pere köögis",
+      "kind": "plan",
+      "themes": ["toit", "eluolu"],
+      "lat": 10.268,
+      "lng": 105.998,
+      "summary": "Teeme koos perega süüa ja sööme koos.",
+      "story": [
+        "Tõenäoliselt on laual elefandikõrva kala (cá tai tượng), mis praetakse püsti, nii et soomused jäävad krõbedaks, ja mähitakse siis koos ürtide ja riisinuudlitega riisipaberisse. Kõrvale bánh xèo, krõbe pannkook krevettide ja idudega.",
+        "Vietnami lauas pole eraldi portsjoneid: kõik on keskel ja igaüks võtab oma pulkadega. Vanim alustab."
+      ],
+      "look": "Kui palju ürte on igal toidul: piparmünt, koriander, Tai basiilik, perilla ja paar sellist, millel eesti keeles nime polegi.",
+      "tip": "Pulgad ei jäeta püsti riisi sisse: see meenutab matuse viirukit.",
+      "bestTime": "õhtul",
+      "approx": true
+    },
+    {
+      "id": "mk-mang-thit",
+      "stopId": "mekong",
+      "name": "Mang Thíti tellisepõletusahjud",
+      "kind": "plan",
+      "themes": ["käsitöö", "ajalugu"],
+      "lat": 10.186,
+      "lng": 106.078,
+      "summary": "„Punase savi kuningriik“: sajad kuplikujulised telliseahjud jõe ääres.",
+      "story": [
+        "Mang Thíti jõe ääres on sadu suuri ahje, mis meenutavad mesitaru. Delta savist on siin aastakümneid põletatud telliseid, katusekive ja keraamikat, ja ahjudes kasutatakse kütuseks riisikesti.",
+        "Paljud ahjud seisavad nüüd tühjalt, sest tehaste tellised on odavamad. Ja nii on see paik praegu nii elav töökoht kui ka ilus varemete väli. Osa ahjudest on muudetud kohvikuteks ja muuseumiks."
+      ],
+      "look": "Ahjude värv: telliste punane, sammal ja hall tuhk.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "mk-catfish",
+      "stopId": "mekong",
+      "name": "Ujuvküla ja säga kasvatus",
+      "kind": "plan",
+      "themes": ["eluolu", "toit"],
+      "lat": 10.262,
+      "lng": 105.982,
+      "summary": "Majad parvede peal ja kalakasvandused nende all.",
+      "story": [
+        "Kui ostad Eesti poest pangaasiust, on ta suure tõenäosusega pärit siit. Mekongi deltas kasvatatakse cá tra'd ja basa'd, kahte sägaliiki, ja need on üks Vietnami suuremaid ekspordiartikleid.",
+        "Ujuvkülas elavad pered parvede peal, mille all on puurid kaladega. Toitmise ajal hakkab vesi keema, sest tuhanded kalad hüppavad korraga söögi järele."
+      ],
+      "look": "Majaparvede all ujuvad kanistrid ja tünnid, mis hoiavad maja pinnal.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "mk-vinh-long-market",
+      "stopId": "mekong",
+      "name": "Vĩnh Longi turg",
+      "nameLocal": "Chợ Vĩnh Long",
+      "kind": "plan",
+      "themes": ["toit", "eluolu"],
+      "lat": 10.253,
+      "lng": 105.972,
+      "summary": "Delta turg ilma turistideta: kala, krevetid, krabid, maod ja põllurotid.",
+      "story": [
+        "Siin ostavad kohalikud igapäevast toitu ja see on täiesti teine maailm kui Saigoni turistiturud. Kalad hüppavad kausis, krabid on nööriga kinni seotud ja kõik on päeva värske.",
+        "Põlluroti liha on deltas tavaline toit: riisipõldudel elavad rotid söövad ainult vilja ja neid praetakse või grillitakse. Kui pakutakse, võib julgelt proovida."
+      ],
+      "look": "Puuviljade värvid ja kujud, millest pooltel pole sulle nime.",
+      "tip": "Küsi enne pildistamist. Enamasti naeratatakse ja noogutatakse.",
+      "bestTime": "hommikul"
+    },
+    {
+      "id": "ct-ninh-kieu",
       "stopId": "can-tho",
-      "name": "Nhà cổ Bình Thủy",
-      "tier": "hidden",
-      "lat": 10.066,
-      "lng": 105.747,
-      "note": {
-        "et": "Vana koloniaalmaja aiaga.",
-        "en": "Old colonial house with a garden."
-      },
-      "bestTime": {
-        "et": "pärastlõuna",
-        "en": "afternoon"
-      },
-      "placeholder": true
+      "name": "Ninh Kiều promenaad",
+      "nameLocal": "Bến Ninh Kiều",
+      "kind": "idea",
+      "themes": ["õhtu", "eluolu"],
+      "lat": 10.033,
+      "lng": 105.788,
+      "summary": "Cần Thơ jõeäärne promenaad ja ööturg.",
+      "story": [
+        "Õhtuti on promenaad täis peresid, noori ja tantsivaid pensionäre. Jõel sõidavad valgustatud laevad ja kaugemal paistab Cần Thơ suur sild.",
+        "Cần Thơ sild valmis 2010. aastal ja on üks pikimaid Kagu-Aasias. Ehitusel juhtus 2007. aastal üks Vietnami raskemaid tööõnnetusi, kui varises osa sillast."
+      ],
+      "look": "Hồ Chí Minhi kuju jõe ääres ja Cần Thơ ööturu tänavatoit.",
+      "bestTime": "õhtul"
+    },
+    {
+      "id": "ct-cai-rang",
+      "stopId": "can-tho",
+      "name": "Cái Răngi ujuvturg",
+      "nameLocal": "Chợ nổi Cái Răng",
+      "kind": "plan",
+      "themes": ["eluolu", "toit"],
+      "lat": 10.0076,
+      "lng": 105.7468,
+      "summary": "Delta suurim ujuvturg: paadid müüvad puuvilju hulgi, otse paadist paati.",
+      "story": [
+        "Ujuvturud tekkisid, sest delta kanalid olid kauba vedamiseks parimad teed. Talunikud tõid saagi paatidega, kauplejad ostsid selle otse paadist. Siit läks kaup edasi Saigoni ja mujale.",
+        "Igal paadil on mast, mille otsas ripub see, mida müüakse: ananass, kapsas, bataat. Seda posti kutsutakse „cây bẹo“, ja see on turu reklaam. Kui mastis ripub riideese, on müügis paat ise.",
+        "Teed ja sillad on ujuvturud väiksemaks teinud. Kuid Cái Răng on veel elus ja just varahommikul on näha, kuidas see päriselt töötab."
+      ],
+      "look": "Väikesed paadid, mis müüvad kohvi ja nuudlisuppi teistele paatidele.",
+      "tip": "Telli paadist hủ tiếu (nuudlisupp) või kohv: makstakse otse üle reelingu.",
+      "bestTime": "06:00–08:00"
+    },
+    {
+      "id": "ct-hu-tieu",
+      "stopId": "can-tho",
+      "name": "Riisinuudlite töökoda",
+      "kind": "plan",
+      "themes": ["käsitöö", "toit"],
+      "lat": 10.0,
+      "lng": 105.738,
+      "summary": "Kuidas hủ tiếu nuudlid valmivad: aur, mattidel kuivatamine ja lõikamine.",
+      "story": [
+        "Hủ tiếu on lõuna-Vietnami nuudlisupp, mida süüakse hommikuks. Põhjas on phở, lõunas pigem hủ tiếu: selgem puljong, sealiha, krevetid ja natuke magusam maitse.",
+        "Töökojas valatakse riisitaigen õhukesteks lehtedeks, aurutatakse ja kuivatatakse päikese käes. Siis lõigatakse ribadeks. Kõik on näha ühe pilguga, ja see lõhnab nagu värske leib."
+      ],
+      "look": "Kuivatusmatid, mis on laotud nagu õuevaibad.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "ct-khmer-pagoda",
+      "stopId": "can-tho",
+      "name": "Muniransayarami khmeeri pagood",
+      "nameLocal": "Chùa Munirangsyaram",
+      "kind": "idea",
+      "themes": ["usk", "ajalugu"],
+      "lat": 10.0275,
+      "lng": 105.7757,
+      "summary": "Kambodža stiilis budistlik tempel keset Vietnami linna.",
+      "story": [
+        "Mekongi delta oli veel 17. sajandil Khmeeri riigi osa. Vietnamlased asusid siia elama järk-järgult ja khmeerid jäid vähemuseks. Neid kutsutakse khmer kromiks, „alamaa khmeerideks“.",
+        "Templi stiil on kambodžalik: teravad kaarjad katused, kuldsed mustrid ja mungad safranivärvi rüüs. See on hea eelvaade sellele, mida näeme Siem Reapis."
+      ],
+      "look": "Katuse servadel olevad madu-olendid (naga), mis tõusevad nagu leegid.",
+      "bestTime": "pärastlõunal"
+    },
+    {
+      "id": "ht-beach",
+      "stopId": "ho-tram",
+      "name": "Hồ Tràmi rand",
+      "kind": "idea",
+      "themes": ["rand", "loodus"],
+      "lat": 10.4702,
+      "lng": 107.4372,
+      "approx": true,
+      "summary": "Kilomeetreid liiva, männid ja lained otse villa ees.",
+      "story": [
+        "Rand on pikk ja enamasti vaikne, sest suur osa sellest kuulub kuurortidele. Hommikuti tulevad kalurid oma ümarate korvpaatidega (thúng chai) kaldale, ja päeval on rannas rohkem tuult kui inimesi.",
+        "Detsembris puhub kirdetuul ja meri võib olla lainetav. See teeb ujumise kohati ohtlikuks, aga jalutamiseks ja mängimiseks on rand parim."
+      ],
+      "look": "Korvpaadid: ümmargused, punutud bambusest ja tõrvatud. Räägitakse, et need tulid kasutusele, kui prantslased paadid maksustasid: korv ei olnud ametlikult paat.",
+      "tip": "Punane lipp tähendab, et ujuma ei minda. Tagasivool tõmbab kaldast eemale: ujuge mitte vastu, vaid paralleelselt kaldaga.",
+      "bestTime": "6–9 ja 16–18"
+    },
+    {
+      "id": "ht-hot-springs",
+      "stopId": "ho-tram",
+      "name": "Bình Châu kuumaveeallikad",
+      "nameLocal": "Suối khoáng nóng Bình Châu",
+      "kind": "idea",
+      "themes": ["loodus"],
+      "lat": 10.604,
+      "lng": 107.553,
+      "summary": "Geotermilised allikad metsas, kus vesi tuleb maapinnale kuni 80-kraadisena.",
+      "story": [
+        "Umbes 20 km Hồ Tràmist kirdes tuleb maa seest kuuma mineraalvett. Allikate ümber on spaa ja basseinid erineva temperatuuriga vee ja mudavannidega.",
+        "Kõige kuumemates allikates keedetakse mune: ostad korvikese mune, lased need vette ja mõne minuti pärast on need valmis. Seda teevad ka kohalikud ja see on kogu koha kõige lõbusam asi."
+      ],
+      "look": "Aur, mis tõuseb metsast ka palava päeva keskel.",
+      "tip": "Ühendage nõelata mesilaste taluga, sest see on samas kandis.",
+      "bestTime": "hommikupoolikul",
+      "approx": true
+    },
+    {
+      "id": "ht-bee-farm",
+      "stopId": "ho-tram",
+      "name": "Nõelata mesilaste talu",
+      "nameLocal": "Trại ong dú Hồ Tràm",
+      "kind": "idea",
+      "themes": ["loodus", "toit"],
+      "lat": 10.565,
+      "lng": 107.535,
+      "summary": "Longanaed, kus elavad mesilased, kes ei nõela.",
+      "story": [
+        "Nõelata mesilased (ong dú) on pisikesed troopilised mesilased, kes ei nõela. Nende mesi on vedelam ja hapukam kui meie mesi ja seda peetakse ravimiks. Bình Châu kandi talunikud hakkasid neid pidama paar aastat tagasi ja nüüd on see väike turismiäri.",
+        "Talus on üle tuhande taru ühe hektari longanaias. Võib vaadata, kuidas tarud on ehitatud, maitsta mett ja hooajal korjata vilju."
+      ],
+      "look": "Tarud: neid peetakse sageli puutüvede või bambuse sees, ja sissepääs on pisike vahatoru.",
+      "tip": "Täpne asukoht ja lahtiolekuajad: küsige villast või kontrollige enne minekut. Mesi on hea kingitus.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "ht-ho-coc",
+      "stopId": "ho-tram",
+      "name": "Hồ Cốci rand",
+      "nameLocal": "Bãi biển Hồ Cốc",
+      "kind": "idea",
+      "themes": ["rand", "loodus"],
+      "lat": 10.506,
+      "lng": 107.486,
+      "summary": "Vaiksem rand graniitkivide ja metsaga, umbes 10 km kirdes.",
+      "story": [
+        "Hồ Cốc on rand, kus mets tuleb peaaegu veepiirini ja kaldal on suured siledad kivid. Siin on kohalikke rohkem kui turiste, ja rannarestoranid serveerivad värsket mereandi.",
+        "Tee siia läheb läbi Bình Châu–Phước Bửu kaitseala, nii et pool elamusest on sõit ise."
+      ],
+      "look": "Graniitrahnud rannas ja nende vahel väikesed laguunid, kus on lainete eest varju.",
+      "bestTime": "hommikul või pärastlõunal",
+      "approx": true
+    },
+    {
+      "id": "ht-forest",
+      "stopId": "ho-tram",
+      "name": "Bình Châu–Phước Bửu ürgmets",
+      "nameLocal": "Khu bảo tồn Bình Châu – Phước Bửu",
+      "kind": "idea",
+      "themes": ["loodus"],
+      "lat": 10.527,
+      "lng": 107.475,
+      "summary": "Kaitseala, kus rannikuäärne madalikumets on säilinud.",
+      "story": [
+        "See on üks vähestest kohtadest Vietnami lõunarannikul, kus mets on jäänud peaaegu puutumata. Siin elab ahve, linde ja hulk liblikaid, ja metsa keskel on järv.",
+        "Matkarajad on lühikesed ja lihtsad. Mõnus vaheldus rannale, sest metsas on alati paar kraadi jahedam."
+      ],
+      "look": "Puud, millel kasvavad õhujuured ja orhideed.",
+      "tip": "Putukatõrjevahend ja kinnised jalanõud.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "ht-phuoc-hai",
+      "stopId": "ho-tram",
+      "name": "Phước Hải kalaturg",
+      "nameLocal": "Chợ hải sản Phước Hải",
+      "kind": "idea",
+      "themes": ["toit", "eluolu"],
+      "lat": 10.393,
+      "lng": 107.278,
+      "summary": "Kalurisadam, kus saak tuuakse kaldale vara hommikul.",
+      "story": [
+        "Hommikul kella viie ja seitsme vahel tulevad paadid saagiga ja turg on täis: kalmaarid, krabid, krevetid, kalad, mida me ei oska nimetada. Siin ostavad kohalikud restoranid ja kodud.",
+        "Kui villas on köök, siis on see koht, kust osta jõuluõhtuks midagi tõeliselt värsket. Või võid paluda mõnel lähedal asuval restoranil ostetu sulle valmis teha."
+      ],
+      "look": "Kuidas kauplejad kaaluvad mereande vanade kangkaaludega.",
+      "tip": "Võta kaasa kilekott ja sularaha väikestes kupüürides.",
+      "bestTime": "05:00–07:00",
+      "approx": true
+    },
+    {
+      "id": "ht-loc-an",
+      "stopId": "ho-tram",
+      "name": "Lộc Ani laguun",
+      "nameLocal": "Đầm Lộc An",
+      "kind": "idea",
+      "themes": ["toit", "loodus"],
+      "lat": 10.467,
+      "lng": 107.346,
+      "summary": "Laguun kalurite, mangroovide ja mereandide restoranidega.",
+      "story": [
+        "Laguun on kohalike lemmikkoht mereandide söömiseks: valid basseinist, mida soovid, ja see valmistatakse kohe. Hinnad on palju väiksemad kui kuurortides.",
+        "Päikeseloojangu ajal on laguuni vesi kuldne ja kalurid toovad paadid koju."
+      ],
+      "look": "Kalurite võrgud ja puust paadid laguuni kaldal.",
+      "tip": "Küsi hinda kilo kohta enne, kui tellid.",
+      "bestTime": "päikeseloojang",
+      "approx": true
+    },
+    {
+      "id": "ht-vung-tau",
+      "stopId": "ho-tram",
+      "name": "Vũng Tàu ja Kristuse kuju",
+      "nameLocal": "Tượng Chúa Kitô Vua",
+      "kind": "idea",
+      "themes": ["usk", "ajalugu", "rand"],
+      "lat": 10.3268,
+      "lng": 107.0849,
+      "summary": "Rannalinn tunni kaugusel, mäe otsas 32-meetrine Kristuse kuju.",
+      "story": [
+        "Vũng Tàu on Saigoni elanike vana puhkuselinn. Prantslased kutsusid seda Cap Saint-Jacques'iks. Täna on see naftatööstuse ja mereandide linn.",
+        "Väikese mäe tipus seisab avatud kätega Kristuse kuju, mis valmis 1993. Kuju juurde viib umbes 800 astet, ja kuju sees saab trepist ronida õlgadeni, kust avaneb vaade merele ja linnale."
+      ],
+      "look": "Vaade kuju õlalt merele. Ja tuletorn teisel mäel, mis on pärit 19. sajandist.",
+      "tip": "Kuju sisse pääsevad ainult need, kelle õlad ja põlved on kaetud. Mine hommikul, sest astmed päikese käes on rasked.",
+      "bestTime": "hommikul"
+    },
+    {
+      "id": "ht-dinh-co",
+      "stopId": "ho-tram",
+      "name": "Dinh Cô tempel Long Hảis",
+      "nameLocal": "Dinh Cô Long Hải",
+      "kind": "idea",
+      "themes": ["usk"],
+      "lat": 10.382,
+      "lng": 107.242,
+      "summary": "Kalurite tempel noorele naisele, kes kalureid merel kaitseb.",
+      "story": [
+        "Legendi järgi uppus siin 18. sajandil noor tüdruk ja tema keha uhuti kaldale. Kalurid hakkasid teda austama kui merel kaitsjat ja ehitasid talle templi kaljule mere kohale.",
+        "See on hea näide vietnamlaste rahvausust: ametlikud religioonid kõrvale, ja palju väikesi jumalusi ja vaime, kellele kalurid, talunikud ja kauplejad oma palved esitavad."
+      ],
+      "look": "Mere poole avanevad trepid ja kivid, kuhu kalurid toovad ande.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "ht-minh-dam",
+      "stopId": "ho-tram",
+      "name": "Minh Đạmi sissibaas",
+      "nameLocal": "Căn cứ Minh Đạm",
+      "kind": "idea",
+      "themes": ["ajalugu", "loodus"],
+      "lat": 10.408,
+      "lng": 107.262,
+      "summary": "Mäe koopad, kus sissid elasid kaks sõda järjest.",
+      "story": [
+        "Minh Đạmi mägi rannikul oli sissibaas nii Prantsuse kui ka Ameerika sõja ajal. Kivirahnude vahel olevad koopad olid haiglad, köögid ja varjendid, kuhu pommid ei ulatunud.",
+        "Täna on siin mälestusmärk ja matkarajad, ja mäe otsast on üks parimaid vaateid rannikule."
+      ],
+      "look": "Kaljude vahel olevad koopad, kuhu mahub ronima.",
+      "tip": "Long Hảist Phước Hảisse viib kaunis rannikutee, mis sobib ühendada sama päevaga.",
+      "bestTime": "hommikul",
+      "approx": true
+    },
+    {
+      "id": "sr-ticket",
+      "stopId": "siem-reap",
+      "name": "Angkori pilet",
+      "kind": "plan",
+      "themes": ["ajalugu"],
+      "lat": 13.3895,
+      "lng": 103.8726,
+      "summary": "Pileti saab osta ametlikust piletikeskusest või internetist.",
+      "story": [
+        "Angkori templid on kaitseala ja kõikidesse suurematesse templitesse on vaja piletit. Piletiga on ka foto ja seda kontrollitakse templite juures.",
+        "Ühepäevane pilet maksab 37 dollarit, kolmepäevane 62. Meie plaani jaoks on üks või kaks päeva, sõltuvalt sellest, kas 30. hommikul minnakse ka templitesse."
+      ],
+      "tip": "Osta pilet õhtul enne või veebist (Angkor Enterprise). Siis ei pea päikesetõusu ajal järjekorras seisma. Kontrollige hinnad enne.",
+      "bestTime": "eelmisel õhtul",
+      "approx": true
     },
     {
       "id": "sr-angkor-wat",
       "stopId": "siem-reap",
       "name": "Angkor Wat",
-      "tier": "popular",
+      "nameLocal": "អង្គរវត្ត",
+      "kind": "plan",
+      "themes": ["ajalugu", "usk"],
       "lat": 13.4125,
       "lng": 103.867,
-      "note": {
-        "et": "Päikesetõus peegeltiigi ääres.",
-        "en": "Sunrise by the reflecting pool."
-      },
-      "bestTime": "05:00",
-      "placeholder": true,
-      "nameLocal": "អង្គរវត្ត"
+      "summary": "Maailma suurim religioosne ehitis, mis valmis 12. sajandil.",
+      "story": [
+        "Angkor Wati lasi ehitada kuningas Suryavarman II 12. sajandi esimesel poolel. Algselt oli see hindu tempel jumal Višnule, ja hiljem sai sellest budistlik pühamu. Tempel ei ole kunagi päriselt maha jäetud: mungad on siin elanud läbi sajandite.",
+        "Kogu ehitis on kosmose mudel. Keskmised tornid on Meru mägi, jumalate kodu, müürid on maailma servad ja 190 meetrit lai kraav on maailmameri. Kui kõnnid üle silla ja läbi väravate, astud sümboolselt maailma keskmesse.",
+        "Erinevalt teistest templitest vaatab Angkor Wat läände. Seepärast tõuseb päike selle tornide taga ja just see pilt on Kambodža lipul."
+      ],
+      "look": "Idagalerii lõunaosas: Piimaookeani kloppimine. 49 meetri pikkune reljeef, kus jumalad ja deemonid tõmbavad hiiglaslikku madu, et ookeanist surematuse eliksiir välja kloppida.",
+      "tip": "Ülemisse ossa (Bakan) pääseb ainult õlgade ja põlvedega kaetud riietes, ja mitte kõik päevad. Päikesetõusu jaoks ole kohal enne 5.30 ja seisa vasakpoolse tiigi ääres.",
+      "bestTime": "päikesetõus, siis kuni kella 10"
+    },
+    {
+      "id": "sr-angkor-thom",
+      "stopId": "siem-reap",
+      "name": "Angkor Thom ja Lõunavärav",
+      "kind": "plan",
+      "themes": ["ajalugu"],
+      "lat": 13.429,
+      "lng": 103.859,
+      "summary": "Müüriga ümbritsetud kuningalinn, kuhu sisenetakse nägudega väravast.",
+      "story": [
+        "Angkor Thom („Suur linn“) oli Jayavarman VII pealinn 12. sajandi lõpus. Seda ümbritseb ruudukujuline müür, mille külg on kolm kilomeetrit, ja sinna viivad viis väravat. Iga värava kohal on neli hiiglaslikku nägu, mis vaatavad nelja ilmakaare poole.",
+        "Lõunavärava teed ääristab kummalgi pool 54 kivikuju, kes hoiavad käes hiiglaslikku madu. Ühel pool jumalad, teisel pool deemonid, sama lugu mis Angkor Wati reljeefil."
+      ],
+      "look": "Vaata nägusid lähedalt: igaühel on veidi erinev ilme.",
+      "bestTime": "hommikul"
     },
     {
       "id": "sr-bayon",
       "stopId": "siem-reap",
       "name": "Bayon",
-      "tier": "popular",
+      "nameLocal": "ប្រាសាទបាយ័ន",
+      "kind": "plan",
+      "themes": ["ajalugu", "usk"],
       "lat": 13.4412,
       "lng": 103.859,
-      "note": {
-        "et": "Kivinäod tornides.",
-        "en": "Stone faces on the towers."
-      },
-      "bestTime": {
-        "et": "hommik",
-        "en": "morning"
-      },
-      "placeholder": true,
-      "nameLocal": "បាយ័ន"
+      "summary": "Tempel, kus sind vaatavad üle 200 naeratava kivinäo.",
+      "story": [
+        "Bayon on Angkor Thomi keskel ja on Jayavarman VII tempel. Ta oli budistlik kuningas ja tema tornidel on nägu kõigis neljas suunas, üle kahesaja kokku. Kes nad on, vaieldakse siiani: Buddha, bodhisattva Lokeshvara või kuningas ise.",
+        "Bayoni välisgaleriides on reljeefid, mis näitavad igapäevaelu 12. sajandil: turg, kukevõitlused, köök, sõdurid ja kalurid. See on parim pilt sellest, kuidas Angkoris päriselt elati."
+      ],
+      "look": "Idaseinal on reljeef Tonle Sapi järvel peetud lahingust tšammide vastu: vette kukkunuid söövad krokodillid.",
+      "bestTime": "hommikul, enne kella 10"
     },
     {
       "id": "sr-ta-prohm",
       "stopId": "siem-reap",
       "name": "Ta Prohm",
-      "tier": "popular",
+      "nameLocal": "ប្រាសាទតាព្រហ្ម",
+      "kind": "plan",
+      "themes": ["ajalugu", "loodus"],
       "lat": 13.435,
       "lng": 103.889,
-      "note": {
-        "et": "Puujuured templimüüridel.",
-        "en": "Tree roots over temple walls."
-      },
-      "bestTime": {
-        "et": "avamisel 07:00",
-        "en": "at opening, 07:00"
-      },
-      "placeholder": true,
-      "nameLocal": "តាព្រហ្ម"
+      "summary": "Tempel, mis on jäetud džungli kätte, nii et puud kasvavad üle müüride.",
+      "story": [
+        "Jayavarman VII ehitas Ta Prohmi 1186. aastal kloostriks oma ema auks. Kunagi elas ja töötas siin raidkirjade järgi üle 12 000 inimese.",
+        "Kui prantsuse arheoloogid hakkasid 20. sajandil Angkorit puhastama, otsustasid nad selle templi jätta suuresti sellisena, nagu nad selle leidsid. Nii on see tempel, kus näed, mida mets 500 aastaga kivist teeb: puujuured haaravad müüre nagu käed."
+      ],
+      "look": "Tetrameles-puud, mille juured on kasvanud üle uste. Üks neist on tuntud filmist „Tomb Raider“.",
+      "tip": "Pärastlõunal on vähem rahvast kui hommikul, ja mets annab varju.",
+      "bestTime": "pärastlõunal"
+    },
+    {
+      "id": "sr-phnom-bakheng",
+      "stopId": "siem-reap",
+      "name": "Phnom Bakheng",
+      "kind": "idea",
+      "themes": ["ajalugu", "loodus"],
+      "lat": 13.424,
+      "lng": 103.856,
+      "summary": "Mäe otsas tempel, kust vaadatakse päikeseloojangut Angkori kohal.",
+      "story": [
+        "Phnom Bakheng on üks Angkori vanimaid templeid, ehitatud umbes 900. aastal, kui Angkor oli alles esimene pealinn. See seisab ainsal künkal tasandiku keskel.",
+        "Ülevalt on näha džunglit, Angkor Wati torne ja Lääne-Baray veehoidlat, mille khmeerid kaevasid käsitsi tuhat aastat tagasi."
+      ],
+      "tip": "Üles lastakse piiratud arv inimesi korraga. Mine kohale umbes kell 16.30.",
+      "bestTime": "päikeseloojang"
     },
     {
       "id": "sr-banteay-srei",
       "stopId": "siem-reap",
       "name": "Banteay Srei",
-      "tier": "hidden",
+      "nameLocal": "ប្រាសាទបន្ទាយស្រី",
+      "kind": "idea",
+      "themes": ["ajalugu", "käsitöö"],
       "lat": 13.599,
       "lng": 103.963,
-      "note": {
-        "et": "Roosa liivakivi, peened raidkujud. 40 min tuk-tukiga.",
-        "en": "Pink sandstone, fine carvings. 40 min by tuk-tuk."
-      },
-      "bestTime": {
-        "et": "hommik",
-        "en": "morning"
-      },
-      "placeholder": true,
-      "nameLocal": "បន្ទាយស្រី"
+      "summary": "Väike roosast liivakivist tempel, mille raidkivid on peenimad kogu Angkoris.",
+      "story": [
+        "Tempel pühitseti 967. aastal ja selle ei ehitanud kuningas, vaid tema nõuandja, brahmaan Yajnavaraha. Nimi tähendab „Naiste kindlus“, arvatavasti sellepärast, et raidkivid on nii peened, et need tundusid naiste kätetööna.",
+        "Roosa liivakivi on nii kõva, et selle detailid on säilinud tuhat aastat: lilled, jumalad ja tantsijad nagu nikerdatud puust."
+      ],
+      "look": "Ukseülaste reljeefid: igaüks on terve lugu hindu eepostest.",
+      "tip": "Tuk-tukiga umbes 40 minutit, nii et ühenda Ta Prohmi või Bayoniga. Hommikul on valgus roosal kivil kõige ilusam.",
+      "bestTime": "hommikul"
+    },
+    {
+      "id": "sr-old-market",
+      "stopId": "siem-reap",
+      "name": "Vana turg ja Pub Street",
+      "nameLocal": "ផ្សារចាស់",
+      "kind": "idea",
+      "themes": ["toit", "õhtu"],
+      "lat": 13.3535,
+      "lng": 103.8556,
+      "summary": "Siem Reapi kesklinn: turg, restoranid ja khmeeri köök.",
+      "story": [
+        "Vana turg (Psar Chas) on Siem Reapi süda: siin on toidu- ja suveniiriosad, ja kohe kõrval Pub Street oma restoranidega.",
+        "Proovi amok'i: kala kookoskarris, mida aurutatakse banaanilehes. Ja Kampoti pipar on üks maailma kuulsamaid. Kui otsid kingitust, on see hea valik."
+      ],
+      "look": "Krama: ruuduline puuvillane sall, mida kannab peaaegu iga kambodžalane. Kasutatakse peakatte, rätiku, kõhukotina ja beebi kandmiseks.",
+      "tip": "Kauple, aga kerge naeratusega. Väiksemad kupüürid ja dollarid kaasa.",
+      "bestTime": "õhtul"
+    },
+    {
+      "id": "sr-tonle-sap",
+      "stopId": "siem-reap",
+      "name": "Tonle Sapi järv ja vaiadel külad",
+      "kind": "idea",
+      "themes": ["loodus", "eluolu"],
+      "lat": 13.214,
+      "lng": 103.997,
+      "summary": "Kagu-Aasia suurim järv, mis muudab aasta jooksul oma suurust mitu korda.",
+      "story": [
+        "Tonle Sap on maailmas haruldane: vihmaperioodil voolab Mekong nii palju vett, et järve väljavool pöörab suunda ja vesi voolab järve tagasi. Järv paisub siis mitu korda suuremaks. Detsembris on vesi veel kõrge, aga hakkab langema.",
+        "Kampong Phluki külas seisavad majad kuni kümne meetri kõrgustel vaiadel, et vihmaperioodil vee peal püsida. Kuival ajal on majade all aiad ja kanad."
+      ],
+      "look": "Vaiade kõrgus: selle järgi saab aru, kui kõrgele vesi tõuseb.",
+      "tip": "Valige korralik ekskursioon. Mõned ujuvkülade tuurid on liiga turistikad.",
+      "bestTime": "pärastlõunal",
+      "approx": true
     },
     {
       "id": "sr-phare",
       "stopId": "siem-reap",
-      "name": "Phare Circus",
-      "tier": "hidden",
+      "name": "Phare, Kambodža tsirkus",
+      "kind": "idea",
+      "themes": ["õhtu"],
       "lat": 13.359,
       "lng": 103.865,
-      "note": {
-        "et": "Kohalik tsirkus, sotsiaalne ettevõte.",
-        "en": "Local circus, a social enterprise."
-      },
-      "bestTime": "20:00",
-      "placeholder": true
-    },
-    {
-      "id": "pp-royal-palace",
-      "stopId": "phnom-penh",
-      "name": "Royal Palace",
-      "tier": "popular",
-      "lat": 11.5636,
-      "lng": 104.931,
-      "note": {
-        "et": "Õlad ja põlved kaetud.",
-        "en": "Cover shoulders and knees."
-      },
-      "bestTime": {
-        "et": "avamisel",
-        "en": "at opening"
-      },
-      "placeholder": true,
-      "nameLocal": "ព្រះបរមរាជវាំង"
-    },
-    {
-      "id": "pp-tuol-sleng",
-      "stopId": "phnom-penh",
-      "name": "Tuol Sleng",
-      "tier": "popular",
-      "lat": 11.5494,
-      "lng": 104.9178,
-      "note": {
-        "et": "Genotsiidimuuseum. Võta audiogiid.",
-        "en": "Genocide museum. Take the audio guide."
-      },
-      "bestTime": {
-        "et": "hommik",
-        "en": "morning"
-      },
-      "placeholder": true,
-      "nameLocal": "ទួលស្លែង"
-    },
-    {
-      "id": "pp-russian-market",
-      "stopId": "phnom-penh",
-      "name": "Phsar Toul Tom Poung",
-      "tier": "popular",
-      "lat": 11.5355,
-      "lng": 104.919,
-      "note": {
-        "et": "Vene turg: kangad, tööriistad, toit.",
-        "en": "Russian Market: fabric, tools, food."
-      },
-      "bestTime": {
-        "et": "hommik",
-        "en": "morning"
-      },
-      "placeholder": true,
-      "nameLocal": "ផ្សារទួលទំពូង"
-    },
-    {
-      "id": "pp-silk-island",
-      "stopId": "phnom-penh",
-      "name": "Koh Dach",
-      "tier": "hidden",
-      "lat": 11.643,
-      "lng": 104.954,
-      "note": {
-        "et": "Siidisaar, kudujad; parvega üle.",
-        "en": "Silk Island, weavers; cross by ferry."
-      },
-      "bestTime": {
-        "et": "hommik",
-        "en": "morning"
-      },
-      "placeholder": true,
-      "nameLocal": "កោះដាច់"
+      "summary": "Noored Kambodža artistid, kes jutustavad lugusid akrobaatika ja teatriga.",
+      "story": [
+        "Phare sai alguse kunstikoolist, mille asutasid 1990ndatel noored mehed, kes kasvasid üles Tai piiri ääres põgenikelaagrites. Täna on see sotsiaalne ettevõte: artistid on kambodžalased ja lood räägivad Kambodža elust, ajaloost ja tänapäevast.",
+        "Etendused on umbes tunni pikkused ja sobivad igale vanusele."
+      ],
+      "tip": "Osta piletid ette. Etendus algab tavaliselt 20.00.",
+      "bestTime": "õhtul"
     }
   ]
 }

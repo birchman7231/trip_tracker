@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { StopsData } from '../../lib/hotelPicker';
 import { initialStopId } from '../../lib/hotelPicker';
 import { bearingDeg, distanceM } from '../../lib/trip';
-import { setLang } from '../../lib/lang';
 import { Tx, U } from './Tx';
 import './beacon.css';
 
@@ -228,10 +227,6 @@ export default function Beacon({ data }: Props) {
         <div className="b-seg" role="tablist">
           <button type="button" role="tab" aria-selected={target === 'hotel'} onClick={() => setTarget('hotel')}><U k="beacon.hotel" /></button>
           <button type="button" role="tab" aria-selected={target === 'meet'} onClick={() => setTarget('meet')}><U k="beacon.meet" /></button>
-        </div>
-        <div className="b-lang">
-          <button type="button" onClick={() => setLang('et')}>ET</button>
-          <button type="button" onClick={() => setLang('en')}>EN</button>
         </div>
       </div>
 

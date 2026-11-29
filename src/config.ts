@@ -4,8 +4,9 @@ export const MAP = {
   pmtiles: '/tiles/vietnam-cambodia.pmtiles',
   /** Self-hosted label fonts for the PMTiles style. */
   glyphs: '/tiles/glyphs/{fontstack}/{range}.pbf',
-  /** Used when the PMTiles file isn't there yet (e.g. local development). */
-  fallbackStyle: 'https://tiles.openfreemap.org/styles/liberty',
+  /** OpenFreeMap, used (in our own colours) when the PMTiles file isn't on the server. */
+  fallbackTiles: 'https://tiles.openfreemap.org/planet',
+  fallbackGlyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
   /** Highest zoom in the extract; the map overzooms beyond it. */
   maxDataZoom: 15,
   /** "Save city for offline" downloads the city's bbox at these zooms… */
