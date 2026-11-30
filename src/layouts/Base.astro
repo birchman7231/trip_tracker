@@ -46,6 +46,15 @@ const { title, tabs = true, fullscreen = false } = Astro.props;
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       }
+      // Pages come from the offline cache, so the server never sees a missing or
+      // expired login cookie on its own. Ask once per load; offline, do nothing.
+      if (import.meta.env.PROD && navigator.onLine) {
+        fetch('/api/login.php?check', { cache: 'no-store' })
+          .then((r) => {
+            if (r.status === 401) location.replace('/api/login.php?next=' + encodeURIComponent(location.pathname));
+          })
+          .catch(() => {});
+      }
     </script>
     {tabs && <NamePicker client:idle travellers={trip.travellers.filter((t) => !t.placeholder).map(({ id, name, color }) => ({ id, name, color }))} />}
   </body>

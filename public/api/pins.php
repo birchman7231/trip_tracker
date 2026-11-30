@@ -1,7 +1,7 @@
 <?php
 // Wishlist pins API — GET list · POST create · DELETE ?id=&addedBy= (own pins only).
-// Authentication is Plesk's password-protected directory (HTTP basic auth) in
-// front of the whole site; this file only enforces same-origin and validates input.
+// Authentication is the login cookie, checked by nginx in front of the whole site
+// (server/nginx-gate.conf); this file only enforces same-origin and validates input.
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
