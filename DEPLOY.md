@@ -31,9 +31,30 @@ Bad data stops the build with a list such as
 Websites & Domains → kaifu.ee → **SSL/TLS Certificates** → **Let's Encrypt** (include www).
 Then **Hosting & DNS → Hosting** → tick **Permanent SEO-safe 301 redirect from HTTP to HTTPS**.
 
-**Password.** Websites & Domains → kaifu.ee → **Password-Protected Directories** →
-**Add Protected Directory** → directory `/` → then **Add User** (one shared login).
-This protects everything, including `api/` and `tiles/`.
+**Password (log in once).** A login page (`api/login.php`) checks the password once and
+gives the phone a cookie for 120 days. nginx checks that cookie on every request, so
+pages, the API and tiles are all covered. Two secrets, both kept out of Git:
+- the **password** people type;
+- a **token**: 40 or more random letters and digits (no symbols). It's what the cookie holds.
+  Make it with any password generator.
+
+1. File Manager → the `private` folder (next to the site folder, where `pins.sqlite`
+   lives) → **Create File** `auth.php`:
+   ```php
+   <?php return ['password' => 'your password here', 'token' => 'YourLongRandomToken…'];
+   ```
+2. Deploy the site (section 3), so `api/login.php` exists.
+3. Websites & Domains → kaifu.ee → **Apache & nginx Settings** → **Additional nginx
+   directives**: paste [`server/nginx-gate.conf`](server/nginx-gate.conf), replace
+   `PUT_TOKEN_HERE` with the same token → **OK**. Plesk checks the config before applying it.
+4. Test in a private browser window: `https://kaifu.ee` should show the login page.
+   Log in and the site opens.
+5. Only then: **Password-Protected Directories** → remove the old protection of `/`
+   (otherwise people get two password prompts).
+
+**Logging everyone out** (lost phone): change the token in both places. Everyone logs in
+once more. Changing only the password doesn't log anyone out.
+`/api/login.php?logout` logs out the current phone only.
 
 **PHP.** Hosting settings → PHP support on, PHP 8.1 or newer (FPM is fine).
 The wishlist needs the `pdo_sqlite` extension. Check by opening `https://kaifu.ee/api/pins.php`
@@ -125,7 +146,7 @@ OpenFreeMap ever goes away). Once uploaded, it takes priority over the relay:
 4. Upload both to `httpdocs/tiles/` with **SFTP** (FileZilla etc.). Plesk's browser
    upload has size limits too small for the tile file. Result:
    `httpdocs/tiles/vietnam-cambodia.pmtiles` and `httpdocs/tiles/glyphs/Noto Sans Regular/…`.
-5. Check: `curl -u USER:PASS -r 0-6 https://kaifu.ee/tiles/vietnam-cambodia.pmtiles` should print
+5. Check: `curl -b kaifu_auth=TOKEN -r 0-6 https://kaifu.ee/tiles/vietnam-cambodia.pmtiles` should print
    `PMTiles` (HTTP 206). Apache and nginx both support these byte-range requests out of the box.
 
 Until the file is there, the map uses OpenFreeMap tiles when online and a plain paper
@@ -141,14 +162,12 @@ The city page shows the estimate and the space used.
 ## 5. Install on phones (do this at home, on Wi-Fi)
 
 **Android (Chrome):** open `https://kaifu.ee`, log in, menu ⋮ → **Install app**
-(or "Add to Home screen"). The install works behind the password because the manifest is
-requested with credentials (`crossorigin="use-credentials"`). If no install option appears:
-on a computer, Chrome DevTools → Application → Manifest; a 401 error there means the login
-didn't carry over, so open the site once more and log in.
+(or "Add to Home screen").
 
 **iPhone (Safari):** open `https://kaifu.ee`, log in, Share → **Add to Home Screen**.
-The home-screen app keeps its own storage, so it may **ask for the password once more**
-on first launch. That's normal. Log in, and let it fully load.
+The home-screen app keeps its own storage, so it **asks for the password once more** on
+first launch. That's normal. Log in, and let it fully load. It then stays logged in
+for 120 days, offline too.
 
 **Then, on each phone:**
 1. Pick your name.
@@ -169,4 +188,6 @@ exempt. If a saved city ever comes up empty, save it again.
 | Map is blank on the server | Check `/_astro/maplibre-gl-worker.*.js` loads; check tiles (section 4). |
 | Wishlist says "database unavailable" | `private/` permissions (section 2). |
 | `/api/pins.php` → "pdo_sqlite is not enabled" | Enable the extension (section 2). |
+| Everyone sees "Sisselogimine pole veel seadistatud" | `private/auth.php` missing or invalid: password under 8 characters, or token under 32 letters/digits. |
+| Correct password, but you land on the login page again | The token in nginx differs from the one in `auth.php`. |
 | Phones show an old version | Close and reopen the app twice. The service worker updates in the background. |

@@ -12,7 +12,7 @@ export default defineConfig({
     AstroPWA({
       registerType: 'autoUpdate',
       // Registered by hand in Base.astro; the manifest link is written there too
-      // (with crossorigin="use-credentials", required behind basic auth).
+      // (with crossorigin="use-credentials", so the login cookie goes with it).
       injectRegister: false,
       useCredentials: true,
       includeAssets: ['favicon.png', 'icons/apple-touch-icon.png'],
