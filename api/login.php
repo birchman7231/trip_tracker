@@ -23,11 +23,26 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: no-referrer');
 
-$privateDir = __DIR__ . '/../../private';
-$auth = is_file("$privateDir/auth.php") ? require "$privateDir/auth.php" : null;
-$configured = is_array($auth)
-    && is_string($auth['password'] ?? null) && strlen($auth['password']) >= 8
-    && is_string($auth['token'] ?? null) && preg_match('/^[A-Za-z0-9]{32,128}$/', $auth['token']);
+$privateDir = dirname(__DIR__, 2) . '/private';
+$authFile = "$privateDir/auth.php";
+$auth = @is_file($authFile) ? require $authFile : null;
+// Why setup isn't finished, in words the person at the server can act on (never the secrets).
+$problem = null;
+if (!@is_file($authFile)) {
+    $problem = @is_dir($privateDir)
+        ? "Kaust on olemas, aga selles pole faili auth.php. Kontrolli nime (mitte auth.php.txt). Otsin: $authFile"
+        : "Kausta ei leitud. Otsin: $authFile";
+    if (ini_get('open_basedir')) $problem .= ' (PHP open_basedir: ' . ini_get('open_basedir') . ')';
+} elseif (!is_array($auth)) {
+    $problem = "auth.php on olemas, aga ei anna seadeid. Fail peab algama nii: <?php return ['password' => …";
+} elseif (!is_string($auth['password'] ?? null) || strlen($auth['password']) < 8) {
+    $problem = 'Parool on liiga lühike (vähemalt 8 märki) või puudub.';
+} elseif (!is_string($auth['token'] ?? null) || !preg_match('/^[A-Za-z0-9]{32,128}$/', $auth['token'])) {
+    $t = is_string($auth['token'] ?? null) ? $auth['token'] : '';
+    $problem = 'Token peab olema 32–128 märki, ainult tähed A–Z, a–z ja numbrid, ilma sümbolite ja tühikuteta. '
+        . 'Praegu: ' . strlen($t) . ' märki' . (preg_match('/[^A-Za-z0-9]/', $t) ? ', sisaldab muid märke.' : '.');
+}
+$configured = $problem === null;
 
 function cookie_ok(?array $auth): bool
 {
@@ -134,7 +149,8 @@ $h = fn(string $s) => htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 <main>
   <h1>Vietnam &amp; Kambodža</h1>
 <?php if (!$configured): ?>
-  <p>Sisselogimine pole veel seadistatud: serveris puudub <code>private/auth.php</code> (vaata DEPLOY.md).</p>
+  <p>Sisselogimine pole veel seadistatud.</p>
+  <p class="err"><?= $h($problem) ?></p>
 <?php else: ?>
   <p>Sisesta parool üks kord. Telefon jätab selle meelde.</p>
   <form method="post" action="/api/login.php">
