@@ -44,9 +44,17 @@ pages, the API and tiles are all covered. Two secrets, both kept out of Git:
    <?php return ['password' => 'your password here', 'token' => 'YourLongRandomToken…'];
    ```
 2. Deploy the site (section 3), so `api/login.php` exists.
-3. Websites & Domains → kaifu.ee → **Apache & nginx Settings** → **Additional nginx
-   directives**: paste [`server/nginx-gate.conf`](server/nginx-gate.conf), replace
-   `PUT_TOKEN_HERE` with the same token → **OK**. Plesk checks the config before applying it.
+3. Add the gate, one of:
+   - **nginx** (if Apache & nginx Settings has **Additional nginx directives**): paste
+     [`server/nginx-gate.conf`](server/nginx-gate.conf), replace `PUT_TOKEN_HERE` with the
+     same token → **OK**. Plesk checks the config before applying it.
+   - **.htaccess** (no such box): File Manager → the site folder → **Create File**
+     `.htaccess` → paste [`server/htaccess-gate.txt`](server/htaccess-gate.txt), replace
+     `PUT_TOKEN_HERE` (twice) with the token. The repo ships no `.htaccess`, so deploys
+     leave it alone. Then check `https://kaifu.ee/fonts/OFL.txt` in a private window:
+     it must say **Forbidden**. If the text shows, nginx is serving files past Apache:
+     Apache & nginx Settings → untick **Smart static files processing** and
+     **Serve static files directly by nginx** → OK, and check again.
 4. Test in a private browser window: `https://kaifu.ee` should show the login page.
    Log in and the site opens.
 5. Only then: **Password-Protected Directories** → remove the old protection of `/`
