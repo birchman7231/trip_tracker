@@ -1,0 +1,1 @@
+import{s as e}from"./pins.Cre5Q6MS.js";import{b as t}from"./todos.CHSD-fOe.js";e();t();"serviceWorker"in navigator&&navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{});navigator.onLine&&fetch("/api/login.php?check",{cache:"no-store"}).then(o=>{o.status===401&&location.replace("/api/login.php?next="+encodeURIComponent(location.pathname))}).catch(()=>{});
