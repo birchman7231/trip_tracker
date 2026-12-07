@@ -5,8 +5,22 @@
 // The key pair is created on first use in private/vapid.pem.
 declare(strict_types=1);
 
-/** Push services a subscription may point at (anything else is refused: no sending to random URLs). */
-const PUSH_HOSTS = '/^(?:[a-z0-9-]+\.)*(?:push\.apple\.com|fcm\.googleapis\.com|android\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/';
+/**
+ * Is this a push service address we may POST to? Any public https host name: browsers
+ * use many (Apple, Google, Mozilla, Microsoft, Samsung, Huawei…). Refused: IP addresses,
+ * localhost and internal names, other ports — the server must never be made to call
+ * something on its own network.
+ */
+function push_endpoint_ok($endpoint): bool
+{
+    if (!is_string($endpoint) || strlen($endpoint) > 1000) return false;
+    $p = parse_url($endpoint);
+    if (($p['scheme'] ?? '') !== 'https' || isset($p['user']) || (isset($p['port']) && $p['port'] !== 443)) return false;
+    $host = strtolower($p['host'] ?? '');
+    if (filter_var(trim($host, '[]'), FILTER_VALIDATE_IP)) return false;
+    if (!preg_match('/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/', $host)) return false;
+    return !preg_match('/(?:^|\.)(?:localhost|local|internal|lan|home|intranet|corp)$/', $host);
+}
 const PUSH_TTL = 2 * 86400; // a phone without signal still gets it within two days
 
 function b64u(string $s): string
