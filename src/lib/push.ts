@@ -120,3 +120,34 @@ export async function resyncPush(name: string) {
     if (sub && navigator.onLine) await save(sub, name);
   } catch {}
 }
+
+/** Names that currently receive notifications (null when offline). */
+export async function pushSubscribers(): Promise<string[] | null> {
+  try {
+    const r = await fetch(API, { cache: 'no-store' });
+    return r.ok ? ((await r.json()) as { subscribers: string[] }).subscribers : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Send a test notification to this phone; returns a sentence to show, incl. the push service's raw reply. */
+export async function testPush(): Promise<string> {
+  const sub = await subscription();
+  if (!sub) return 'Sellel telefonil pole teavitusi sees. Lülita välja ja uuesti sisse.';
+  let r: Response;
+  try {
+    r = await fetch(API + '?test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) });
+  } catch {
+    return 'Internetti pole.';
+  }
+  if (r.status === 404) return 'Server ei tunne seda telefoni. Lülita teavitused välja ja uuesti sisse.';
+  if (!r.ok) return `Server vastas ${r.status}: ${(await r.text()).slice(0, 200)}`;
+  const { status, reply, service } = (await r.json()) as { status: number; reply: string; service: string };
+  const raw = `(${service} → ${status}${reply ? ': ' + reply : ''})`;
+  if (status >= 200 && status < 300)
+    return `Saadetud. Kui telefon paari sekundi jooksul ei helise, vaata Seaded → Teavitused → Reis ja kas Fookus (Ära sega) on sees. ${raw}`;
+  if (status === 404 || status === 410) return `Telefoni teavitusluba on aegunud. Lülita teavitused välja ja uuesti sisse. ${raw}`;
+  if (status === 0) return `Server ei saanud teavitusteenusega ühendust. ${raw}`;
+  return `Teavitusteenus keeldus. Saada see rida Claude'ile: ${raw}`;
+}

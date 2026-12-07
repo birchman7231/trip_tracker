@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { addTodo, deleteTodo, flush, localTodos, pendingCount, refresh, setDone, TODOS_EVENT, type Todo } from '../../lib/todos';
-import { disablePush, enablePush, pushState, resyncPush, wantsPush, type PushState } from '../../lib/push';
+import { disablePush, enablePush, pushState, pushSubscribers, resyncPush, testPush, wantsPush, type PushState } from '../../lib/push';
 import './todo.css';
 
 interface Props {
@@ -66,6 +66,31 @@ function PushToggle({ me, needName }: { me: string | null; needName: () => boole
       </button>
       {state === 'error' && <p className="td-push-hint">Ei õnnestunud. Proovi uuesti, kui internet töötab.</p>}
       {lost && <p className="td-push-hint">Telefon lülitas teavitused vahepeal välja. Puuduta lülitit, et need tagasi panna.</p>}
+      {on && <PushCheck me={me} />}
+    </div>
+  );
+}
+
+/** Who gets notified, and a test button that shows the push service's own answer. */
+function PushCheck({ me }: { me: string | null }) {
+  const [names, setNames] = useState<string[] | null>(null);
+  const [result, setResult] = useState<string | null>(null);
+  useEffect(() => {
+    pushSubscribers().then(setNames);
+  }, [me]);
+  const others = names?.filter((n) => n !== me) ?? [];
+  return (
+    <div className="td-push-check">
+      {names && (
+        <p>
+          {others.length
+            ? `Teavitusi saavad ka: ${others.join(', ')}.`
+            : 'Teised pole veel teavitusi sisse lülitanud.'}{' '}
+          Enda lisatud asjadest sulle teadet ei tule.
+        </p>
+      )}
+      <button className="td-test" onClick={async () => { setResult('Saadan …'); setResult(await testPush()); }}>Saada mulle proovisõnum</button>
+      {result && <p className="td-push-hint" role="status">{result}</p>}
     </div>
   );
 }
