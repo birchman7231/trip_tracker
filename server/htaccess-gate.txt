@@ -1,0 +1,16 @@
+# Login gate. Replace PUT_TOKEN_HERE (twice) with the token from private/auth.php.
+# Without the cookie: page loads go to the login page, everything else is refused.
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/(api/login\.php$|\.well-known/|icons/|favicon\.png$|manifest\.webmanifest$)
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)kaifu_auth=PUT_TOKEN_HERE(;|$)
+RewriteCond %{HTTP:Sec-Fetch-Mode}::%{HTTP_ACCEPT} ^navigate::|^::.*text/html [NC]
+RewriteRule ^ /api/login.php?next=%{REQUEST_URI} [R=302,L]
+RewriteCond %{REQUEST_URI} !^/(api/login\.php$|\.well-known/|icons/|favicon\.png$|manifest\.webmanifest$)
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)kaifu_auth=PUT_TOKEN_HERE(;|$)
+RewriteRule ^ - [F]
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+</IfModule>
