@@ -15,7 +15,7 @@ export default defineConfig({
       // (with crossorigin="use-credentials", so the login cookie goes with it).
       injectRegister: false,
       useCredentials: true,
-      includeAssets: ['favicon.png', 'icons/apple-touch-icon.png'],
+      includeAssets: ['favicon.png', 'app-icons/apple-touch-icon.png'],
       manifest: {
         name: 'Vietnam & Kambodža',
         short_name: 'Reis',
@@ -28,9 +28,9 @@ export default defineConfig({
         background_color: '#f3eadb',
         theme_color: '#f3eadb',
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/app-icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/app-icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/app-icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       workbox: {

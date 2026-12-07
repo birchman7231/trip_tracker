@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { addTodo, deleteTodo, flush, localTodos, pendingCount, refresh, setDone, TODOS_EVENT, type Todo } from '../../lib/todos';
-import { disablePush, enablePush, pushState, pushSubscribers, resyncPush, testPush, wantsPush, type PushState } from '../../lib/push';
+import { disablePush, enablePush, pushProblem, pushState, pushSubscribers, resyncPush, testPush, wantsPush, type PushState } from '../../lib/push';
 import './todo.css';
 
 interface Props {
@@ -80,7 +80,12 @@ function PushToggle({ me, needName }: { me: string | null; needName: () => boole
         {busy ? 'Hetk …' : on ? 'Teavitused sees' : 'Teavita mind uutest asjadest'}
         <span className="td-sw" aria-hidden="true" />
       </button>
-      {state === 'error' && <p className="td-push-hint">Ei õnnestunud. Proovi uuesti, kui internet töötab.</p>}
+      {state === 'error' && (
+        <p className="td-push-hint">
+          Ei õnnestunud. Proovi uuesti; kui ei aita, saada see rida Claude'ile:
+          <code className="td-diag">{pushProblem || 'tundmatu viga'}</code>
+        </p>
+      )}
       {lost && <p className="td-push-hint">Telefon lülitas teavitused vahepeal välja. Puuduta lülitit, et need tagasi panna.</p>}
       {on && !busy && <PushCheck me={me} />}
     </div>

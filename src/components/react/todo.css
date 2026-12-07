@@ -48,3 +48,4 @@
 .td-test { min-height: 44px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 14px var(--font); cursor: pointer; }
 .td-push-wait { min-height: 48px; }
 .td-push-btn:disabled { opacity: 0.7; }
+.td-diag { display: block; margin-top: 6px; font: 600 12px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
