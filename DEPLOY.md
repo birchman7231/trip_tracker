@@ -75,7 +75,8 @@ after deploying: `{"pins":[]}` means OK; `pdo_sqlite is not enabled` means:
   "enable pdo_sqlite for PHP 8.x".
 
 **Private database folder.** Plesk already has `/var/www/vhosts/kaifu.ee/private`,
-owned by the subscription's system user, which is also the user PHP runs as. Nothing to do
+owned by the subscription's system user, which is also the user PHP runs as. The wishlist and the
+to-do list (`api/todos.php`) share this database. Nothing to do
 normally. `api/pins.config.php` points there (`__DIR__/../../private/pins.sqlite`) and the
 database file is created on the first request. If you get `database unavailable`:
 - File Manager → go up one level from `httpdocs` → `private` → **Change Permissions**:

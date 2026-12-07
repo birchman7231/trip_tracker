@@ -10,6 +10,7 @@ export const ui = {
   'tab.plan': { et: 'Plaan', en: 'Plan' },
   'tab.guide': { et: 'Lood', en: 'Stories' },
   'tab.wishlist': { et: 'Soovid', en: 'Wishlist' },
+  'tab.todo': { et: 'Teha', en: 'To do' },
   'tab.kit': { et: 'Abi', en: 'Kit' },
   'kit.missing': { et: 'Veel puudu', en: 'Still missing' },
   'kit.missingNote': { et: 'Need andmed on veel ajutised. Täida src/data failides (vt DATA.md).', en: 'These are still placeholders; fill them in src/data (see DATA.md).' },

@@ -42,7 +42,9 @@ const { title, tabs = true, fullscreen = false } = Astro.props;
     {tabs && <TabBar />}
     <script>
       import { startSync } from '../lib/pins';
+      import { startTodoSync } from '../lib/todos';
       startSync();
+      startTodoSync();
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       }
