@@ -32,11 +32,19 @@ function ago(iso: string): string {
 
 /** "Notify me" switch, or the one thing this phone needs before it can be notified. */
 function PushToggle({ me, needName }: { me: string | null; needName: () => boolean }) {
-  // Show the remembered choice straight away; the check below confirms or restores it.
+  // 'loading' only before the first answer. After that the switch stays on screen:
+  // background checks may move it between on/off, never back to "nothing".
   const [state, setState] = useState<PushState>('loading');
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   useEffect(() => {
     if (wantsPush()) setState('on');
-    const check = () => document.visibilityState === 'visible' && pushState().then(setState);
+    const check = () => {
+      if (document.visibilityState !== 'visible' || busyRef.current) return;
+      pushState().then((s) => {
+        if (!busyRef.current) setState((prev) => (s === 'loading' ? prev : s));
+      });
+    };
     check();
     document.addEventListener('visibilitychange', check);
     return () => document.removeEventListener('visibilitychange', check);
@@ -45,7 +53,9 @@ function PushToggle({ me, needName }: { me: string | null; needName: () => boole
     if (me && state === 'on') resyncPush(me);
   }, [me, state]);
 
-  if (state === 'loading' || state === 'unsupported') return null;
+  // Same height as the switch, so nothing jumps while the first check runs.
+  if (state === 'loading') return <div className="td-push td-push-wait" aria-hidden="true" />;
+  if (state === 'unsupported') return null;
   if (state === 'install')
     return <p className="td-push td-push-hint">Teavitusi saab iPhone'is ainult avakuvalt avatud äpis: Safari → Jaga → <b>Lisa avakuvale</b>, siis ava Reis sealt.</p>;
   if (state === 'denied')
@@ -53,20 +63,26 @@ function PushToggle({ me, needName }: { me: string | null; needName: () => boole
   const on = state === 'on';
   const lost = state === 'lost';
   const click = async () => {
-    if (!on && needName()) return;
-    setState('loading');
-    setState(on ? await disablePush() : await enablePush(me!));
+    if (busyRef.current || (!on && needName())) return;
+    busyRef.current = true;
+    setBusy(true);
+    try {
+      setState(on ? await disablePush() : await enablePush(me!));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
   };
   return (
     <div className="td-push">
-      <button className="td-push-btn" role="switch" aria-checked={on} onClick={click}>
+      <button className="td-push-btn" role="switch" aria-checked={on} aria-busy={busy} disabled={busy} onClick={click}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0" /></svg>
-        {on ? 'Teavitused sees' : 'Teavita mind uutest asjadest'}
+        {busy ? 'Hetk …' : on ? 'Teavitused sees' : 'Teavita mind uutest asjadest'}
         <span className="td-sw" aria-hidden="true" />
       </button>
       {state === 'error' && <p className="td-push-hint">Ei õnnestunud. Proovi uuesti, kui internet töötab.</p>}
       {lost && <p className="td-push-hint">Telefon lülitas teavitused vahepeal välja. Puuduta lülitit, et need tagasi panna.</p>}
-      {on && <PushCheck me={me} />}
+      {on && !busy && <PushCheck me={me} />}
     </div>
   );
 }
