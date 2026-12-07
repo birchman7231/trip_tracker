@@ -202,4 +202,5 @@ exempt. If a saved city ever comes up empty, save it again.
 | Everyone sees "Sisselogimine pole veel seadistatud" | `private/auth.php` missing or invalid: password under 8 characters, or token under 32 letters/digits. |
 | Correct password, but you land on the login page again | The token in nginx differs from the one in `auth.php`. |
 | "Ei õnnestunud" when turning notifications on | Open `https://kaifu.ee/api/push.php`: it should show a `publicKey`. Otherwise the error names the cause (PHP `openssl` extension, or `private/` not writable). The server must also be able to reach `web.push.apple.com` over HTTPS, as the map relay does. |
+| Offline mode and notifications never work; switching notifications on fails at "taustatöötaja" | The service worker didn't install: one file it caches returned an error. It installs only if every file loads. Apache servers reserve `/icons/`, which is why the app's icons live in `/app-icons/`. Find the failing file in the browser's network log (`sw.js` fetching it). |
 | Phones show an old version | Close and reopen the app twice. The service worker updates in the background. |

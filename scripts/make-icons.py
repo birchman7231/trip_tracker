@@ -19,9 +19,9 @@ def icon(size, maskable=False, path=None):
     d.polygon(poly, fill=LACQUER, outline=INK, width=int(s * 0.02))
     im.resize((size, size), Image.LANCZOS).save(path)
 
-icon(192, path='public/icons/icon-192.png')
-icon(512, path='public/icons/icon-512.png')
-icon(512, maskable=True, path='public/icons/maskable-512.png')
-icon(180, maskable=True, path='public/icons/apple-touch-icon.png')
+icon(192, path='public/app-icons/icon-192.png')
+icon(512, path='public/app-icons/icon-512.png')
+icon(512, maskable=True, path='public/app-icons/maskable-512.png')
+icon(180, maskable=True, path='public/app-icons/apple-touch-icon.png')
 icon(32, path='public/favicon.png')
 print('icons written')

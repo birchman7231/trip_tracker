@@ -25,7 +25,7 @@ const { title, tabs = true, fullscreen = false } = Astro.props;
     <title>{title}</title>
     <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
     <link rel="icon" href="/favicon.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -54,7 +54,12 @@ const { title, tabs = true, fullscreen = false } = Astro.props;
         });
       }
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+        navigator.serviceWorker
+          .register('/sw.js', { scope: '/' })
+          .then(() => sessionStorage.removeItem('tc.swError'))
+          .catch((e) => {
+            try { sessionStorage.setItem('tc.swError', String(e && e.message ? e.message : e).slice(0, 200)); } catch {}
+          });
       }
       // Pages come from the offline cache, so the server never sees a missing or
       // expired login cookie on its own. Ask once per load; offline, do nothing.

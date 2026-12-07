@@ -10,7 +10,7 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(d.title || 'Reis', {
       body: d.body || 'Teha nimekirjas on uus asi',
       tag: d.tag,
-      icon: '/icons/icon-192.png',
+      icon: '/app-icons/icon-192.png',
       data: { url: d.url || '/teha/' },
     }),
   );

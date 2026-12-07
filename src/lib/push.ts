@@ -33,7 +33,8 @@ function registration(ms = 6000): Promise<ServiceWorkerRegistration | null> {
 
 async function subscription(): Promise<PushSubscription | null> {
   const reg = await registration();
-  return (await reg?.pushManager.getSubscription().catch(() => null)) ?? null;
+  if (!reg) return null;
+  return Promise.race([reg.pushManager.getSubscription().catch(() => null), new Promise<null>((r) => setTimeout(() => r(null), 8000))]);
 }
 
 function keyBytes(b64u: string): Uint8Array<ArrayBuffer> {
@@ -88,28 +89,65 @@ async function checkState(): Promise<PushState> {
   }
 }
 
+/** Why the last enable failed, in one line to show and send on (empty when it worked). */
+export let pushProblem = '';
+
+/** Rejects with the step's name if it doesn't finish in time — a stuck step must never mean a stuck switch. */
+function step<T>(p: Promise<T>, ms: number, name: string): Promise<T> {
+  return Promise.race([p, new Promise<T>((_, reject) => setTimeout(() => reject(new Error(`${name}: ei vastanud ${ms / 1000} s`)), ms))]);
+}
+
+/** One line about the app's background worker, for diagnosing. */
+export async function workerStatus(): Promise<string> {
+  try {
+    const reg = await step(navigator.serviceWorker.getRegistration(), 3000, 'getRegistration');
+    const err = sessionStorage.getItem('tc.swError');
+    const parts = [
+      reg ? `reg ${reg.active ? 'active' : ''}${reg.waiting ? ' waiting' : ''}${reg.installing ? ' installing' : ''}`.trim() : 'reg puudub',
+      navigator.serviceWorker.controller ? 'controller jah' : 'controller ei',
+      `perm ${Notification.permission}`,
+      standalone() ? 'avakuva' : 'brauser',
+    ];
+    if (err) parts.push(`viga: ${err}`);
+    return parts.join(' · ');
+  } catch (e) {
+    return String((e as Error).message ?? e);
+  }
+}
+
 /** Must be called straight from a tap (iPhone asks for permission only then). */
 export async function enablePush(name: string): Promise<PushState> {
-  const perm = await Notification.requestPermission();
-  if (perm !== 'granted') return perm === 'denied' ? 'denied' : 'off';
+  pushProblem = '';
   try {
-    const reg = await navigator.serviceWorker.ready;
-    const sub = (await reg.pushManager.getSubscription()) ?? (await subscribe(reg));
-    if (!sub || !(await save(sub, name)).ok) return 'error';
+    const perm = await step(Notification.requestPermission(), 120000, 'luba');
+    if (perm !== 'granted') return perm === 'denied' ? 'denied' : 'off';
+    const reg = await step(navigator.serviceWorker.ready, 10000, 'taustatöötaja');
+    let sub = await step(reg.pushManager.getSubscription(), 10000, 'getSubscription');
+    if (!sub) {
+      const r = await step(fetch(API, { cache: 'no-store' }), 15000, 'server (võti)');
+      if (!r.ok) throw new Error(`server (võti): ${r.status}`);
+      const { publicKey } = (await r.json()) as { publicKey: string };
+      sub = await step(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }), 20000, 'Apple (subscribe)');
+    }
+    const saved = await step(save(sub, name), 15000, 'server (salvesta)');
+    if (!saved.ok) throw new Error(`server (salvesta): ${saved.status}`);
     setWant(true);
     return 'on';
-  } catch {
+  } catch (e) {
+    pushProblem = `${(e as Error).message ?? e} | ${await workerStatus()}`;
     return 'error';
   }
 }
 
 export async function disablePush(): Promise<PushState> {
   setWant(false);
-  const sub = await subscription();
-  if (sub) {
-    fetch(API, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
-    await sub.unsubscribe().catch(() => {});
-  }
+  try {
+    const sub = await step(subscription(), 8000, 'subscription');
+    if (sub) {
+      fetch(API, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+      await step(sub.unsubscribe(), 8000, 'unsubscribe').catch(() => {});
+    }
+  } catch {}
   return 'off';
 }
 
