@@ -61,7 +61,13 @@ const { title, tabs = true, fullscreen = false } = Astro.props;
       if (import.meta.env.PROD && navigator.onLine) {
         fetch('/api/login.php?check', { cache: 'no-store' })
           .then((r) => {
-            if (r.status === 401) location.replace('/api/login.php?next=' + encodeURIComponent(location.pathname));
+            if (r.status !== 401) return;
+            // Never bounce back and forth: at most one trip to the login page per 30 s.
+            try {
+              if (Date.now() - Number(sessionStorage.getItem('tc.loginHop') || 0) < 30000) return;
+              sessionStorage.setItem('tc.loginHop', String(Date.now()));
+            } catch {}
+            location.replace('/api/login.php?next=' + encodeURIComponent(location.pathname));
           })
           .catch(() => {});
       }
