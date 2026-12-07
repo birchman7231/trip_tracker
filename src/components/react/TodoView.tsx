@@ -30,6 +30,25 @@ function ago(iso: string): string {
   return `${Math.floor(s / 86400)} p tagasi`;
 }
 
+const URL_RE = /(https?:\/\/[^\s<>"']+[^\s<>"'.,;:!?)\]])/g;
+
+/** A description: line breaks kept, links clickable, long ones folded to a few lines. */
+function Note({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > 220 || text.split('\n').length > 4;
+  const parts = text.split(URL_RE);
+  return (
+    <div className="td-note">
+      <p className={long && !open ? 'td-note-text td-clamp' : 'td-note-text'}>
+        {parts.map((p, i) =>
+          i % 2 ? <a key={i} href={p} target="_blank" rel="noopener noreferrer">{p.replace(/^https?:\/\/(www\.)?/, '')}</a> : p,
+        )}
+      </p>
+      {long && <button className="td-more" onClick={() => setOpen(!open)}>{open ? 'Näita vähem' : 'Näita kõike'}</button>}
+    </div>
+  );
+}
+
 /** "Notify me" switch, or the one thing this phone needs before it can be notified. */
 function PushToggle({ me, needName }: { me: string | null; needName: () => boolean }) {
   // 'loading' only before the first answer. After that the switch stays on screen:
@@ -121,6 +140,8 @@ export default function TodoView({ travellers }: Props) {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [pending, setPending] = useState(0);
   const [text, setText] = useState('');
+  const [note, setNote] = useState('');
+  const noteRef = useRef<HTMLTextAreaElement>(null);
   const [showDone, setShowDone] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
@@ -153,15 +174,17 @@ export default function TodoView({ travellers }: Props) {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!text.trim() || needName()) return;
-    addTodo(text, me!);
+    addTodo(text, note, me!);
     setText('');
+    setNote('');
+    if (noteRef.current) noteRef.current.style.height = '';
     input.current?.focus();
   };
   const toggle = (t: Todo) => {
     if (!needName()) setDone(t, !t.done, me!);
   };
   const remove = (t: Todo) => {
-    if (confirm(`Kustutan „${t.text}"? See kaob kõigi nimekirjast.`)) deleteTodo(t);
+    if (confirm(`Kustutan „${t.text}“? See kaob kõigi nimekirjast.`)) deleteTodo(t);
   };
 
   const Row = ({ t }: { t: Todo }) => (
@@ -171,6 +194,7 @@ export default function TodoView({ travellers }: Props) {
       </button>
       <div>
         <p className="td-text">{t.text}</p>
+        {t.note && <Note text={t.note} />}
         <p className="td-meta">
           {t.done && t.doneBy ? (
             <><span className="td-av" style={{ background: colorOf(t.doneBy) }}>{t.doneBy[0]}</span>{t.doneBy} tegi · {ago(t.doneAt!)}</>
@@ -197,18 +221,30 @@ export default function TodoView({ travellers }: Props) {
       <PushToggle me={me} needName={needName} />
 
       <form className="td-add" onSubmit={submit}>
-        <label htmlFor="td-new" className="visually-hidden">Uus asi</label>
+        <label htmlFor="td-new" className="visually-hidden">Pealkiri</label>
         <input
-          id="td-new" ref={input} value={text} maxLength={200} enterKeyHint="done" autoComplete="off"
-          placeholder="Lisa uus asi …" onChange={(e) => setText(e.target.value)} onFocus={() => needName()}
+          id="td-new" ref={input} value={text} maxLength={200} enterKeyHint="next" autoComplete="off"
+          placeholder="Pealkiri, nt „Broneeri takso“" onChange={(e) => setText(e.target.value)} onFocus={() => needName()}
+          onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); noteRef.current?.focus(); } }}
         />
-        <button type="submit" className="btn btn-ink" disabled={!text.trim()}>Lisa</button>
+        {text.length > 160 && <p className="td-count">{200 - text.length} märki veel. Pikem jutt käib kirjeldusse.</p>}
+        <label htmlFor="td-note" className="visually-hidden">Kirjeldus</label>
+        <textarea
+          id="td-note" ref={noteRef} value={note} rows={2}
+          placeholder="Kirjeldus (valikuline): kellaajad, lingid, detailid … nii pikk kui vaja"
+          onChange={(e) => {
+            setNote(e.target.value);
+            e.target.style.height = 'auto';
+            e.target.style.height = `${e.target.scrollHeight + 4}px`;
+          }}
+        />
+        <button type="submit" className="btn btn-ink" disabled={!text.trim()}>Lisa nimekirja</button>
       </form>
 
       {open.length === 0 && done.length === 0 ? (
         <div className="td-empty">
           <p className="serif">Nimekiri on tühi</p>
-          <p className="muted">Kõik näevad sama nimekirja ja igaüks saab lisada, ära märkida ja kustutada. Näiteks: „vaheta raha", „osta SIM-kaart", „broneeri Mũi Né takso".</p>
+          <p className="muted">Kõik näevad sama nimekirja ja igaüks saab lisada, ära märkida ja kustutada. Näiteks: „vaheta raha“, „osta SIM-kaart“, „broneeri Mũi Né takso“.</p>
         </div>
       ) : (
         <ul className="td-list">{open.map((t) => <Row key={t.id} t={t} />)}</ul>

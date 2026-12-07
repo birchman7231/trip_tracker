@@ -4,6 +4,8 @@
 export interface Todo {
   id: string;
   text: string;
+  /** Free-form description; may be long and have line breaks. */
+  note: string | null;
   addedBy: string;
   createdAt: string;
   done: boolean;
@@ -121,9 +123,12 @@ function uuid(): string {
   return crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
-export function addTodo(text: string, addedBy: string) {
+export function addTodo(text: string, note: string, addedBy: string) {
   const now = new Date().toISOString();
-  change({ kind: 'create', todo: { id: uuid(), text: text.trim().slice(0, 200), addedBy, createdAt: now, done: false, doneBy: null, doneAt: null } });
+  change({
+    kind: 'create',
+    todo: { id: uuid(), text: text.trim().slice(0, 200), note: note.trim() || null, addedBy, createdAt: now, done: false, doneBy: null, doneAt: null },
+  });
 }
 
 export function setDone(todo: Todo, done: boolean, by: string) {

@@ -211,8 +211,17 @@ function push_forget_gone(PDO $pdo, array $results): void
     }
 }
 
+/** Title, plus the start of the description (push messages must stay small). */
+function push_body(string $text, string $note): string
+{
+    if ($note === '') return $text;
+    $flat = preg_replace('/\s+/u', ' ', $note);
+    $short = function_exists('mb_substr') ? mb_substr($flat, 0, 140, 'UTF-8') : substr($flat, 0, 140);
+    return $text . "\n" . $short . (strlen($short) < strlen($flat) ? '…' : '');
+}
+
 /** Tell everyone except the author that a to-do was added. Never throws. */
-function push_new_todo(PDO $pdo, string $by, string $text, string $id): void
+function push_new_todo(PDO $pdo, string $by, string $text, string $id, string $note = ''): void
 {
     try {
         push_table($pdo);
@@ -220,7 +229,7 @@ function push_new_todo(PDO $pdo, string $by, string $text, string $id): void
         $q->execute([$by]);
         $subs = $q->fetchAll();
         if (!$subs) return;
-        push_forget_gone($pdo, push_send($subs, ['title' => "$by lisas", 'body' => $text, 'url' => '/teha/', 'tag' => "todo-$id"]));
+        push_forget_gone($pdo, push_send($subs, ['title' => "$by lisas", 'body' => push_body($text, $note), 'url' => '/teha/', 'tag' => "todo-$id"]));
     } catch (Throwable $e) {
         error_log('push: ' . $e->getMessage());
     }

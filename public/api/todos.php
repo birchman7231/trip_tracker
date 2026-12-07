@@ -6,7 +6,8 @@
 declare(strict_types=1);
 require __DIR__ . '/common.php';
 
-const MAX_TEXT = 200;
+const MAX_TEXT = 200;      // the title: one line in the list
+const MAX_NOTE = 20000;    // the description: effectively unlimited (a few pages), just not a disk-filler
 const MAX_NAME = 40;
 const MAX_TODOS = 500;
 
@@ -24,6 +25,9 @@ function db(): PDO
         done_by TEXT,
         done_at TEXT
     )');
+    // Lists created before descriptions existed get the column added once.
+    $cols = array_column($pdo->query('PRAGMA table_info(todos)')->fetchAll(), 'name');
+    if (!in_array('note', $cols, true)) $pdo->exec('ALTER TABLE todos ADD COLUMN note TEXT');
     return $pdo;
 }
 
@@ -32,6 +36,7 @@ function row(array $r): array
     return [
         'id' => $r['id'],
         'text' => $r['text'],
+        'note' => $r['note'] ?? null,
         'addedBy' => $r['added_by'],
         'createdAt' => $r['created_at'],
         'done' => $r['done_at'] !== null,
@@ -55,12 +60,14 @@ if ($method === 'GET') {
 }
 
 if ($method === 'POST') {
-    $in = json_body(2048);
+    $in = json_body(MAX_NOTE * 4 + 4096); // UTF-8: up to 4 bytes a character
     $id = $in['id'] ?? null;
     $txt = clean_text($in['text'] ?? null, MAX_TEXT);
     $by = clean_text($in['addedBy'] ?? null, MAX_NAME);
-    if (!is_id($id) || $txt === null || $by === null) {
-        fail(422, 'invalid: id, text, addedBy');
+    $rawNote = $in['note'] ?? null;
+    $note = $rawNote === null || (is_string($rawNote) && trim($rawNote) === '') ? '' : clean_note($rawNote, MAX_NOTE);
+    if (!is_id($id) || $txt === null || $by === null || $note === null) {
+        fail(422, 'invalid: id, text, note, addedBy');
     }
     $pdo = db();
     // Queued offline items may be sent twice; the client-made id makes that harmless.
@@ -71,14 +78,15 @@ if ($method === 'POST') {
         fail(507, 'list is full');
     }
     $now = gmdate('Y-m-d\TH:i:s\Z');
-    $pdo->prepare('INSERT INTO todos (id, text, added_by, created_at) VALUES (?, ?, ?, ?)')->execute([$id, $txt, $by, $now]);
+    $pdo->prepare('INSERT INTO todos (id, text, note, added_by, created_at) VALUES (?, ?, ?, ?, ?)')
+        ->execute([$id, $txt, $note === '' ? null : $note, $by, $now]);
 
     // Answer the phone first, then notify the others (FPM lets the request finish early).
     http_response_code(201);
     echo json_encode(['todo' => row(find($pdo, $id))], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
     require __DIR__ . '/push.lib.php';
-    push_new_todo($pdo, $by, $txt, $id);
+    push_new_todo($pdo, $by, $txt, $id, $note);
     exit;
 }
 

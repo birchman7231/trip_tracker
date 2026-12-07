@@ -67,6 +67,18 @@ function clean_text($v, int $max): ?string
     return $len === 0 || $len > $max ? null : $v;
 }
 
+/** Multi-line text: keeps line breaks and tabs, drops other control characters. */
+function clean_note($v, int $max): ?string
+{
+    if (!is_string($v) || !preg_match('//u', $v)) {
+        return null;
+    }
+    $v = str_replace(["\r\n", "\r"], "\n", $v);
+    $v = trim(preg_replace('/[\x{0000}-\x{0008}\x{000B}-\x{001F}\x{007F}]/u', '', $v));
+    $len = function_exists('mb_strlen') ? mb_strlen($v, 'UTF-8') : preg_match_all('/./us', $v);
+    return $len === 0 || $len > $max ? null : $v;
+}
+
 function is_id($v): bool
 {
     return is_string($v) && preg_match('/^[A-Za-z0-9-]{8,64}$/', $v) === 1;
