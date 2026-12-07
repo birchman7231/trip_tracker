@@ -43,8 +43,16 @@ const { title, tabs = true, fullscreen = false } = Astro.props;
     <script>
       import { startSync } from '../lib/pins';
       import { startTodoSync } from '../lib/todos';
+      import { pushState, resyncPush, wantsPush } from '../lib/push';
       startSync();
       startTodoSync();
+      // Notifications on? Check on every app open (any tab) that the phone still has them.
+      if (import.meta.env.PROD && wantsPush()) {
+        pushState().then((s) => {
+          const name = localStorage.getItem('tc.name');
+          if (s === 'on' && name) resyncPush(name);
+        });
+      }
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       }
