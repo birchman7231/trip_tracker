@@ -36,7 +36,7 @@ export default defineConfig({
       workbox: {
         // Everything the app needs offline: pages, scripts, styles, fonts, icons, banknote images.
         globPatterns: ['**/*.{html,js,css,woff2,png,svg,webp,jpg,jpeg,webmanifest}'],
-        globIgnores: ['api/**', 'tiles/**', 'sw-tiles.js'],
+        globIgnores: ['api/**', 'tiles/**', 'sw-tiles.js', 'sw-push.js'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         // ?now=, ?hotel=, ?place= … all map to the same cached page.
         ignoreURLParametersMatching: [/.*/],
@@ -44,7 +44,7 @@ export default defineConfig({
         navigateFallback: '/',
         navigateFallbackDenylist: [/^\/api\//, /^\/tiles\//],
         cleanupOutdatedCaches: true,
-        importScripts: ['/sw-tiles.js'],
+        importScripts: ['/sw-tiles.js', '/sw-push.js'],
         runtimeCaching: [
           // OpenFreeMap (used when our own tile file isn't on the server): the
           // tile index network-first, tiles and fonts cache-first, so viewed and
