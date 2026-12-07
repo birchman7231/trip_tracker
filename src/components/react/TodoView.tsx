@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { addTodo, deleteTodo, flush, localTodos, pendingCount, refresh, setDone, TODOS_EVENT, type Todo } from '../../lib/todos';
-import { disablePush, enablePush, pushState, resyncPush, type PushState } from '../../lib/push';
+import { disablePush, enablePush, pushState, resyncPush, wantsPush, type PushState } from '../../lib/push';
 import './todo.css';
 
 interface Props {
@@ -32,9 +32,14 @@ function ago(iso: string): string {
 
 /** "Notify me" switch, or the one thing this phone needs before it can be notified. */
 function PushToggle({ me, needName }: { me: string | null; needName: () => boolean }) {
+  // Show the remembered choice straight away; the check below confirms or restores it.
   const [state, setState] = useState<PushState>('loading');
   useEffect(() => {
-    pushState().then(setState);
+    if (wantsPush()) setState('on');
+    const check = () => document.visibilityState === 'visible' && pushState().then(setState);
+    check();
+    document.addEventListener('visibilitychange', check);
+    return () => document.removeEventListener('visibilitychange', check);
   }, []);
   useEffect(() => {
     if (me && state === 'on') resyncPush(me);
@@ -46,6 +51,7 @@ function PushToggle({ me, needName }: { me: string | null; needName: () => boole
   if (state === 'denied')
     return <p className="td-push td-push-hint">Teavitused on keelatud. Luba need: Seaded → Teavitused → Reis.</p>;
   const on = state === 'on';
+  const lost = state === 'lost';
   const click = async () => {
     if (!on && needName()) return;
     setState('loading');
@@ -59,6 +65,7 @@ function PushToggle({ me, needName }: { me: string | null; needName: () => boole
         <span className="td-sw" aria-hidden="true" />
       </button>
       {state === 'error' && <p className="td-push-hint">Ei õnnestunud. Proovi uuesti, kui internet töötab.</p>}
+      {lost && <p className="td-push-hint">Telefon lülitas teavitused vahepeal välja. Puuduta lülitit, et need tagasi panna.</p>}
     </div>
   );
 }
