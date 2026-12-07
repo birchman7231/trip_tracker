@@ -75,7 +75,8 @@ after deploying: `{"pins":[]}` means OK; `pdo_sqlite is not enabled` means:
   "enable pdo_sqlite for PHP 8.x".
 
 **Private database folder.** Plesk already has `/var/www/vhosts/kaifu.ee/private`,
-owned by the subscription's system user, which is also the user PHP runs as. Nothing to do
+owned by the subscription's system user, which is also the user PHP runs as. The wishlist and the
+to-do list (`api/todos.php`) share this database. Nothing to do
 normally. `api/pins.config.php` points there (`__DIR__/../../private/pins.sqlite`) and the
 database file is created on the first request. If you get `database unavailable`:
 - File Manager → go up one level from `httpdocs` → `private` → **Change Permissions**:
@@ -181,7 +182,9 @@ for 120 days, offline too.
 1. Pick your name.
 2. Open each city in Plan → **Save city for offline**.
 3. Open the Beacon once and allow Location (and Motion on iPhone).
-4. Turn on **airplane mode** and check that Today, Plan, Kit, the cards and the map of a
+4. **Teha** tab → **Teavita mind uutest asjadest** → Allow. On iPhone this only appears in the
+   Home Screen app (iOS 16.4+); in a Safari tab the tab explains how to add it.
+5. Turn on **airplane mode** and check that Today, Plan, Kit, the cards and the map of a
    saved city all open.
 
 iOS clears website storage for sites not opened for a few weeks, but home-screen apps are
@@ -198,4 +201,5 @@ exempt. If a saved city ever comes up empty, save it again.
 | `/api/pins.php` → "pdo_sqlite is not enabled" | Enable the extension (section 2). |
 | Everyone sees "Sisselogimine pole veel seadistatud" | `private/auth.php` missing or invalid: password under 8 characters, or token under 32 letters/digits. |
 | Correct password, but you land on the login page again | The token in nginx differs from the one in `auth.php`. |
+| "Ei õnnestunud" when turning notifications on | Open `https://kaifu.ee/api/push.php`: it should show a `publicKey`. Otherwise the error names the cause (PHP `openssl` extension, or `private/` not writable). The server must also be able to reach `web.push.apple.com` over HTTPS, as the map relay does. |
 | Phones show an old version | Close and reopen the app twice. The service worker updates in the background. |

@@ -8,6 +8,7 @@ const tabs: { href: string; key: UiKey; icon: string }[] = [
   { href: '/plan/', key: 'tab.plan', icon: 'M4 6h16v14H4zM4 10h16M8 3v5m8-5v5' },
   { href: '/lood/', key: 'tab.guide', icon: 'M12 6.5C10 5 7 4.5 3 5v14c4-.5 7 0 9 1.5m0-14C14 5 17 4.5 21 5v14c-4-.5-7 0-9 1.5m0-14v14' },
   { href: '/wishlist/', key: 'tab.wishlist', icon: 'M6 3h12v18l-6-5-6 5Z' },
+  { href: '/teha/', key: 'tab.todo', icon: 'M5 4h14v16H5zM8.5 12l2.5 2.5L16 9.5' },
   { href: '/kit/', key: 'tab.kit', icon: 'M8 8V6a4 4 0 0 1 8 0v2m-9 0h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm3 6h4' },
 ];
 const path = Astro.url.pathname;
@@ -25,7 +26,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <style>
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-    display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     background: var(--card); border-top: 2px solid var(--line);
   }
@@ -36,6 +37,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .tab svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   /* Active = filled ink pill, not a colour tint (readable in glare). */
   .tab.active { background: var(--ink); color: var(--on-ink); }
+  @media (max-width: 360px) { .tab { font-size: 11px; } }
   @media (min-width: 900px) {
     .tabbar { max-width: 720px; margin: 0 auto; bottom: 12px; border: 2px solid var(--line); border-radius: var(--radius-lg); }
   }

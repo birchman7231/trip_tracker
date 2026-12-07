@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import TodoView from '../../components/react/TodoView';
+import { trip } from '../../lib/data';
+
+const travellers = trip.travellers.map(({ name, color }) => ({ name, color }));
+---
+<Base title="Teha">
+  <main class="page">
+    <TodoView client:load travellers={travellers} />
+  </main>
+</Base>
