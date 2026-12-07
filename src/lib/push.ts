@@ -107,6 +107,8 @@ export async function workerStatus(): Promise<string> {
       navigator.serviceWorker.controller ? 'controller jah' : 'controller ei',
       `perm ${Notification.permission}`,
       standalone() ? 'avakuva' : 'brauser',
+      (navigator.userAgent.match(/(iPhone OS [\d_]+|Android [\d.]+|Mac OS X [\d_]+|Windows NT [\d.]+)/)?.[1] ?? '?') +
+        ' ' + (navigator.userAgent.match(/(CriOS|FxiOS|EdgiOS|Edg|SamsungBrowser|Firefox|Chrome|Version)\/[\d]+/)?.[0] ?? ''),
     ];
     if (err) parts.push(`viga: ${err}`);
     return parts.join(' · ');
@@ -130,7 +132,7 @@ export async function enablePush(name: string): Promise<PushState> {
       sub = await step(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }), 20000, 'Apple (subscribe)');
     }
     const saved = await step(save(sub, name), 15000, 'server (salvesta)');
-    if (!saved.ok) throw new Error(`server (salvesta): ${saved.status}`);
+    if (!saved.ok) throw new Error(`server (salvesta): ${saved.status} ${(await saved.text().catch(() => '')).slice(0, 160)} [${new URL(sub.endpoint).host}]`);
     setWant(true);
     return 'on';
   } catch (e) {
