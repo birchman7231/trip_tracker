@@ -1,7 +1,8 @@
 <?php
 // Notification subscriptions.
-//   GET            → { publicKey } for pushManager.subscribe()
+//   GET            → { publicKey, subscribers: [names] }
 //   POST   { endpoint, keys: { p256dh, auth }, name }   save / update this phone
+//   POST ?test  { endpoint }                             send a test to this phone, return the push service's reply
 //   DELETE { endpoint }                                  forget this phone
 declare(strict_types=1);
 require __DIR__ . '/common.php';
@@ -15,7 +16,24 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'GET') {
     $vapid = vapid_keys($why);
     if (!$vapid) fail(500, "notifications unavailable: $why");
-    out(200, ['publicKey' => b64u($vapid[1])]);
+    $pdo = open_db();
+    push_table($pdo);
+    $names = $pdo->query('SELECT DISTINCT name FROM push_subs ORDER BY name')->fetchAll(PDO::FETCH_COLUMN);
+    out(200, ['publicKey' => b64u($vapid[1]), 'subscribers' => $names]);
+}
+
+if ($method === 'POST' && isset($_GET['test'])) {
+    $in = json_body();
+    $pdo = open_db();
+    push_table($pdo);
+    $q = $pdo->prepare('SELECT endpoint, p256dh, auth FROM push_subs WHERE endpoint = ?');
+    $q->execute([(string) ($in['endpoint'] ?? '')]);
+    $sub = $q->fetch();
+    if (!$sub) fail(404, 'this phone is not registered on the server');
+    $results = push_send([$sub], ['title' => 'Proov', 'body' => 'Teavitused töötavad.', 'url' => '/teha/', 'tag' => 'test']);
+    push_forget_gone($pdo, $results);
+    [$code, $reply] = $results[$sub['endpoint']];
+    out(200, ['status' => $code, 'reply' => $reply, 'service' => parse_url($sub['endpoint'], PHP_URL_HOST)]);
 }
 
 if ($method === 'POST') {

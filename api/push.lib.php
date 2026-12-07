@@ -122,14 +122,14 @@ function push_encrypt(string $plain, string $uaPublic, string $authSecret): ?str
 
 /**
  * Send $payload to every subscription row (endpoint, p256dh, auth), in parallel.
- * Returns the endpoints the push service says are gone (to delete).
+ * Returns [endpoint => [status, reply]]; status 0 = no answer (reply says why).
  */
 function push_send(array $subs, array $payload): array
 {
     $vapid = vapid_keys($why);
     if (!$vapid) {
         error_log("push: $why");
-        return [];
+        return array_fill_keys(array_column($subs, 'endpoint'), [0, "server: $why"]);
     }
     $json = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $requests = [];
@@ -145,6 +145,7 @@ function push_send(array $subs, array $payload): array
         ]];
     }
     $status = [];
+    $reply = [];
     if (function_exists('curl_multi_init')) {
         $mh = curl_multi_init();
         $handles = [];
@@ -163,7 +164,8 @@ function push_send(array $subs, array $payload): array
         } while ($running);
         foreach ($handles as $url => $ch) {
             $status[$url] = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-            if ($status[$url] >= 400) error_log("push: $status[$url] from " . parse_url($url, PHP_URL_HOST) . ': ' . substr((string) curl_multi_getcontent($ch), 0, 200));
+            $reply[$url] = substr(trim((string) curl_multi_getcontent($ch)), 0, 300) ?: curl_error($ch);
+            if ($status[$url] >= 400 || $status[$url] === 0) error_log("push: $status[$url] from " . parse_url($url, PHP_URL_HOST) . ': ' . $reply[$url]);
             curl_multi_remove_handle($mh, $ch);
         }
         curl_multi_close($mh);
@@ -172,11 +174,27 @@ function push_send(array $subs, array $payload): array
             $ctx = stream_context_create(['http' => [
                 'method' => 'POST', 'header' => implode("\r\n", $headers), 'content' => $body, 'timeout' => 8, 'ignore_errors' => true,
             ]]);
-            @file_get_contents($url, false, $ctx);
+            $http_response_header = [];
+            $body = @file_get_contents($url, false, $ctx);
             $status[$url] = preg_match('#^HTTP/\S+ (\d{3})#', $http_response_header[0] ?? '', $m) ? (int) $m[1] : 0;
+            $reply[$url] = substr(trim((string) $body), 0, 300) ?: (error_get_last()['message'] ?? '');
         }
     }
-    return array_keys(array_filter($status, fn($c) => $c === 404 || $c === 410));
+    foreach ($subs as $s) {
+        $status[$s['endpoint']] ??= 0;
+        $reply[$s['endpoint']] ??= 'server: could not encrypt for this phone';
+    }
+    $out = [];
+    foreach ($status as $url => $code) $out[$url] = [$code, $reply[$url] ?? ''];
+    return $out;
+}
+
+function push_forget_gone(PDO $pdo, array $results): void
+{
+    $del = $pdo->prepare('DELETE FROM push_subs WHERE endpoint = ?');
+    foreach ($results as $endpoint => [$code]) {
+        if ($code === 404 || $code === 410) $del->execute([$endpoint]);
+    }
 }
 
 /** Tell everyone except the author that a to-do was added. Never throws. */
@@ -188,9 +206,7 @@ function push_new_todo(PDO $pdo, string $by, string $text, string $id): void
         $q->execute([$by]);
         $subs = $q->fetchAll();
         if (!$subs) return;
-        $gone = push_send($subs, ['title' => "$by lisas", 'body' => $text, 'url' => '/teha/', 'tag' => "todo-$id"]);
-        $del = $pdo->prepare('DELETE FROM push_subs WHERE endpoint = ?');
-        foreach ($gone as $e) $del->execute([$e]);
+        push_forget_gone($pdo, push_send($subs, ['title' => "$by lisas", 'body' => $text, 'url' => '/teha/', 'tag' => "todo-$id"]));
     } catch (Throwable $e) {
         error_log('push: ' . $e->getMessage());
     }
