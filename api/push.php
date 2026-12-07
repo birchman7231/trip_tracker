@@ -43,11 +43,10 @@ if ($method === 'POST') {
     $auth = b64u_decode($in['keys']['auth'] ?? null);
     $name = clean_text($in['name'] ?? null, 40);
     $errors = [];
-    if (!is_string($endpoint) || strlen($endpoint) > 1000 || parse_url($endpoint, PHP_URL_SCHEME) !== 'https'
-        || !preg_match(PUSH_HOSTS, (string) parse_url($endpoint, PHP_URL_HOST))) $errors[] = 'endpoint';
-    if ($p256dh === null || strlen($p256dh) !== 65 || $p256dh[0] !== "\x04") $errors[] = 'p256dh';
-    if ($auth === null || strlen($auth) !== 16) $errors[] = 'auth';
-    if ($name === null) $errors[] = 'name';
+    if (!push_endpoint_ok($endpoint)) $errors[] = 'endpoint (' . (is_string($endpoint) ? (string) parse_url($endpoint, PHP_URL_HOST) : gettype($endpoint)) . ')';
+    if ($p256dh === null || strlen($p256dh) !== 65 || $p256dh[0] !== "\x04") $errors[] = 'p256dh (' . strlen((string) $p256dh) . ' B)';
+    if ($auth === null || strlen($auth) !== 16) $errors[] = 'auth (' . strlen((string) $auth) . ' B)';
+    if ($name === null) $errors[] = 'name (' . (is_string($in['name'] ?? null) ? strlen($in['name']) . ' B' : 'puudub') . ')';
     if ($errors) fail(422, 'invalid: ' . implode(', ', $errors));
 
     $pdo = open_db();
