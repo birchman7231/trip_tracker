@@ -43,3 +43,6 @@
 .td-push-btn[aria-checked='true'] .td-sw { background: var(--jade); border-color: var(--jade); }
 .td-push-btn[aria-checked='true'] .td-sw::after { left: 20px; background: var(--on-ink); }
 .td-push-hint { font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--fill); border-radius: 10px; padding: 8px 12px; }
+.td-push-check { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.td-push-check p { margin: 0 0 6px; }
+.td-test { min-height: 44px; padding: 0 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 14px var(--font); cursor: pointer; }
