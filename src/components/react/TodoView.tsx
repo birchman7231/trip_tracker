@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { addTodo, deleteTodo, flush, localTodos, pendingCount, refresh, setDone, TODOS_EVENT, type Todo } from '../../lib/todos';
-import { disablePush, enablePush, pushProblem, pushState, pushSubscribers, resyncPush, testPush, wantsPush, type PushState } from '../../lib/push';
 import './todo.css';
 
 interface Props {
@@ -45,92 +44,6 @@ function Note({ text }: { text: string }) {
         )}
       </p>
       {long && <button className="td-more" onClick={() => setOpen(!open)}>{open ? 'Näita vähem' : 'Näita kõike'}</button>}
-    </div>
-  );
-}
-
-/** "Notify me" switch, or the one thing this phone needs before it can be notified. */
-function PushToggle({ me, needName }: { me: string | null; needName: () => boolean }) {
-  // 'loading' only before the first answer. After that the switch stays on screen:
-  // background checks may move it between on/off, never back to "nothing".
-  const [state, setState] = useState<PushState>('loading');
-  const [busy, setBusy] = useState(false);
-  const busyRef = useRef(false);
-  useEffect(() => {
-    if (wantsPush()) setState('on');
-    const check = () => {
-      if (document.visibilityState !== 'visible' || busyRef.current) return;
-      pushState().then((s) => {
-        if (!busyRef.current) setState((prev) => (s === 'loading' ? prev : s));
-      });
-    };
-    check();
-    document.addEventListener('visibilitychange', check);
-    return () => document.removeEventListener('visibilitychange', check);
-  }, []);
-  useEffect(() => {
-    if (me && state === 'on') resyncPush(me);
-  }, [me, state]);
-
-  // Same height as the switch, so nothing jumps while the first check runs.
-  if (state === 'loading') return <div className="td-push td-push-wait" aria-hidden="true" />;
-  if (state === 'unsupported') return null;
-  if (state === 'install')
-    return <p className="td-push td-push-hint">Teavitusi saab iPhone'is ainult avakuvalt avatud äpis: Safari → Jaga → <b>Lisa avakuvale</b>, siis ava Reis sealt.</p>;
-  if (state === 'denied')
-    return <p className="td-push td-push-hint">Teavitused on keelatud. Luba need: Seaded → Teavitused → Reis.</p>;
-  const on = state === 'on';
-  const lost = state === 'lost';
-  const click = async () => {
-    if (busyRef.current || (!on && needName())) return;
-    busyRef.current = true;
-    setBusy(true);
-    try {
-      setState(on ? await disablePush() : await enablePush(me!));
-    } finally {
-      busyRef.current = false;
-      setBusy(false);
-    }
-  };
-  return (
-    <div className="td-push">
-      <button className="td-push-btn" role="switch" aria-checked={on} aria-busy={busy} disabled={busy} onClick={click}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Zm4 4a2 2 0 0 0 4 0" /></svg>
-        {busy ? 'Hetk …' : on ? 'Teavitused sees' : 'Teavita mind uutest asjadest'}
-        <span className="td-sw" aria-hidden="true" />
-      </button>
-      {state === 'error' && (
-        <p className="td-push-hint">
-          Ei õnnestunud. Proovi uuesti; kui ei aita, saada see rida Claude'ile:
-          <code className="td-diag">{pushProblem || 'tundmatu viga'}</code>
-        </p>
-      )}
-      {lost && <p className="td-push-hint">Telefon lülitas teavitused vahepeal välja. Puuduta lülitit, et need tagasi panna.</p>}
-      {on && !busy && <PushCheck me={me} />}
-    </div>
-  );
-}
-
-/** Who gets notified, and a test button that shows the push service's own answer. */
-function PushCheck({ me }: { me: string | null }) {
-  const [names, setNames] = useState<string[] | null>(null);
-  const [result, setResult] = useState<string | null>(null);
-  useEffect(() => {
-    pushSubscribers().then(setNames);
-  }, [me]);
-  const others = names?.filter((n) => n !== me) ?? [];
-  return (
-    <div className="td-push-check">
-      {names && (
-        <p>
-          {others.length
-            ? `Teavitusi saavad ka: ${others.join(', ')}.`
-            : 'Teised pole veel teavitusi sisse lülitanud.'}{' '}
-          Enda lisatud asjadest sulle teadet ei tule.
-        </p>
-      )}
-      <button className="td-test" onClick={async () => { setResult('Saadan …'); setResult(await testPush()); }}>Saada mulle proovisõnum</button>
-      {result && <p className="td-push-hint" role="status">{result}</p>}
     </div>
   );
 }
@@ -217,8 +130,6 @@ export default function TodoView({ travellers }: Props) {
         {open.length} lahtist · {done.length} tehtud
         {pending > 0 && <> · {pending} muudatust ootab internetti</>}
       </p>
-
-      <PushToggle me={me} needName={needName} />
 
       <form className="td-add" onSubmit={submit}>
         <label htmlFor="td-new" className="visually-hidden">Pealkiri</label>

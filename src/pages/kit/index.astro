@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import T from '../../components/T.astro';
 import StopsData from '../../components/StopsData.astro';
+import PushStatus from '../../components/react/PushStatus';
 import { trip, prices, banknotes, phrases, emergency, missingData } from '../../lib/data';
 import { telHref } from '../../lib/trip';
 
@@ -26,6 +27,11 @@ const countries = [
       <span><T k="kit.me" />: <strong data-me><T k="kit.nobody" /></strong></span>
       <button type="button" class="btn" data-pick-name><T k="kit.change" /></button>
     </div>
+
+    <section class="card notify">
+      <header class="card-head"><h2>Teavitused</h2></header>
+      <PushStatus client:idle />
+    </section>
 
     <div class="seg" role="tablist">
       {countries.map((c) => <button type="button" role="tab" data-set-country={c.code}><T v={c.label} /></button>)}

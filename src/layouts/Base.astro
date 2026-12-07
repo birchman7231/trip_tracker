@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import TabBar from '../components/TabBar.astro';
 import NamePicker from '../components/react/NamePicker';
+import PushPrompt from '../components/react/PushPrompt';
 import { DEFAULT_LANG } from '../i18n/ui';
 import { trip } from '../lib/data';
 
@@ -77,6 +78,7 @@ const { title, tabs = true, fullscreen = false } = Astro.props;
           .catch(() => {});
       }
     </script>
+    {tabs && <PushPrompt client:idle />}
     {tabs && <NamePicker client:idle travellers={trip.travellers.filter((t) => !t.placeholder).map(({ id, name, color }) => ({ id, name, color }))} />}
   </body>
 </html>
