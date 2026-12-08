@@ -158,6 +158,10 @@ export const Place = z
     bestTime: z.string().min(1),
     /** Coordinates are approximate. */
     approx: z.boolean().optional(),
+    /** Recommended by our hosts (the villa's welcome note); listed first under "Villa soovitab". */
+    hostPick: z.boolean().optional(),
+    /** Name to search for in Apple/Google Maps directions, so they use the map's own exact pin. */
+    mapsQuery: z.string().min(1).optional(),
     placeholder,
   })
   .strict();

@@ -7,7 +7,7 @@ import { trip, places, chapterById } from '../../lib/data';
 import type { Stop } from '../../data/schema';
 import { fmtRange, fmtDay, fmtWeekday } from '../../lib/time';
 import { sunTimes } from '../../lib/sun';
-import { nights, telHref } from '../../lib/trip';
+import { nights, telHref, appleDirHref, googleDirHref } from '../../lib/trip';
 
 export function getStaticPaths() {
   return trip.stops.map((stop, i) => ({ params: { city: stop.id }, props: { stop, index: i } }));
@@ -22,7 +22,8 @@ const n = nights(stop);
 const here = places.filter((p) => p.stopId === stop.id);
 const groups = [
   { key: 'plan.planned' as const, list: here.filter((p) => p.kind === 'plan') },
-  { key: 'plan.ideas' as const, list: here.filter((p) => p.kind === 'idea') },
+  { key: 'plan.hostPicks' as const, list: here.filter((p) => p.hostPick) },
+  { key: 'plan.ideas' as const, list: here.filter((p) => p.kind === 'idea' && !p.hostPick) },
 ].filter((g) => g.list.length);
 const chapters = stop.chapters.map((id) => chapterById.get(id)!);
 const days = trip.days.filter((d) => d.stopId === stop.id);
@@ -103,7 +104,11 @@ const [outDate, outTime] = h.checkOut.split('T');
               {p.story.map((para) => <p>{para}</p>)}
               {p.look && <p><b><T k="map.look" />:</b> {p.look}</p>}
               {p.tip && <p><b><T k="map.tip" />:</b> {p.tip}</p>}
-              <a class="btn" href={`/map/?place=${p.id}`}><T k="guide.onMap" /></a>
+              <p class="pact">
+                <a class="btn" href={`/map/?place=${p.id}`}><T k="guide.onMap" /></a>
+                <a class="btn" href={appleDirHref(p)} target="_blank" rel="noopener noreferrer"><T k="map.dirApple" /></a>
+                <a class="btn" href={googleDirHref(p)} target="_blank" rel="noopener noreferrer"><T k="map.dirGoogle" /></a>
+              </p>
             </div>
           </details>
         ))}
@@ -164,6 +169,7 @@ const [outDate, outTime] = h.checkOut.split('T');
   .pmore { padding: 10px 14px 14px; }
   .pmore p { margin: 0 0 10px; }
   .pmore .btn { min-height: 44px; font-size: 15px; }
+  .pmore .pact { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
   .when { font-weight: 700; }
   .pbody { display: flex; flex-direction: column; }
   .pbody small { color: var(--ink-2); font-size: 14px; }

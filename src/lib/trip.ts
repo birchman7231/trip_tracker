@@ -37,6 +37,14 @@ export const nights = (s: Pick<Stop, 'arrive' | 'depart'>) => daysBetween(s.arri
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^+0-9]/g, '')}`;
 export const gmapsHref = (lat: number, lng: number) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+/**
+ * Directions from wherever the phone is: Apple Maps (the iPhone default) and Google Maps.
+ * With a search name the maps app routes to its own pin for that place; otherwise to our coordinates.
+ */
+type Target = { lat: number; lng: number; name: string; mapsQuery?: string };
+const dest = (t: Target) => encodeURIComponent(t.mapsQuery ?? `${t.lat},${t.lng}`);
+export const appleDirHref = (t: Target) => `https://maps.apple.com/?daddr=${dest(t)}${t.mapsQuery ? '' : `&q=${encodeURIComponent(t.name)}`}`;
+export const googleDirHref = (t: Target) => `https://www.google.com/maps/dir/?api=1&destination=${dest(t)}`;
 
 /** Hotel to show by default: tonight's; before the trip the first, after it the last. */
 export function defaultStopId(trip: Pick<Trip, 'startDate' | 'endDate' | 'stops'>, date: string): string {
