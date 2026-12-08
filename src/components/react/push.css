@@ -13,7 +13,10 @@
 .pp-text { margin: 6px 0 12px; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
 .pp-banner .btn { width: 100%; min-height: 52px; }
 .pp-diag { display: block; margin-top: 8px; font: 600 12px ui-monospace, Menlo, monospace; color: var(--ink-2); overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.pp-fail { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 /* Status block on the Abi page */
-.pp-status p { margin: 0 0 8px; }
+.pp-status { margin: 14px 0; padding: 0 14px 14px; }
+.pp-status h2 { font-size: 20px; font-weight: 800; margin: 0 -14px 12px; padding: 12px 14px; border-bottom: 1.5px solid var(--hair); }
+.pp-status p { margin: 0 0 8px; line-height: 1.4; }
 .pp-status .btn { min-height: 44px; }
 .pp-result { font-size: 14px; font-weight: 600; color: var(--ink-2); background: var(--fill); border-radius: 10px; padding: 8px 12px; margin-top: 8px; overflow-wrap: anywhere; }

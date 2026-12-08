@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { enablePush, pushState, pushSubscribers, standalone, testPush, type PushState } from '../../lib/push';
+import { enablePush, pushState, pushSubscribers, standalone, testPush, isAdmin, type PushState } from '../../lib/push';
 import './push.css';
 
-/** Abi page: is this phone notified, who else is, and a test button. */
+/** Abi page (Torm only): is this phone notified, who else is, and a test button. */
 export default function PushStatus() {
   const [state, setState] = useState<PushState>('loading');
   const [names, setNames] = useState<string[] | null>(null);
@@ -10,12 +10,23 @@ export default function PushStatus() {
   const [me, setMe] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      setMe(localStorage.getItem('tc.name'));
-    } catch {}
+    const read = () => {
+      try {
+        setMe(localStorage.getItem('tc.name'));
+      } catch {}
+    };
+    read();
+    addEventListener('tc:name', read);
+    return () => removeEventListener('tc:name', read);
+  }, []);
+
+  useEffect(() => {
+    if (!isAdmin(me)) return;
     pushState().then(setState);
     pushSubscribers().then(setNames);
-  }, []);
+  }, [me]);
+
+  if (!isAdmin(me)) return null;
 
   const others = names?.filter((n) => n !== me) ?? [];
   const who = names && (others.length ? `Teavitusi saavad ka: ${others.join(', ')}.` : 'Teised pole veel teavitusi sisse lülitanud.');
@@ -30,7 +41,8 @@ export default function PushStatus() {
   else line = 'Sellel telefonil on teavitused väljas.';
 
   return (
-    <div className="pp-status">
+    <section className="card pp-status">
+      <h2>Teavitused</h2>
       <p>{line}</p>
       {who && <p className="muted">{who}</p>}
       {state === 'on' && (
@@ -40,6 +52,6 @@ export default function PushStatus() {
         <button className="btn btn-primary" onClick={async () => setState(await enablePush(me))}>Luba teavitused</button>
       )}
       {result && <p className="pp-result" role="status">{result}</p>}
-    </div>
+    </section>
   );
 }

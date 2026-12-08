@@ -10,6 +10,9 @@ const WANT = 'tc.push';
 export type PushState = 'loading' | 'unsupported' | 'install' | 'denied' | 'off' | 'on' | 'lost' | 'error';
 
 const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/** Debugging tools (Abi status card, error details) are shown to Torm only. */
+export const isAdmin = (name: string | null) => name?.trim().toLowerCase() === 'torm';
+
 export const standalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 
 export function wantsPush(): boolean {
