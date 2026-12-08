@@ -1,1 +1,0 @@
-import{a as o}from"./hotelPicker.CnkJ45or.js";import"./time.C-5fGEBS.js";import"./trip.NAP7gXzJ.js";o();try{const t=localStorage.getItem("tc.name");t&&document.querySelectorAll("[data-my-name]").forEach(e=>e.textContent=t)}catch{}
