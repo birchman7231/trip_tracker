@@ -1,6 +1,6 @@
 <?php
 // Notification subscriptions.
-//   GET            → { publicKey, subscribers: [names] }
+//   GET            → { publicKey, subscribers: [names], cronLast }
 //   POST   { endpoint, keys: { p256dh, auth }, name }   save / update this phone
 //   POST ?test  { endpoint }                             send a test to this phone, return the push service's reply
 //   DELETE { endpoint }                                  forget this phone
@@ -19,7 +19,14 @@ if ($method === 'GET') {
     $pdo = open_db();
     push_table($pdo);
     $names = $pdo->query('SELECT DISTINCT name FROM push_subs ORDER BY name')->fetchAll(PDO::FETCH_COLUMN);
-    out(200, ['publicKey' => b64u($vapid[1]), 'subscribers' => $names]);
+    // Last run of the scheduled-notification task (api/cron.php), for the Abi status card.
+    $cron = null;
+    try {
+        $cron = $pdo->query("SELECT v FROM push_meta WHERE k = 'cron_last'")->fetchColumn() ?: null;
+    } catch (PDOException $e) {
+        // table not there until the task has run once
+    }
+    out(200, ['publicKey' => b64u($vapid[1]), 'subscribers' => $names, 'cronLast' => $cron]);
 }
 
 if ($method === 'POST' && isset($_GET['test'])) {

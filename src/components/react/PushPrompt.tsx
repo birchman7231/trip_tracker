@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { enablePush, pushProblem, pushState, resyncPush, standalone, type PushState } from '../../lib/push';
+import { enablePush, pushProblem, pushState, resyncPush, standalone, isAdmin, type PushState } from '../../lib/push';
 import './push.css';
 
 const readName = () => {
@@ -75,7 +75,9 @@ export default function PushPrompt() {
           <button className="btn btn-primary" onClick={enable} disabled={busy}>
             {busy ? 'Hetk …' : 'Luba teavitused'}
           </button>
-          {state === 'error' && <code className="pp-diag">Ei õnnestunud: {pushProblem || 'tundmatu viga'}</code>}
+          {state === 'error' && (isAdmin(me)
+            ? <code className="pp-diag">Ei õnnestunud: {pushProblem || 'tundmatu viga'}</code>
+            : <span className="pp-fail">Ei õnnestunud. Proovi uuesti või sulge äpp ja ava uuesti.</span>)}
         </>
       )}
     </div>

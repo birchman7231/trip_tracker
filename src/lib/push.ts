@@ -10,6 +10,9 @@ const WANT = 'tc.push';
 export type PushState = 'loading' | 'unsupported' | 'install' | 'denied' | 'off' | 'on' | 'lost' | 'error';
 
 const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/** Debugging tools (Abi status card, error details) are shown to Torm only. */
+export const isAdmin = (name: string | null) => name?.trim().toLowerCase() === 'torm';
+
 export const standalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 
 export function wantsPush(): boolean {
@@ -162,12 +165,37 @@ export async function resyncPush(name: string) {
 }
 
 /** Names that currently receive notifications (null when offline). */
-export async function pushSubscribers(): Promise<string[] | null> {
+export interface PushServer {
+  subscribers: string[];
+  /** When the scheduled-notification task last ran (ISO), null if never. */
+  cronLast: string | null;
+}
+
+export async function pushServer(): Promise<PushServer | null> {
   try {
     const r = await fetch(API, { cache: 'no-store' });
-    return r.ok ? ((await r.json()) as { subscribers: string[] }).subscribers : null;
+    return r.ok ? ((await r.json()) as PushServer) : null;
   } catch {
     return null;
+  }
+}
+
+export interface Planned {
+  id: string;
+  at: string;
+  title: string;
+  body: string;
+}
+
+/** The planned briefings and reminders still to come. */
+export async function upcomingPushes(): Promise<Planned[]> {
+  try {
+    const r = await fetch('/api/schedule.json', { cache: 'no-store' });
+    if (!r.ok) return [];
+    const now = new Date().toISOString();
+    return ((await r.json()) as { items: Planned[] }).items.filter((i) => i.at > now);
+  } catch {
+    return [];
   }
 }
 
