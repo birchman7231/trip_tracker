@@ -483,6 +483,7 @@
     },
     {
       "id": "ht-nearby-seafood",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Söögikohad ja mereanniturg villa lähedal",
       "kind": "idea",
@@ -501,6 +502,8 @@
     },
     {
       "id": "ht-grand",
+      "mapsQuery": "The Grand Ho Tram",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "The Grand Hồ Tràm: kasiino ja restoranid",
       "kind": "idea",
@@ -518,6 +521,8 @@
     },
     {
       "id": "ht-hamptons-pier",
+      "mapsQuery": "Hamptons Pier, Hồ Tràm",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Hamptons Pier",
       "kind": "idea",
@@ -535,6 +540,8 @@
     },
     {
       "id": "ht-ba-to",
+      "mapsQuery": "Chợ Bà Tô, Phước Bửu, Xuyên Mộc",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Bà Tô turg ja poed Phước Bửus",
       "kind": "idea",
@@ -552,6 +559,8 @@
     },
     {
       "id": "ht-tropicana",
+      "mapsQuery": "Tropicana Park, NovaWorld Hồ Tràm",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Tropicana veepark",
       "nameLocal": "Tropicana Park, NovaWorld Hồ Tràm",
@@ -569,6 +578,8 @@
     },
     {
       "id": "ht-binh-chau-port",
+      "mapsQuery": "Cảng cá Bình Châu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Bình Châu kalasadam",
       "nameLocal": "Cảng cá Bình Châu",
@@ -588,6 +599,8 @@
     },
     {
       "id": "ht-hot-springs",
+      "mapsQuery": "Minera Bình Châu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Minera Bình Châu kuumaveeallikad",
       "nameLocal": "Suối khoáng nóng Minera Bình Châu",
@@ -644,6 +657,8 @@
     },
     {
       "id": "ht-forest",
+      "mapsQuery": "Khu bảo tồn thiên nhiên Bình Châu - Phước Bửu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Bình Châu–Phước Bửu ürgmets",
       "nameLocal": "Khu bảo tồn Bình Châu – Phước Bửu",
@@ -702,6 +717,8 @@
     },
     {
       "id": "ht-vung-tau",
+      "mapsQuery": "Tượng Chúa Kitô Vua, Vũng Tàu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Vũng Tàu ja Kristuse kuju",
       "nameLocal": "Tượng Chúa Kitô Vua",
@@ -1311,6 +1328,8 @@
     },
     {
       "id": "ht-vung-tau-lighthouse",
+      "mapsQuery": "Hải đăng Vũng Tàu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Vũng Tàu tuletorn",
       "nameLocal": "Hải đăng Vũng Tàu",
@@ -1346,6 +1365,8 @@
     },
     {
       "id": "ht-bach-dinh",
+      "mapsQuery": "Bạch Dinh, Vũng Tàu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Bạch Dinh, Valge villa",
       "nameLocal": "Bạch Dinh",
@@ -1363,6 +1384,8 @@
     },
     {
       "id": "ht-tam-thang",
+      "mapsQuery": "Quảng trường Tam Thắng, Vũng Tàu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Tam Thắngi väljak",
       "nameLocal": "Quảng trường Tam Thắng",
@@ -1381,6 +1404,8 @@
     },
     {
       "id": "ht-arms-museum",
+      "mapsQuery": "Bảo tàng Vũ khí Cổ, 98 Trần Hưng Đạo, Vũng Tàu",
+      "hostPick": true,
       "stopId": "ho-tram",
       "name": "Maailma relvade muuseum",
       "nameLocal": "Bảo tàng Vũ khí Cổ (Worldwide Arms Museum)",

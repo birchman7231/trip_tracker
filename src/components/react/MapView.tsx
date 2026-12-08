@@ -3,12 +3,12 @@ import { THEMES, type Place, type Stop, type Localized, type Theme } from '../..
 import { createMap, maplibregl, mapDiag, baseRendered } from '../../lib/mapSetup';
 import { localPins, refresh, PINS_EVENT, type Pin } from '../../lib/pins';
 import { tripNow } from '../../lib/time';
-import { dayNumber, gmapsHref, telHref, routeCoords } from '../../lib/trip';
+import { dayNumber, appleDirHref, googleDirHref, telHref, routeCoords } from '../../lib/trip';
 import { Tx, U } from './Tx';
 import './map.css';
 
 type MapStop = Pick<Stop, 'id' | 'name' | 'country' | 'lat' | 'lng' | 'sideTrip'> & { hotel: Pick<Stop['hotel'], 'name' | 'nameLocal' | 'address' | 'phone' | 'lat' | 'lng'> };
-type MapPlace = Pick<Place, 'id' | 'stopId' | 'name' | 'nameLocal' | 'kind' | 'themes' | 'lat' | 'lng' | 'summary' | 'story' | 'look' | 'tip' | 'bestTime' | 'approx'>;
+type MapPlace = Pick<Place, 'id' | 'stopId' | 'name' | 'nameLocal' | 'kind' | 'themes' | 'lat' | 'lng' | 'summary' | 'story' | 'look' | 'tip' | 'bestTime' | 'approx' | 'hostPick' | 'mapsQuery'>;
 /** Timeline events that mention a place, for the "on the timeline" links. */
 export type PlaceEvents = Record<string, { id: string; when: string; title: string }[]>;
 interface MapDay {
@@ -305,6 +305,9 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
 function Sheet({ sel, events, onClose }: { sel: Selection; events: PlaceEvents; onClose: () => void }) {
   const lat = sel.kind === 'place' ? sel.place.lat : sel.kind === 'hotel' ? sel.stop.hotel.lat : sel.pin.lat;
   const lng = sel.kind === 'place' ? sel.place.lng : sel.kind === 'hotel' ? sel.stop.hotel.lng : sel.pin.lng;
+  const target = sel.kind === 'place'
+    ? sel.place
+    : sel.kind === 'hotel' ? { lat, lng, name: sel.stop.hotel.name } : { lat, lng, name: sel.pin.name };
   return (
     <section className="sheet" role="dialog" aria-modal="false">
       <button type="button" className="close" onClick={onClose} aria-label="Sulge / Close">×</button>
@@ -316,6 +319,7 @@ function Sheet({ sel, events, onClose }: { sel: Selection; events: PlaceEvents; 
               <U k={`kind.${sel.place.kind}`} /> · {sel.place.themes.map((t, i) => <span key={t}>{i > 0 && ', '}<U k={`theme.${t}`} /></span>)}
             </span>
           </p>
+          {sel.place.hostPick && <p className="host-pick"><U k="map.hostPick" /></p>}
           <h2>{sel.place.name}</h2>
           {sel.place.nameLocal && <p className="local">{sel.place.nameLocal}</p>}
           <p className="summary">{sel.place.summary}</p>
@@ -350,7 +354,8 @@ function Sheet({ sel, events, onClose }: { sel: Selection; events: PlaceEvents; 
         </>
       )}
       <div className="sheet-actions">
-        <a className="btn btn-ink" href={gmapsHref(lat, lng)} target="_blank" rel="noopener noreferrer"><U k="map.openGoogle" /></a>
+        <a className="btn btn-ink" href={appleDirHref(target)} target="_blank" rel="noopener noreferrer"><U k="map.dirApple" /></a>
+        <a className="btn" href={googleDirHref(target)} target="_blank" rel="noopener noreferrer"><U k="map.dirGoogle" /></a>
         {sel.kind === 'hotel' && (
           <>
             <a className="btn" href={`/driver/?hotel=${sel.stop.id}`}><U k="today.driver" /></a>

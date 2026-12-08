@@ -8,8 +8,8 @@ const stops = trip.stops.map(({ id, name, country, lat, lng, sideTrip, hotel }) 
   id, name, country, lat, lng, sideTrip,
   hotel: { name: hotel.name, nameLocal: hotel.nameLocal, address: hotel.address, phone: hotel.phone, lat: hotel.lat, lng: hotel.lng },
 }));
-const mapPlaces = places.map(({ id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx }) => ({
-  id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx,
+const mapPlaces = places.map(({ id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx, hostPick, mapsQuery }) => ({
+  id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx, hostPick, mapsQuery,
 }));
 // Travel days (in the air) have no place on the map.
 const days = trip.days.flatMap((d) =>

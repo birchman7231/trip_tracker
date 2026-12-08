@@ -80,6 +80,7 @@
 }
 .sheet h2 { font-size: 22px; font-weight: 800; margin: 2px 48px 4px 0; }
 .sheet p { margin: 6px 0; }
+.sheet .host-pick { display: inline-block; margin: 6px 0 0; padding: 3px 10px; border-radius: 999px; background: var(--lacquer); color: #fff; font-size: 13px; font-weight: 800; }
 .sheet .kind { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
 .sheet .local { color: var(--ink-2); font-weight: 600; margin-top: 0; }
 .sheet .close { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; border: 0; background: none; font-size: 32px; line-height: 1; cursor: pointer; }
