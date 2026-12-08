@@ -482,21 +482,126 @@
       "bestTime": "6–9 ja 16–18"
     },
     {
+      "id": "ht-nearby-seafood",
+      "stopId": "ho-tram",
+      "name": "Söögikohad ja mereanniturg villa lähedal",
+      "kind": "idea",
+      "themes": ["toit", "eluolu"],
+      "lat": 10.472,
+      "lng": 107.439,
+      "approx": true,
+      "summary": "Kohalikud söögikohad ja mereanniturg 200–500 m villast, jala.",
+      "story": [
+        "Villa pererahva sõnul on lähimad söögikohad ja kohalik mereanniturg 200–500 meetri kaugusel. Õhtusöögiks ei pea autot kutsuma.",
+        "Rannikul käib mereandide söömine tavaliselt nii: valid veepaagist või kastist elava kala, krevetid või karbid, need kaalutakse ja hind on kilo pealt. Siis ütled, kuidas valmistada: aurutatult (hấp), grillitult (nướng) või tamarindikastmes (rang me)."
+      ],
+      "look": "Paagid restorani ees: mida rohkem kohalikke laudades, seda värskem kaup.",
+      "tip": "Küsi kilohinda enne kaalumist: „Bao nhiêu một ký?“ ja vaata kaalu ise.",
+      "bestTime": "õhtul"
+    },
+    {
+      "id": "ht-grand",
+      "stopId": "ho-tram",
+      "name": "The Grand Hồ Tràm: kasiino ja restoranid",
+      "kind": "idea",
+      "themes": ["õhtu", "toit"],
+      "lat": 10.474,
+      "lng": 107.447,
+      "approx": true,
+      "summary": "Suur kuurort kasiino ja mitme restoraniga, villast umbes 1 km.",
+      "story": [
+        "Hồ Tràmi ranna suurim kompleks: hotell, kasiino ja mitu restorani ühes kohas. Villast umbes kilomeetri kaugusel.",
+        "Vietnamis tohivad kasiinos mängida peamiselt välismaalased, seepärast küsitakse uksel passi."
+      ],
+      "tip": "Kasiinosse ainult 21+ ja passiga. Restoranidesse pole passi vaja.",
+      "bestTime": "õhtul"
+    },
+    {
+      "id": "ht-hamptons-pier",
+      "stopId": "ho-tram",
+      "name": "Hamptons Pier",
+      "kind": "idea",
+      "themes": ["rand", "õhtu"],
+      "lat": 10.488,
+      "lng": 107.468,
+      "approx": true,
+      "summary": "Pikk muul merre, villast umbes 4 km.",
+      "story": [
+        "Hồ Tràmi ranna uus vaatamisväärsus: kitsas muul, mis ulatub kaugele merre ja algab Hamptons Plaza kaubanduskeskuse juurest. Kohalik ajakirjandus nimetab seda Aasia pikimaks.",
+        "Muuli lõpus on ümberringi ainult meri, ja tagasi vaadates kogu rannajoon männimetsaga."
+      ],
+      "tip": "Lahtiolekuajad ja pilet võivad muutuda: küsi villast või vaata enne minekut.",
+      "bestTime": "päikeseloojangul (umbes 17.30)"
+    },
+    {
+      "id": "ht-ba-to",
+      "stopId": "ho-tram",
+      "name": "Bà Tô turg ja poed Phước Bửus",
+      "kind": "idea",
+      "themes": ["eluolu", "toit"],
+      "lat": 10.537,
+      "lng": 107.405,
+      "approx": true,
+      "summary": "Maakonnakeskuse turg, Bách Hóa Xanhi toidupood ja Pizza Hut, umbes 10 km.",
+      "story": [
+        "Phước Bửu on Xuyên Mộci maakonna keskus. Seal on kohalik turg (Bà Tô), Bách Hóa Xanhi toidupood ja Pizza Hut. Villa pererahvas soovitab neid, kui on vaja süüa osta või midagi tuttavat süüa.",
+        "Bách Hóa Xanh on Vietnami toidukettpood, kus on kindlad hinnad: hea koht vee, puuviljade ja näkside jaoks. Turul aga tingitakse viisakalt."
+      ],
+      "tip": "Jõulude ja aastavahetuse ajaks osta varud varem: pühade ajal on poed rahvast täis.",
+      "bestTime": "hommikul (turg)"
+    },
+    {
+      "id": "ht-tropicana",
+      "stopId": "ho-tram",
+      "name": "Tropicana veepark",
+      "nameLocal": "Tropicana Park, NovaWorld Hồ Tràm",
+      "kind": "idea",
+      "themes": ["rand"],
+      "lat": 10.525,
+      "lng": 107.53,
+      "approx": true,
+      "summary": "Veepark liumägede ja basseinidega, villast umbes 15 km.",
+      "story": [
+        "Veepark NovaWorld Hồ Tràmi kuurortlinnakus: liumäed, lainebassein ja lastebasseinid. Hea vaheldus, kui meri on tormine ja punane lipp väljas, mis detsembris juhtub tihti."
+      ],
+      "tip": "Lahtiolekuajad on allikates erinevad (umbes 9–17), osa allikate järgi avatud ainult neljapäevast pühapäevani. Kontrolli enne minekut.",
+      "bestTime": "keskpäeval"
+    },
+    {
+      "id": "ht-binh-chau-port",
+      "stopId": "ho-tram",
+      "name": "Bình Châu kalasadam",
+      "nameLocal": "Cảng cá Bình Châu",
+      "kind": "idea",
+      "themes": ["toit", "eluolu"],
+      "lat": 10.552,
+      "lng": 107.56,
+      "approx": true,
+      "summary": "Sadam sadade kalapaatidega, kus saaki müüakse otse kail.",
+      "story": [
+        "Bình Châu sadamas on ankrus sadu Xuyên Mộci maakonna kalapaate. Vara hommikul tuuakse saak kaldale ja kail käib kauplemine, kus saab mereande osta otse kaluritelt ja parima hinnaga.",
+        "Villa pererahva sõnul tasub osta päikese käes kuivatatud kalmaari, kobiat (cá bớp) ja homaari."
+      ],
+      "look": "Mực một nắng: „ühe päikese“ kalmaar, mida kuivatatakse ainult üks päev. Grillitult on see pehme ja magus.",
+      "tip": "Mine enne kella seitset. Võta kaasa jahutuskott, kui ostad villa grilli jaoks.",
+      "bestTime": "5–7 hommikul"
+    },
+    {
       "id": "ht-hot-springs",
       "stopId": "ho-tram",
-      "name": "Bình Châu kuumaveeallikad",
-      "nameLocal": "Suối khoáng nóng Bình Châu",
+      "name": "Minera Bình Châu kuumaveeallikad",
+      "nameLocal": "Suối khoáng nóng Minera Bình Châu",
       "kind": "idea",
       "themes": ["loodus"],
       "lat": 10.604,
       "lng": 107.553,
       "summary": "Geotermilised allikad metsas, kus vesi tuleb maapinnale kuni 80-kraadisena.",
       "story": [
-        "Umbes 20 km Hồ Tràmist kirdes tuleb maa seest kuuma mineraalvett. Allikate ümber on spaa ja basseinid erineva temperatuuriga vee ja mudavannidega.",
+        "Umbes 25 km Hồ Tràmist kirdes tuleb metsas maa seest kuuma mineraalvett, üle 70 allikasuu, 37 kuni 82 kraadi. Allikate ümber on spaa, erineva temperatuuriga basseinid ja mudavannid.",
         "Kõige kuumemates allikates keedetakse mune: ostad korvikese mune, lased need vette ja mõne minuti pärast on need valmis. Seda teevad ka kohalikud ja see on kogu koha kõige lõbusam asi."
       ],
       "look": "Aur, mis tõuseb metsast ka palava päeva keskel.",
-      "tip": "Ühendage nõelata mesilaste taluga, sest see on samas kandis.",
+      "tip": "Villa pererahvas soovitab. Pilet 150 000–250 000 dongi inimese kohta. Ühenda nõelata mesilaste taluga, sest see on samas kandis.",
       "bestTime": "hommikupoolikul",
       "approx": true
     },
@@ -549,10 +654,11 @@
       "summary": "Kaitseala, kus rannikuäärne madalikumets on säilinud.",
       "story": [
         "See on üks vähestest kohtadest Vietnami lõunarannikul, kus mets on jäänud peaaegu puutumata. Siin elab ahve, linde ja hulk liblikaid, ja metsa keskel on järv.",
+        "Villa pererahva sõnul on see Vietnami ainus säilinud rannikuäärne ürgmets: üle 11 000 hektari, ja selles kasvab ja elab sadu Punasesse raamatusse kantud liike. Metsas saab matkata või laenutada jalgratta ja sõita vanade puude all.",
         "Matkarajad on lühikesed ja lihtsad. Mõnus vaheldus rannale, sest metsas on alati paar kraadi jahedam."
       ],
       "look": "Puud, millel kasvavad õhujuured ja orhideed.",
-      "tip": "Putukatõrjevahend ja kinnised jalanõud.",
+      "tip": "Villa pererahvas soovitab. Pilet 20 000–40 000 dongi inimese kohta. Villast ainult umbes 5 km. Võta kaasa putukatõrjevahend ja kinnised jalanõud.",
       "bestTime": "hommikul",
       "approx": true
     },
@@ -609,7 +715,7 @@
         "Väikese mäe tipus seisab avatud kätega Kristuse kuju, mis valmis 1993. Kuju juurde viib umbes 800 astet, ja kuju sees saab trepist ronida õlgadeni, kust avaneb vaade merele ja linnale."
       ],
       "look": "Vaade kuju õlalt merele. Ja tuletorn teisel mäel, mis on pärit 19. sajandist.",
-      "tip": "Kuju sisse pääsevad ainult need, kelle õlad ja põlved on kaetud. Mine hommikul, sest astmed päikese käes on rasked.",
+      "tip": "Vũng Tàu on Hồ Tràmist umbes 50 km, tund või rohkem, olenevalt liiklusest. Kuju sisse pääsevad ainult need, kelle õlad ja põlved on kaetud. Mine hommikul, sest astmed päikese käes on rasked.",
       "bestTime": "hommikul"
     },
     {
@@ -1217,8 +1323,8 @@
         "Esimese tuletorni ehitasid prantslased 1862. aastal, praegune on 20. sajandi algusest. Tee üles viib läbi metsa ja möödub vanadest kahuripositsioonidest.",
         "Ülevalt on näha, kuidas Vũng Tàu on poolsaar kahe lahe vahel: ühel pool merelaevad, teisel pool rannad."
       ],
-      "tip": "Ühenda Kristuse kujuga ja lõunaga.",
-      "bestTime": "hommikul"
+      "tip": "Villa pererahva sõnul eriti ilus pärastlõunal. Ühenda Kristuse kujuga: kuju hommikul, enne palavust, ja tuletorn pärast lõunat.",
+      "bestTime": "pärastlõunal"
     },
     {
       "id": "ht-hon-ba",
@@ -1254,6 +1360,42 @@
       ],
       "bestTime": "hommikul",
       "approx": true
+    },
+    {
+      "id": "ht-tam-thang",
+      "stopId": "ho-tram",
+      "name": "Tam Thắngi väljak",
+      "nameLocal": "Quảng trường Tam Thắng",
+      "kind": "idea",
+      "themes": ["õhtu"],
+      "lat": 10.346,
+      "lng": 107.097,
+      "approx": true,
+      "summary": "Vũng Tàu uus väljak Bãi Sau rannas, kõige ilusam õhtul.",
+      "story": [
+        "Uus väljak Vũng Tàu Bãi Sau (Tagumise ranna) ääres: jalutamiseks, pildistamiseks ja õhtuseks valgustuseks. Õhtul on siin palju kohalikke peresid.",
+        "Hea koht Vũng Tàu päeva lõpetamiseks enne tagasisõitu."
+      ],
+      "tip": "Tagasisõit Hồ Tràmi võtab õhtul tunni või rohkem.",
+      "bestTime": "õhtul"
+    },
+    {
+      "id": "ht-arms-museum",
+      "stopId": "ho-tram",
+      "name": "Maailma relvade muuseum",
+      "nameLocal": "Bảo tàng Vũ khí Cổ (Worldwide Arms Museum)",
+      "kind": "idea",
+      "themes": ["ajalugu"],
+      "lat": 10.346,
+      "lng": 107.074,
+      "approx": true,
+      "summary": "Erakogu eri maade relvadest ja sõjaväevormidest Vũng Tàu kesklinnas.",
+      "story": [
+        "Muuseumi rajas Vũng Tàus elav britt Robert Taylor. Kogus on relvi ja sõjaväevorme eri maadest ja ajastutest: rüütlirüüd, mõõgad, musketid ja mundrid.",
+        "Prantsuse ajastu majas aadressil 98 Trần Hưng Đạo. Villa pererahvas soovitab neile, kes tunnevad huvi ajaloo vastu."
+      ],
+      "tip": "Pilet umbes 70 000–100 000 dongi, avatud umbes kella 8–18. Hea koht keskpäevaks, kui väljas on liiga palav.",
+      "bestTime": "keskpäeval"
     },
     {
       "id": "ht-banh-khot",
