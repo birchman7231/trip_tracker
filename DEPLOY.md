@@ -86,6 +86,23 @@ database file is created on the first request. If you get `database unavailable`
 
 Never put the database inside `httpdocs`.
 
+**Scheduled notifications** (morning briefing, reminders an hour before departures). Without this
+step everything else works; only these two kinds of notification never go out.
+1. **Websites & Domains → kaifu.ee → Scheduled Tasks → Add Task.**
+2. Task type: **Run a PHP script**. Script path: click the folder icon and pick `api/cron.php`
+   inside the site's folder (the one Plesk Git deploys to). Leave Arguments empty.
+   Same PHP version as the site.
+3. Run: **Cron style**, `*/5 * * * *` (every 5 minutes). Notify: **Errors only**.
+4. **OK**, then **Run Now** once. Torm's Abi tab should say *Plaaniliste teadete ülesanne käis
+   viimati … min tagasi* and list the next planned messages.
+
+The plan comes from `trip.json`: a briefing at 07:30 each trip day (20:30 the evening before
+when the day starts before 08:30), and a reminder before every timeline item that has
+`"remind": 60` (minutes). Edit those and redeploy; nothing on the server changes. Times are
+Vietnam time, except the first and last day, which are Estonian time. A message more than
+30 minutes late (task off, server down) is skipped rather than sent late. On the server's
+command line, `php api/cron.php --list` shows the whole plan and what has gone out.
+
 ## 3. Deploying the site — pick one
 
 ### A. Git (recommended): GitHub builds, Plesk pulls
@@ -182,8 +199,9 @@ for 120 days, offline too.
 1. Pick your name.
 2. Open each city in Plan → **Save city for offline**.
 3. Open the Beacon once and allow Location (and Motion on iPhone).
-4. **Teha** tab → **Teavita mind uutest asjadest** → Allow. On iPhone this only appears in the
-   Home Screen app (iOS 16.4+); in a Safari tab the tab explains how to add it.
+4. Notifications are mandatory: the Home Screen app shows a banner until they're on.
+   Tap **Luba teavitused** → Allow. iPhone needs iOS 16.4+ and the Home Screen app;
+   a Safari tab can't get notifications.
 5. Turn on **airplane mode** and check that Today, Plan, Kit, the cards and the map of a
    saved city all open.
 
@@ -202,5 +220,6 @@ exempt. If a saved city ever comes up empty, save it again.
 | Everyone sees "Sisselogimine pole veel seadistatud" | `private/auth.php` missing or invalid: password under 8 characters, or token under 32 letters/digits. |
 | Correct password, but you land on the login page again | The token in nginx differs from the one in `auth.php`. |
 | "Ei õnnestunud" when turning notifications on | Open `https://kaifu.ee/api/push.php`: it should show a `publicKey`. Otherwise the error names the cause (PHP `openssl` extension, or `private/` not writable). The server must also be able to reach `web.push.apple.com` over HTTPS, as the map relay does. |
+| Briefings and reminders never arrive, to-do notifications do | The scheduled task isn't running (section 2, *Scheduled notifications*). Torm's Abi tab shows when it last ran. In Plesk, the task's **Run Now** shows any PHP error. |
 | Offline mode and notifications never work; switching notifications on fails at "taustatöötaja" | The service worker didn't install: one file it caches returned an error. It installs only if every file loads. Apache servers reserve `/icons/`, which is why the app's icons live in `/app-icons/`. Find the failing file in the browser's network log (`sw.js` fetching it). |
 | Phones show an old version | Close and reopen the app twice. The service worker updates in the background. |

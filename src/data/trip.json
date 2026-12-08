@@ -384,7 +384,8 @@
       "items": [
         {
           "time": "08:00",
-          "text": "Auto hotelli eest, sõit Cái Bèsse"
+          "text": "Auto hotelli eest, sõit Cái Bèsse",
+          "remind": 60
         },
         {
           "time": "10:00",
@@ -439,6 +440,11 @@
           "placeId": "mk-vinh-long-market"
         },
         {
+          "time": "14:00",
+          "text": "Auto Cần Thơsse, umbes 1 h",
+          "remind": 60
+        },
+        {
           "time": "15:00",
           "text": "Saabumine Cần Thơsse, hotell jõe ääres"
         },
@@ -464,11 +470,13 @@
         },
         {
           "time": "09:00",
-          "text": "Hommikusöök ja väljaregistreerimine"
+          "text": "Hommikusöök ja väljaregistreerimine",
+          "remind": 60
         },
         {
           "time": "10:00",
-          "text": "Umbes 6 tundi sõitu Hồ Tràmi"
+          "text": "Umbes 6 tundi sõitu Hồ Tràmi",
+          "remind": 60
         },
         {
           "time": "16:30",
@@ -526,7 +534,8 @@
       "items": [
         {
           "time": "15:00",
-          "text": "Sõit lennujaama (kontrolli, kas Tân Sơn Nhất või Long Thành)"
+          "text": "Sõit lennujaama (kontrolli, kas Tân Sơn Nhất või Long Thành)",
+          "remind": 60
         },
         {
           "time": "19:30",
@@ -589,7 +598,8 @@
         },
         {
           "time": "17:00",
-          "text": "Sõit lennujaama"
+          "text": "Sõit lennujaama",
+          "remind": 60
         },
         {
           "time": "20:30",
@@ -647,11 +657,13 @@
       "items": [
         {
           "time": "12:00",
-          "text": "Väljaregistreerimine villast (küsi hilisemat lahkumist)"
+          "text": "Väljaregistreerimine villast (küsi hilisemat lahkumist)",
+          "remind": 60
         },
         {
           "time": "19:00",
-          "text": "Sõit lennujaama"
+          "text": "Sõit lennujaama",
+          "remind": 60
         },
         {
           "time": "23:55",

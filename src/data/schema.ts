@@ -86,9 +86,12 @@ export const DayItem = z
     placeId: id.optional(),
     /** … or free text. */
     text: Localized.optional(),
+    /** Send everyone a notification this many minutes before `time` (departures, check-outs). */
+    remind: z.number().int().min(5).max(24 * 60).optional(),
   })
   .strict()
-  .refine((i) => i.placeId || i.text, 'day item needs placeId or text');
+  .refine((i) => i.placeId || i.text, 'day item needs placeId or text')
+  .refine((i) => !i.remind || i.time, 'a reminder needs a time');
 
 export const Day = z
   .object({
