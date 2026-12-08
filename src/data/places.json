@@ -1005,16 +1005,15 @@
       "nameLocal": "Chùa Bà Thiên Hậu",
       "kind": "idea",
       "themes": ["usk", "ajalugu"],
-      "lat": 10.7531,
-      "lng": 106.6612,
+      "lat": 10.753564,
+      "lng": 106.661192,
       "summary": "Meremeeste jumalanna tempel, mille ehitasid Kantoni kaupmehed 1760. aastal.",
       "story": [
         "Thiên Hậu (Hiinas Mazu) kaitseb merel sõitjaid. Hiina sisserändajad tõid ta kaasa ja ehitasid talle Chợ Lớni kõige vanema templi.",
         "Laest ripuvad hiiglaslikud spiraalsed viirukid, mis põlevad päevi või isegi nädalaid. Igaüks neist on kellegi palve."
       ],
       "look": "Katuse keraamilised figuurid: terved stseenid Hiina ooperitest.",
-      "bestTime": "hommikul",
-      "approx": true
+      "bestTime": "hommikul"
     },
     {
       "id": "sg-ao-show",
@@ -1738,16 +1737,15 @@
       "name": "Artisans d'Angkori töökojad",
       "kind": "idea",
       "themes": ["käsitöö"],
-      "lat": 13.354,
-      "lng": 103.852,
+      "lat": 13.35262,
+      "lng": 103.851837,
       "summary": "Koolid, kus noored õpivad kiviraiumist, puunikerdust ja siidikudumist.",
       "story": [
         "Pärast sõda oli khmeeri käsitöö peaaegu kadunud, sest punased khmeerid tapsid paljud meistrid. Artisans d'Angkor on taastanud traditsioone ja koolitanud tuhandeid noori.",
         "Tasuta ekskursioon näitab, kuidas kivikujud ja siidimustrid valmivad. Pood on kallis, aga kõik on päriselt Kambodžas tehtud."
       ],
       "tip": "Kesklinnas, vana turu lähedal.",
-      "bestTime": "hommikul",
-      "approx": true
+      "bestTime": "hommikul"
     },
     {
       "id": "sr-west-baray",
