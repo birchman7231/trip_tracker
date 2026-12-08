@@ -1,0 +1,222 @@
+{
+ "site": "https://kaifu.ee",
+ "items": [
+  {
+   "id": "brief-2026-12-16",
+   "at": "2026-12-16T05:30:00.000Z",
+   "title": "Täna: Teele",
+   "body": "11:55 Lend Tallinnast Helsingisse, edasi Dubaisse",
+   "url": "/plan/#d-2026-12-16"
+  },
+  {
+   "id": "brief-2026-12-17",
+   "at": "2026-12-17T00:30:00.000Z",
+   "title": "Täna: Saabumine Saigoni",
+   "body": "13:55 Maandumine Tân Sơn Nhấti lennujaamas\n16:00 Hotell, bassein ja puhkus\n19:00 Phú Mỹ Hưng ja Crescent Lake",
+   "url": "/plan/#d-2026-12-17"
+  },
+  {
+   "id": "brief-2026-12-18",
+   "at": "2026-12-18T00:30:00.000Z",
+   "title": "Täna: Saigoni päev ja milonga",
+   "body": "08:30 Saigoni keskpostkontor\n09:00 Saigoni Jumalaema katedraal\n10:00 Iseseisvuse palee\n12:00 Bến Thànhi turg\n… ja veel 2",
+   "url": "/plan/#d-2026-12-18"
+  },
+  {
+   "id": "brief-2026-12-19",
+   "at": "2026-12-18T13:30:00.000Z",
+   "title": "Homme: Mekongi delta, 1. päev",
+   "body": "08:00 Auto hotelli eest, sõit Cái Bèsse\n10:00 Cái Bè ja selle kirik\n10:30 Tân Phongi saar ja sõudepaat\n11:30 Viljaaed ja đờn ca tài tử\n… ja veel 4",
+   "url": "/plan/#d-2026-12-19"
+  },
+  {
+   "id": "remind-2026-12-19-0800",
+   "at": "2026-12-19T00:00:00.000Z",
+   "title": "Tunni pärast (kell 08:00)",
+   "body": "Auto hotelli eest, sõit Cái Bèsse",
+   "url": "/plan/#d-2026-12-19"
+  },
+  {
+   "id": "brief-2026-12-20",
+   "at": "2026-12-19T13:30:00.000Z",
+   "title": "Homme: Savi, säga ja turud",
+   "body": "07:00 Hommikusöök ja jalutuskäik külas\n09:00 Mang Thíti tellisepõletusahjud\n10:30 Ujuvküla ja säga kasvatus\n11:30 Vĩnh Longi turg\n… ja veel 3",
+   "url": "/plan/#d-2026-12-20"
+  },
+  {
+   "id": "remind-2026-12-20-1400",
+   "at": "2026-12-20T06:00:00.000Z",
+   "title": "Tunni pärast (kell 14:00)",
+   "body": "Auto Cần Thơsse, umbes 1 h",
+   "url": "/plan/#d-2026-12-20"
+  },
+  {
+   "id": "brief-2026-12-21",
+   "at": "2026-12-20T13:30:00.000Z",
+   "title": "Homme: Ujuvturg ja sõit mere äärde",
+   "body": "06:00 Cái Răngi ujuvturg\n07:30 Riisinuudlite töökoda\n09:00 Hommikusöök ja väljaregistreerimine\n10:00 Umbes 6 tundi sõitu Hồ Tràmi\n… ja veel 1",
+   "url": "/plan/#d-2026-12-21"
+  },
+  {
+   "id": "remind-2026-12-21-0900",
+   "at": "2026-12-21T01:00:00.000Z",
+   "title": "Tunni pärast (kell 09:00)",
+   "body": "Hommikusöök ja väljaregistreerimine",
+   "url": "/plan/#d-2026-12-21"
+  },
+  {
+   "id": "remind-2026-12-21-1000",
+   "at": "2026-12-21T02:00:00.000Z",
+   "title": "Tunni pärast (kell 10:00)",
+   "body": "Umbes 6 tundi sõitu Hồ Tràmi",
+   "url": "/plan/#d-2026-12-21"
+  },
+  {
+   "id": "brief-2026-12-22",
+   "at": "2026-12-22T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Esimene vaba päev. Uuri randa ja ümbrust, pane ideed kaardile.",
+   "url": "/plan/#d-2026-12-22"
+  },
+  {
+   "id": "brief-2026-12-23",
+   "at": "2026-12-23T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2026-12-23"
+  },
+  {
+   "id": "brief-2026-12-24",
+   "at": "2026-12-24T00:30:00.000Z",
+   "title": "Täna: Jõuluõhtu",
+   "body": "Jõuluõhtu troopikas. Vietnamis on 24. detsembri õhtu suur pidu ka mittekristlastele: kirikud on valgustatud ja tänavad täis.",
+   "url": "/plan/#d-2026-12-24"
+  },
+  {
+   "id": "brief-2026-12-25",
+   "at": "2026-12-25T00:30:00.000Z",
+   "title": "Täna: Esimene jõulupüha",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2026-12-25"
+  },
+  {
+   "id": "brief-2026-12-26",
+   "at": "2026-12-26T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2026-12-26"
+  },
+  {
+   "id": "brief-2026-12-27",
+   "at": "2026-12-27T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2026-12-27"
+  },
+  {
+   "id": "brief-2026-12-28",
+   "at": "2026-12-28T00:30:00.000Z",
+   "title": "Täna: Lend Siem Reapi",
+   "body": "15:00 Sõit lennujaama (kontrolli, kas Tân Sơn Nhất või Long Thành)\n19:30 Väljumine Siem Reapi (lend; kontrolli piletilt, kust väljub)\n21:00 Hotell Siem Reapis",
+   "url": "/plan/#d-2026-12-28"
+  },
+  {
+   "id": "remind-2026-12-28-1500",
+   "at": "2026-12-28T07:00:00.000Z",
+   "title": "Tunni pärast (kell 15:00)",
+   "body": "Sõit lennujaama (kontrolli, kas Tân Sơn Nhất või Long Thành)",
+   "url": "/plan/#d-2026-12-28"
+  },
+  {
+   "id": "brief-2026-12-29",
+   "at": "2026-12-28T13:30:00.000Z",
+   "title": "Homme: Angkori päev",
+   "body": "04:45 Angkori pilet\n05:30 Angkor Wat\n09:00 Angkor Thom ja Lõunavärav\n10:00 Bayon\n… ja veel 3",
+   "url": "/plan/#d-2026-12-29"
+  },
+  {
+   "id": "brief-2026-12-30",
+   "at": "2026-12-29T13:30:00.000Z",
+   "title": "Homme: Siem Reap ja lend tagasi",
+   "body": "08:00 Banteay Srei\n12:00 Vana turg ja Pub Street\n17:00 Sõit lennujaama\n20:30 Lend tagasi Vietnami ja öine sõit villasse",
+   "url": "/plan/#d-2026-12-30"
+  },
+  {
+   "id": "remind-2026-12-30-1700",
+   "at": "2026-12-30T09:00:00.000Z",
+   "title": "Tunni pärast (kell 17:00)",
+   "body": "Sõit lennujaama",
+   "url": "/plan/#d-2026-12-30"
+  },
+  {
+   "id": "brief-2026-12-31",
+   "at": "2026-12-31T00:30:00.000Z",
+   "title": "Täna: Vana-aasta õhtu",
+   "body": "Vietnamis ei ole 1. jaanuar kuigi suur püha, suur uusaasta (Tết) tuleb veebruaris. Aga kuurortides on vana-aasta õhtu ilutulestiku ja muusikaga.",
+   "url": "/plan/#d-2026-12-31"
+  },
+  {
+   "id": "brief-2027-01-01",
+   "at": "2027-01-01T00:30:00.000Z",
+   "title": "Täna: Uusaasta",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2027-01-01"
+  },
+  {
+   "id": "brief-2027-01-02",
+   "at": "2027-01-02T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2027-01-02"
+  },
+  {
+   "id": "brief-2027-01-03",
+   "at": "2027-01-03T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2027-01-03"
+  },
+  {
+   "id": "brief-2027-01-04",
+   "at": "2027-01-04T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2027-01-04"
+  },
+  {
+   "id": "brief-2027-01-05",
+   "at": "2027-01-05T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2027-01-05"
+  },
+  {
+   "id": "brief-2027-01-06",
+   "at": "2027-01-06T00:30:00.000Z",
+   "title": "Täna: Puhkus",
+   "body": "Vaba päev.",
+   "url": "/plan/#d-2027-01-06"
+  },
+  {
+   "id": "brief-2027-01-07",
+   "at": "2027-01-07T00:30:00.000Z",
+   "title": "Täna: Viimane päev",
+   "body": "12:00 Väljaregistreerimine villast (küsi hilisemat lahkumist)\n19:00 Sõit lennujaama\n23:55 Lend Eestisse",
+   "url": "/plan/#d-2027-01-07"
+  },
+  {
+   "id": "remind-2027-01-07-1200",
+   "at": "2027-01-07T04:00:00.000Z",
+   "title": "Tunni pärast (kell 12:00)",
+   "body": "Väljaregistreerimine villast (küsi hilisemat lahkumist)",
+   "url": "/plan/#d-2027-01-07"
+  },
+  {
+   "id": "remind-2027-01-07-1900",
+   "at": "2027-01-07T11:00:00.000Z",
+   "title": "Tunni pärast (kell 19:00)",
+   "body": "Sõit lennujaama",
+   "url": "/plan/#d-2027-01-07"
+  }
+ ]
+}
