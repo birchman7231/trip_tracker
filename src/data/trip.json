@@ -300,17 +300,16 @@
         }
       ],
       "hotel": {
-        "name": "[Hotelli nimi], Siem Reap",
-        "nameLocal": "សណ្ឋាគារ [ឈ្មោះ]",
-        "address": "[Address], Siem Reap",
-        "addressLocal": "ផ្លូវ [លេខ] ក្រុងសៀមរាប",
-        "phone": "+855 [number]",
-        "lat": 13.356,
-        "lng": 103.856,
+        "name": "City River Hotel, Siem Reap",
+        "nameLocal": "សណ្ឋាគារ City River",
+        "address": "0511 Achasva Street (Street 23), Wat Bo, Siem Reap",
+        "addressLocal": "សណ្ឋាគារ City River, ផ្លូវអាចារ្យស្វា, វត្តបូព៌, ក្រុងសៀមរាប",
+        "phone": "+855 12 382 222",
+        "lat": 13.355941,
+        "lng": 103.858879,
         "checkIn": "2026-12-28T21:00",
         "checkOut": "2026-12-30T12:00",
-        "hint": "Siem Reapi kesklinn",
-        "placeholder": true
+        "hint": "Jõe idakaldal Wat Bo kandis, vanast turust umbes 5 min jala"
       }
     }
   ],
