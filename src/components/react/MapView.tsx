@@ -18,17 +18,20 @@ interface MapDay {
   placeIds: string[];
 }
 type WishPin = Pin;
+interface Airport { code: string; name: string; lat: number; lng: number }
+interface Journey { id: string; date: string; time: string; detail: string; path: Airport[] }
 interface Props {
   startDate: string;
   stops: MapStop[];
   places: MapPlace[];
   days: MapDay[];
   events: PlaceEvents;
+  journeys: Journey[];
 }
 
 type Layer = 'plan' | 'idea' | 'wishlist' | 'hotels';
 const LAYERS: Layer[] = ['plan', 'idea', 'wishlist', 'hotels'];
-type Selection = { kind: 'place'; place: MapPlace } | { kind: 'hotel'; stop: MapStop } | { kind: 'pin'; pin: WishPin };
+type Selection = { kind: 'place'; place: MapPlace } | { kind: 'hotel'; stop: MapStop } | { kind: 'pin'; pin: WishPin } | { kind: 'journey'; journey: Journey };
 
 const LAYER_KEY = 'tc.mapLayers';
 
@@ -43,7 +46,7 @@ function loadLayers(): Record<Layer, boolean> {
 
 const SHEET_PAD = { top: 170, bottom: 150, left: 40, right: 40 };
 
-export default function MapView({ startDate, stops, places, days, events }: Props) {
+export default function MapView({ startDate, stops, places, days, events, journeys }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -74,6 +77,17 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
       pts.forEach((p) => b.extend(p));
       map.fitBounds(b, { padding: SHEET_PAD, maxZoom: 15, animate, duration: 900 });
     }
+  };
+
+  /** Whole flight in view: every airport plus the first stop. */
+  const flyToJourney = (j: Journey, animate = true) => {
+    const map = mapRef.current;
+    if (!map) return;
+    setActiveDay(j.date);
+    setSel({ kind: 'journey', journey: j });
+    map.fitBounds(boundsOf([...j.path.map((a) => [a.lng, a.lat] as [number, number]), [stops[0].lng, stops[0].lat]]), {
+      padding: { ...SHEET_PAD, bottom: 260 }, animate, duration: 1200,
+    });
   };
 
   const focus = (lng: number, lat: number) => mapRef.current?.flyTo({ center: [lng, lat], zoom: Math.max(mapRef.current.getZoom(), 14), offset: [0, -80] });
@@ -137,7 +151,34 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: { 'line-color': dark ? '#f5ecdd' : '#1b1915', 'line-width': 3, 'line-dasharray': [0.1, 2] },
         });
+        // Long flights: great-circle arcs between the airports.
+        map!.addSource('journey', {
+          type: 'geojson',
+          data: {
+            type: 'FeatureCollection',
+            features: journeys.map((j) => ({
+              type: 'Feature',
+              properties: { id: j.id },
+              geometry: { type: 'LineString', coordinates: j.path.slice(1).flatMap((a, i) => arc(j.path[i], a).slice(i ? 1 : 0)) },
+            })),
+          },
+        });
+        map!.addLayer({
+          id: 'journey',
+          type: 'line',
+          source: 'journey',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#b3261e', 'line-width': 2.5, 'line-dasharray': [2, 1.5] },
+        });
       });
+      for (const j of journeys) {
+        j.path.forEach((a, i) => {
+          // Tallinn and Helsinki are 100 km apart: label only the later one so they don't overlap.
+          const next = j.path[i + 1];
+          const crowded = next && Math.hypot(next.lat - a.lat, next.lng - a.lng) < 3;
+          marker(`mkr-airport${crowded ? ' nolabel' : ''}`, `${a.code} · ${a.name}`, () => flyToJourney(j), PLANE_ICON).setLngLat([a.lng, a.lat]).addTo(map!);
+        });
+      }
 
       // Far out: only stops (hotels) with names; mid: places without labels; close: everything.
       const zoomClass = () => {
@@ -243,7 +284,9 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
       <div className="map-top">
         <div className="where">
           <strong>
-            {activeStop ? (
+            {sel?.kind === 'journey' ? (
+              <Tx v={{ et: 'Teekond Vietnami', en: 'Journey to Vietnam' }} />
+            ) : activeStop ? (
               <>
                 {activeStop.name} · <Tx v={{ et: `${dayNumber({ startDate }, active!.date)}. päev`, en: `day ${dayNumber({ startDate }, active!.date)}` }} />
               </>
@@ -276,6 +319,14 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
       </button>
 
       <ol className="strip" ref={stripRef}>
+        {journeys.filter((j) => j.date < (days[0]?.date ?? '')).map((j) => (
+          <li key={j.id}>
+            <button type="button" data-date={j.date} className={`dayb journey${j.date === activeDay ? ' active' : ''}${today && j.date < today ? ' past' : ''}`} onClick={() => flyToJourney(j)}>
+              <span className="dnum">{Number(j.date.slice(8))}</span>
+              <span className="dstop"><Tx v={{ et: 'Teele', en: 'Travel' }} /></span>
+            </button>
+          </li>
+        ))}
         {days.map((d) => {
           const isToday = d.date === today;
           return (
@@ -303,6 +354,7 @@ export default function MapView({ startDate, stops, places, days, events }: Prop
 }
 
 function Sheet({ sel, events, onClose }: { sel: Selection; events: PlaceEvents; onClose: () => void }) {
+  if (sel.kind === 'journey') return <JourneySheet j={sel.journey} onClose={onClose} />;
   const lat = sel.kind === 'place' ? sel.place.lat : sel.kind === 'hotel' ? sel.stop.hotel.lat : sel.pin.lat;
   const lng = sel.kind === 'place' ? sel.place.lng : sel.kind === 'hotel' ? sel.stop.hotel.lng : sel.pin.lng;
   const target = sel.kind === 'place'
@@ -367,6 +419,7 @@ function Sheet({ sel, events, onClose }: { sel: Selection; events: PlaceEvents; 
   );
 }
 
+const PLANE_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
 const BED_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 18V7m0 7h18v4M3 11h7v3m11 0v-1a2 2 0 0 0-2-2h-9"/></svg>';
 
 function marker(cls: string, label: string, onClick: () => void, inner = '') {
@@ -382,6 +435,37 @@ function marker(cls: string, label: string, onClick: () => void, inner = '') {
   });
   // Anchor on the shape's centre, label hangs to the right.
   return new maplibregl.Marker({ element: b, anchor: 'left', offset: [-16, 0] });
+}
+
+function JourneySheet({ j, onClose }: { j: Journey; onClose: () => void }) {
+  const [y, m, d] = j.date.split('-').map(Number);
+  return (
+    <section className="sheet" role="dialog" aria-modal="false">
+      <button type="button" className="close" onClick={onClose} aria-label="Sulge / Close">×</button>
+      <p className="kind kind-journey"><span className="chip-mk" /> <Tx v={{ et: 'Lend', en: 'Flight' }} /> · {d}.{m}.{y} kl {j.time}</p>
+      <h2>{j.path.map((a) => a.name).join(' → ')}</h2>
+      <p>{j.detail.replace(/^[^,]*→[^,]*,\s*/, '')}</p>
+    </section>
+  );
+}
+
+/** Great-circle arc between two airports, as [lng, lat] points (no antimeridian crossing on this trip). */
+function arc(a: Airport, b: Airport, n = 64): [number, number][] {
+  const r = Math.PI / 180;
+  const [φ1, λ1, φ2, λ2] = [a.lat * r, a.lng * r, b.lat * r, b.lng * r];
+  const v1 = [Math.cos(φ1) * Math.cos(λ1), Math.cos(φ1) * Math.sin(λ1), Math.sin(φ1)];
+  const v2 = [Math.cos(φ2) * Math.cos(λ2), Math.cos(φ2) * Math.sin(λ2), Math.sin(φ2)];
+  const ω = Math.acos(Math.min(1, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]));
+  if (ω < 1e-6) return [[a.lng, a.lat], [b.lng, b.lat]];
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const k1 = Math.sin((1 - t) * ω) / Math.sin(ω);
+    const k2 = Math.sin(t * ω) / Math.sin(ω);
+    const [x, y, z] = [0, 1, 2].map((c) => k1 * v1[c] + k2 * v2[c]);
+    pts.push([Math.atan2(y, x) / r, Math.atan2(z, Math.hypot(x, y)) / r]);
+  }
+  return pts;
 }
 
 function boundsOf(pts: [number, number][]) {

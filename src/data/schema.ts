@@ -115,6 +115,11 @@ export const Transfer = z
     fromStopId: id.optional(),
     toStopId: id.optional(),
     detail: Localized,
+    /** Airports flown through, in order; drawn on the map as the journey there or home. */
+    path: z
+      .array(z.object({ code: z.string().regex(/^[A-Z]{3}$/, 'IATA code'), name: z.string().min(1), lat, lng }).strict())
+      .min(2)
+      .optional(),
     placeholder,
   })
   .strict();

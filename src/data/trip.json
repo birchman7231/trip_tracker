@@ -691,7 +691,33 @@
       "time": "11:55",
       "mode": "flight",
       "toStopId": "saigon",
-      "detail": "Tallinn → Helsingi → Dubai → Hồ Chí Minh, kohal 17.12 kl 13:55"
+      "detail": "Tallinn → Helsingi → Dubai → Hồ Chí Minh, kohal 17.12 kl 13:55",
+      "path": [
+        {
+          "code": "TLL",
+          "name": "Tallinn",
+          "lat": 59.4133,
+          "lng": 24.8328
+        },
+        {
+          "code": "HEL",
+          "name": "Helsingi",
+          "lat": 60.3172,
+          "lng": 24.9633
+        },
+        {
+          "code": "DXB",
+          "name": "Dubai",
+          "lat": 25.2528,
+          "lng": 55.3644
+        },
+        {
+          "code": "SGN",
+          "name": "Hồ Chí Minh",
+          "lat": 10.8188,
+          "lng": 106.652
+        }
+      ]
     },
     {
       "id": "saigon-mekong",

@@ -11,6 +11,10 @@ const stops = trip.stops.map(({ id, name, country, lat, lng, sideTrip, hotel }) 
 const mapPlaces = places.map(({ id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx, hostPick, mapsQuery }) => ({
   id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx, hostPick, mapsQuery,
 }));
+// Long flights with their airports, drawn as the journey there (and home, once known).
+const journeys = trip.transfers.flatMap((t) =>
+  t.path ? [{ id: t.id, date: t.date, time: t.time, detail: typeof t.detail === 'string' ? t.detail : t.detail.et, path: t.path }] : [],
+);
 // Travel days (in the air) have no place on the map.
 const days = trip.days.flatMap((d) =>
   d.stopId ? [{ date: d.date, stopId: d.stopId, title: d.title, placeIds: d.items.flatMap((i) => (i.placeId ? [i.placeId] : [])) }] : [],
@@ -21,6 +25,6 @@ for (const e of timeline.events)
 ---
 <Base title="Kaart" fullscreen>
   <main>
-    <MapView client:only="react" startDate={trip.startDate} stops={stops} places={mapPlaces} days={days} events={events} />
+    <MapView client:only="react" startDate={trip.startDate} stops={stops} places={mapPlaces} days={days} events={events} journeys={journeys} />
   </main>
 </Base>

@@ -16,7 +16,10 @@
   padding: 1px 7px; font-size: 13px; font-weight: 700; white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis;
 }
 .mkr-hotels .lbl { background: var(--ink); color: var(--on-ink); }
-.zoom-low .mkr:not(.mkr-hotels) .lbl { display: none; }
+.mkr-airport .shape { width: 26px; height: 26px; margin: 3px; border-radius: 50%; background: var(--lacquer); color: #fff; box-shadow: 0 0 0 2px var(--card); }
+.mkr-airport .shape::before { display: none; }
+.mkr-airport .lbl { background: var(--lacquer); color: #fff; border-color: var(--lacquer); }
+.zoom-low .mkr:not(.mkr-hotels):not(.mkr-airport) .lbl { display: none; }
 .zoom-low .mkr-plan .shape, .zoom-low .mkr-idea .shape, .zoom-low .mkr-wishlist .shape { transform: scale(0.7); }
 .zoom-far .mkr-plan, .zoom-far .mkr-idea, .zoom-far .mkr-wishlist { display: none; }
 .hide-plan .mkr-plan, .hide-idea .mkr-idea, .hide-wishlist .mkr-wishlist, .hide-hotels .mkr-hotels { display: none; }
@@ -68,6 +71,9 @@
 .dnum { font-size: 19px; font-weight: 800; line-height: 1.05; }
 .dstop { font-size: 10px; font-weight: 800; text-transform: uppercase; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dayb.past { opacity: 0.55; }
+.dayb.journey { border-style: dashed; }
+.sheet .kind-journey .chip-mk { width: 12px; height: 12px; border-radius: 50%; background: var(--lacquer); }
+.mkr-airport.nolabel .lbl { display: none; }
 .dayb.active { border: 2.5px solid var(--line); }
 .dayb.today { background: var(--lacquer); border-color: var(--lacquer); color: var(--lacquer-ink); opacity: 1; }
 .dayb.today.active { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--line); }
