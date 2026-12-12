@@ -533,12 +533,12 @@
       "items": [
         {
           "time": "14:30",
-          "text": "Sõit lennujaama, Tân Sơn Nhấti umbes 2,5–3 h (kohal olla 17:30). Kontrolli piletilt: kui lend väljub uuest Long Thànhist, piisab umbes 1 h 15 min.",
+          "text": "Sõit Tân Sơn Nhấti lennujaama (terminal 2), umbes 2,5–3 h (kohal olla 17:30)",
           "remind": 60
         },
         {
           "time": "19:30",
-          "text": "Lend Siem Reapi (Vietnam Airlines), kohal 20:30"
+          "text": "Lend VN815 Siem Reapi (terminal 2), kohal 20:30"
         },
         {
           "time": "22:00",
@@ -753,7 +753,7 @@
       "mode": "flight",
       "fromStopId": "ho-tram",
       "toStopId": "siem-reap",
-      "detail": "Vietnam Airlines Siem Reap–Angkori lennujaama, kohal 20:30. Väljumislennujaam piletilt (Tân Sơn Nhất või uus Long Thành). Pagas: 1 tükk registreeritud pagasit.",
+      "detail": "VN815 Tân Sơn Nhấtist (terminal 2) Siem Reap–Angkori lennujaama (terminal 1), kohal 20:30. Pagas: 1 tükk registreeritud pagasit.",
       "path": [
         {
           "code": "SGN",
