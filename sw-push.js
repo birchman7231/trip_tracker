@@ -11,13 +11,15 @@ self.addEventListener('push', (event) => {
       body: d.body || 'Teha nimekirjas on uus asi',
       tag: d.tag,
       icon: '/app-icons/icon-192.png',
-      data: { url: d.url || '/teha/' },
+      data: { url: d.url || '/teha/', open: d.open !== false },
     }),
   );
 });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
+  // Release notes ("Uuendus") are read-only: tapping just dismisses them.
+  if (event.notification.data && event.notification.data.open === false) return;
   const url = new URL((event.notification.data && event.notification.data.url) || '/teha/', self.location.origin).href;
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {

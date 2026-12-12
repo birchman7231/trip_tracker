@@ -5,14 +5,21 @@
    "id": "brief-2026-12-16",
    "at": "2026-12-16T05:30:00.000Z",
    "title": "Täna: Teele",
-   "body": "11:55 Lend Tallinnast Helsingisse, edasi Dubaisse",
+   "body": "10:00 Ole Lennart Meri lennujaamas (AY1020 väljub 11:55)\n11:55 AY1020 Helsingisse, kohal 12:30\n15:45 EK168 Dubaisse, kohal 00:20 Dubai aja järgi. Edasi kell 04:00 EK364 Hồ Chí Minhi (Dubai terminal 3)",
+   "url": "/plan/#d-2026-12-16"
+  },
+  {
+   "id": "remind-2026-12-16-1000",
+   "at": "2026-12-16T07:00:00.000Z",
+   "title": "Tunni pärast (kell 10:00)",
+   "body": "Ole Lennart Meri lennujaamas (AY1020 väljub 11:55)",
    "url": "/plan/#d-2026-12-16"
   },
   {
    "id": "brief-2026-12-17",
    "at": "2026-12-17T00:30:00.000Z",
    "title": "Täna: Saabumine Saigoni",
-   "body": "13:55 Maandumine Tân Sơn Nhấti lennujaamas\n16:00 Hotell, bassein ja puhkus\n19:00 Phú Mỹ Hưng ja Crescent Lake",
+   "body": "13:55 Maandumine Tân Sơn Nhấti lennujaamas (EK364)\n16:00 Hotell, bassein ja puhkus\n19:00 Phú Mỹ Hưng ja Crescent Lake",
    "url": "/plan/#d-2026-12-17"
   },
   {
@@ -201,7 +208,7 @@
    "id": "brief-2027-01-07",
    "at": "2027-01-07T00:30:00.000Z",
    "title": "Täna: Viimane päev",
-   "body": "12:00 Väljaregistreerimine villast (küsi hilisemat lahkumist)\n19:00 Sõit lennujaama\n23:55 Lend Eestisse",
+   "body": "12:00 Väljaregistreerimine villast (küsi hilisemat lahkumist)\n18:00 Sõit Tân Sơn Nhấti lennujaama (terminal 2), umbes 2,5–3 h (kohal olla 21:00)\n23:55 EK393 Dubaisse (terminal 2), kohal 04:10 Dubai aja järgi",
    "url": "/plan/#d-2027-01-07"
   },
   {
@@ -212,11 +219,15 @@
    "url": "/plan/#d-2027-01-07"
   },
   {
-   "id": "remind-2027-01-07-1900",
-   "at": "2027-01-07T11:00:00.000Z",
-   "title": "Tunni pärast (kell 19:00)",
-   "body": "Sõit lennujaama",
+   "id": "remind-2027-01-07-1800",
+   "at": "2027-01-07T10:00:00.000Z",
+   "title": "Tunni pärast (kell 18:00)",
+   "body": "Sõit Tân Sơn Nhấti lennujaama (terminal 2), umbes 2,5–3 h (kohal olla 21:00)",
    "url": "/plan/#d-2027-01-07"
   }
- ]
+ ],
+ "update": {
+  "id": "2026-12-12-lennud",
+  "text": "Kõik lennud on nüüd äpis: lennunumbrid, ümberistumised ja pagas. Kaardil on ka teekond koju (nupp „7 Koju”)."
+ }
 }
