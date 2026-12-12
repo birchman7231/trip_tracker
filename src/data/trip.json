@@ -307,7 +307,7 @@
         "phone": "+855 12 382 222",
         "lat": 13.355941,
         "lng": 103.858879,
-        "checkIn": "2026-12-28T21:00",
+        "checkIn": "2026-12-28T22:00",
         "checkOut": "2026-12-30T12:00",
         "hint": "Jõe idakaldal Wat Bo kandis, vanast turust umbes 5 min jala"
       }
@@ -532,17 +532,17 @@
       "title": "Lend Siem Reapi",
       "items": [
         {
-          "time": "15:00",
-          "text": "Sõit lennujaama (kontrolli, kas Tân Sơn Nhất või Long Thành)",
+          "time": "14:30",
+          "text": "Sõit lennujaama, Tân Sơn Nhấti umbes 2,5–3 h (kohal olla 17:30). Kontrolli piletilt: kui lend väljub uuest Long Thànhist, piisab umbes 1 h 15 min.",
           "remind": 60
         },
         {
           "time": "19:30",
-          "text": "Väljumine Siem Reapi (lend; kontrolli piletilt, kust väljub)"
+          "text": "Lend Siem Reapi (Vietnam Airlines), kohal 20:30"
         },
         {
-          "time": "21:00",
-          "text": "Hotell Siem Reapis"
+          "time": "22:00",
+          "text": "Hotell Siem Reapis (Siem Reap–Angkori lennujaamast umbes 1 h autoga)"
         }
       ],
       "stopId": "ho-tram",
@@ -596,13 +596,13 @@
           "placeId": "sr-old-market"
         },
         {
-          "time": "17:00",
-          "text": "Sõit lennujaama",
+          "time": "18:15",
+          "text": "Sõit Siem Reap–Angkori lennujaama, umbes 1 h (kohal olla 19:30)",
           "remind": 60
         },
         {
-          "time": "20:30",
-          "text": "Lend tagasi Vietnami ja öine sõit villasse"
+          "time": "21:30",
+          "text": "Lend VN814 Hồ Chí Minhi (terminal 1), kohal 22:45, siis öine sõit villasse"
         }
       ],
       "stopId": "siem-reap"
@@ -753,16 +753,44 @@
       "mode": "flight",
       "fromStopId": "ho-tram",
       "toStopId": "siem-reap",
-      "detail": "Siem Reapi; enne seda auto lennujaama. Kontrolli piletilt, kust väljub."
+      "detail": "Vietnam Airlines Siem Reap–Angkori lennujaama, kohal 20:30. Väljumislennujaam piletilt (Tân Sơn Nhất või uus Long Thành). Pagas: 1 tükk registreeritud pagasit.",
+      "path": [
+        {
+          "code": "SGN",
+          "name": "Hồ Chí Minh",
+          "lat": 10.8188,
+          "lng": 106.652
+        },
+        {
+          "code": "SAI",
+          "name": "Siem Reap",
+          "lat": 13.3678,
+          "lng": 104.2155
+        }
+      ]
     },
     {
       "id": "flight-back",
       "date": "2026-12-30",
-      "time": "20:30",
+      "time": "21:30",
       "mode": "flight",
       "fromStopId": "siem-reap",
       "toStopId": "ho-tram",
-      "detail": "Tagasi Siem Reapist, öösel villasse"
+      "detail": "VN814 Siem Reap–Angkorist (terminal 1) Tân Sơn Nhấti terminali 2, kohal 22:45. Siis öösel auto villasse, umbes 2,5–3 h. Pagas: 1 tükk.",
+      "path": [
+        {
+          "code": "SAI",
+          "name": "Siem Reap",
+          "lat": 13.3678,
+          "lng": 104.2155
+        },
+        {
+          "code": "SGN",
+          "name": "Hồ Chí Minh",
+          "lat": 10.8188,
+          "lng": 106.652
+        }
+      ]
     },
     {
       "id": "flight-home",

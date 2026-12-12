@@ -171,8 +171,11 @@ export default function MapView({ startDate, stops, places, days, events, journe
           paint: { 'line-color': '#b3261e', 'line-width': 2.5, 'line-dasharray': [2, 1.5] },
         });
       });
+      const drawn = new Set<string>(); // one marker per airport, even when several flights use it
       for (const j of journeys) {
         j.path.forEach((a, i) => {
+          if (drawn.has(a.code)) return;
+          drawn.add(a.code);
           // Tallinn and Helsinki are 100 km apart: label only the later one so they don't overlap.
           const next = j.path[i + 1];
           const crowded = next && Math.hypot(next.lat - a.lat, next.lng - a.lng) < 3;
@@ -285,7 +288,9 @@ export default function MapView({ startDate, stops, places, days, events, journe
         <div className="where">
           <strong>
             {sel?.kind === 'journey' ? (
-              <Tx v={{ et: 'Teekond Vietnami', en: 'Journey to Vietnam' }} />
+              sel.journey.path[0].code === 'TLL'
+                ? <Tx v={{ et: 'Teekond Vietnami', en: 'Journey to Vietnam' }} />
+                : <Tx v={{ et: 'Lend', en: 'Flight' }} />
             ) : activeStop ? (
               <>
                 {activeStop.name} · <Tx v={{ et: `${dayNumber({ startDate }, active!.date)}. päev`, en: `day ${dayNumber({ startDate }, active!.date)}` }} />
