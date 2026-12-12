@@ -319,8 +319,17 @@
       "title": "Teele",
       "items": [
         {
+          "time": "10:00",
+          "text": "Ole Lennart Meri lennujaamas (AY1020 väljub 11:55)",
+          "remind": 60
+        },
+        {
           "time": "11:55",
-          "text": "Lend Tallinnast Helsingisse, edasi Dubaisse"
+          "text": "AY1020 Helsingisse, kohal 12:30"
+        },
+        {
+          "time": "15:45",
+          "text": "EK168 Dubaisse, kohal 00:20 Dubai aja järgi. Edasi kell 04:00 EK364 Hồ Chí Minhi (Dubai terminal 3)"
         }
       ],
       "note": "Pikk reis: Tallinn → Helsingi → Dubai → Hồ Chí Minh. Võta lennukisse soojad sokid ja tühi veepudel."
@@ -331,7 +340,7 @@
       "items": [
         {
           "time": "13:55",
-          "text": "Maandumine Tân Sơn Nhấti lennujaamas"
+          "text": "Maandumine Tân Sơn Nhấti lennujaamas (EK364)"
         },
         {
           "time": "16:00",
@@ -660,13 +669,13 @@
           "remind": 60
         },
         {
-          "time": "19:00",
-          "text": "Sõit lennujaama",
+          "time": "18:00",
+          "text": "Sõit Tân Sơn Nhấti lennujaama (terminal 2), umbes 2,5–3 h (kohal olla 21:00)",
           "remind": 60
         },
         {
           "time": "23:55",
-          "text": "Lend Eestisse"
+          "text": "EK393 Dubaisse (terminal 2), kohal 04:10 Dubai aja järgi"
         }
       ],
       "stopId": "ho-tram",
@@ -676,6 +685,18 @@
       "date": "2027-01-08",
       "title": "Kodus",
       "items": [
+        {
+          "time": "08:25",
+          "text": "EK167 Dubaist Helsingisse (terminal 3, Dubai aeg)"
+        },
+        {
+          "time": "13:55",
+          "text": "Maandumine Helsingis"
+        },
+        {
+          "time": "15:35",
+          "text": "AY1023 Tallinna"
+        },
         {
           "time": "16:05",
           "text": "Maandumine Tallinnas"
@@ -691,7 +712,7 @@
       "time": "11:55",
       "mode": "flight",
       "toStopId": "saigon",
-      "detail": "Tallinn → Helsingi → Dubai → Hồ Chí Minh, kohal 17.12 kl 13:55",
+      "detail": "Tallinn → Helsingi → Dubai → Hồ Chí Minh, kohal 17.12 kl 13:55. AY1020 Tallinn 11:55 → Helsingi 12:30; EK168 Helsingi 15:45 → Dubai 00:20 (Dubai aeg); EK364 Dubai (terminal 3) 04:00 → Tân Sơn Nhất 13:55. Pagas 25 kg.",
       "path": [
         {
           "code": "TLL",
@@ -798,7 +819,33 @@
       "time": "23:55",
       "mode": "flight",
       "fromStopId": "ho-tram",
-      "detail": "Lend Eestisse, kohal 8.01 kl 16:05"
+      "detail": "Hồ Chí Minh → Dubai → Helsingi → Tallinn, kohal 8.01 kl 16:05. EK393 Tân Sơn Nhất (terminal 2) 23:55 → Dubai 04:10; EK167 Dubai (terminal 3) 08:25 → Helsingi 13:55; AY1023 Helsingi 15:35 → Tallinn 16:05. Pagas 30 kg.",
+      "path": [
+        {
+          "code": "SGN",
+          "name": "Hồ Chí Minh",
+          "lat": 10.8188,
+          "lng": 106.652
+        },
+        {
+          "code": "DXB",
+          "name": "Dubai",
+          "lat": 25.2528,
+          "lng": 55.3644
+        },
+        {
+          "code": "HEL",
+          "name": "Helsingi",
+          "lat": 60.3172,
+          "lng": 24.9633
+        },
+        {
+          "code": "TLL",
+          "name": "Tallinn",
+          "lat": 59.4133,
+          "lng": 24.8328
+        }
+      ]
     }
   ]
 }

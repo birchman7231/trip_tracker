@@ -290,7 +290,9 @@ export default function MapView({ startDate, stops, places, days, events, journe
             {sel?.kind === 'journey' ? (
               sel.journey.path[0].code === 'TLL'
                 ? <Tx v={{ et: 'Teekond Vietnami', en: 'Journey to Vietnam' }} />
-                : <Tx v={{ et: 'Lend', en: 'Flight' }} />
+                : sel.journey.path[sel.journey.path.length - 1].code === 'TLL'
+                  ? <Tx v={{ et: 'Teekond koju', en: 'Journey home' }} />
+                  : <Tx v={{ et: 'Lend', en: 'Flight' }} />
             ) : activeStop ? (
               <>
                 {activeStop.name} · <Tx v={{ et: `${dayNumber({ startDate }, active!.date)}. päev`, en: `day ${dayNumber({ startDate }, active!.date)}` }} />
@@ -343,6 +345,14 @@ export default function MapView({ startDate, stops, places, days, events, journe
             </li>
           );
         })}
+        {journeys.filter((j) => j.path[j.path.length - 1].code === 'TLL').map((j) => (
+          <li key={j.id}>
+            <button type="button" data-date={j.date} className={`dayb journey${today && j.date < today ? ' past' : ''}`} onClick={() => flyToJourney(j)}>
+              <span className="dnum">{Number(j.date.slice(8))}</span>
+              <span className="dstop"><Tx v={{ et: 'Koju', en: 'Home' }} /></span>
+            </button>
+          </li>
+        ))}
       </ol>
 
       {baseFailed && !sel && (
@@ -449,7 +459,7 @@ function JourneySheet({ j, onClose }: { j: Journey; onClose: () => void }) {
       <button type="button" className="close" onClick={onClose} aria-label="Sulge / Close">×</button>
       <p className="kind kind-journey"><span className="chip-mk" /> <Tx v={{ et: 'Lend', en: 'Flight' }} /> · {d}.{m}.{y} kl {j.time}</p>
       <h2>{j.path.map((a) => a.name).join(' → ')}</h2>
-      <p>{j.detail.replace(/^[^,]*→[^,]*,\s*/, '')}</p>
+      <p>{j.detail.replace(/^[^,]*→[^,]*,\s*/, '').replace(/^./, (c) => c.toUpperCase())}</p>
     </section>
   );
 }
