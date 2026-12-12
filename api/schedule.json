@@ -117,14 +117,14 @@
    "id": "brief-2026-12-28",
    "at": "2026-12-28T00:30:00.000Z",
    "title": "Täna: Lend Siem Reapi",
-   "body": "15:00 Sõit lennujaama (kontrolli, kas Tân Sơn Nhất või Long Thành)\n19:30 Väljumine Siem Reapi (lend; kontrolli piletilt, kust väljub)\n21:00 Hotell Siem Reapis",
+   "body": "14:30 Sõit Tân Sơn Nhấti lennujaama (terminal 2), umbes 2,5–3 h (kohal olla 17:30)\n19:30 Lend VN815 Siem Reapi (terminal 2), kohal 20:30\n22:00 Hotell Siem Reapis (Siem Reap–Angkori lennujaamast umbes 1 h autoga)",
    "url": "/plan/#d-2026-12-28"
   },
   {
-   "id": "remind-2026-12-28-1500",
-   "at": "2026-12-28T07:00:00.000Z",
-   "title": "Tunni pärast (kell 15:00)",
-   "body": "Sõit lennujaama (kontrolli, kas Tân Sơn Nhất või Long Thành)",
+   "id": "remind-2026-12-28-1430",
+   "at": "2026-12-28T06:30:00.000Z",
+   "title": "Tunni pärast (kell 14:30)",
+   "body": "Sõit Tân Sơn Nhấti lennujaama (terminal 2), umbes 2,5–3 h (kohal olla 17:30)",
    "url": "/plan/#d-2026-12-28"
   },
   {
@@ -138,14 +138,14 @@
    "id": "brief-2026-12-30",
    "at": "2026-12-29T13:30:00.000Z",
    "title": "Homme: Siem Reap ja lend tagasi",
-   "body": "08:00 Banteay Srei\n12:00 Vana turg ja Pub Street\n17:00 Sõit lennujaama\n20:30 Lend tagasi Vietnami ja öine sõit villasse",
+   "body": "08:00 Banteay Srei\n12:00 Vana turg ja Pub Street\n18:15 Sõit Siem Reap–Angkori lennujaama, umbes 1 h (kohal olla 19:30)\n21:30 Lend VN814 Hồ Chí Minhi (terminal 1), kohal 22:45, siis öine sõit villasse",
    "url": "/plan/#d-2026-12-30"
   },
   {
-   "id": "remind-2026-12-30-1700",
-   "at": "2026-12-30T09:00:00.000Z",
-   "title": "Tunni pärast (kell 17:00)",
-   "body": "Sõit lennujaama",
+   "id": "remind-2026-12-30-1815",
+   "at": "2026-12-30T10:15:00.000Z",
+   "title": "Tunni pärast (kell 18:15)",
+   "body": "Sõit Siem Reap–Angkori lennujaama, umbes 1 h (kohal olla 19:30)",
    "url": "/plan/#d-2026-12-30"
   },
   {
