@@ -103,6 +103,11 @@ Vietnam time, except the first and last day, which are Estonian time. A message 
 30 minutes late (task off, server down) is skipped rather than sent late. On the server's
 command line, `php api/cron.php --list` shows the whole plan and what has gone out.
 
+**Update notes.** The same task sends an *Uuendus* notification after a deploy: the newest
+entry of `src/data/updates.json`, once, a few minutes after Pull Updates. Tapping it only
+closes it. To announce a deploy, add an entry at the top with a new `id`; a deploy without a
+new entry sends nothing.
+
 ## 3. Deploying the site — pick one
 
 ### A. Git (recommended): GitHub builds, Plesk pulls

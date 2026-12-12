@@ -1,0 +1,9 @@
+{
+  "_comment": "Newest first. When a deploy has something worth telling the group, add an entry at the top with a new id. The server sends only the newest entry, once, titled 'Uuendus'. Keep text under about 150 characters.",
+  "updates": [
+    {
+      "id": "2026-12-12-lennud",
+      "text": "Kõik lennud on nüüd äpis: lennunumbrid, ümberistumised ja pagas. Kaardil on ka teekond koju (nupp „7 Koju”)."
+    }
+  ]
+}
