@@ -203,7 +203,7 @@ for 120 days, offline too.
 **Then, on each phone:**
 1. Pick your name.
 2. Keep the app open on Wi-Fi for a few minutes: it downloads every city's map by itself
-   (a small "Laadin kaarti…" label, top right, until it says it's done). The **Save city for
+   (a small "Laen kaarti…" label, top right, until it says it's done). The **Save city for
    offline** button on each city page still works for a refresh.
 3. Open the Beacon once and allow Location (and Motion on iPhone).
 4. Notifications are mandatory: the Home Screen app shows a banner until they're on.

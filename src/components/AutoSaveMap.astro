@@ -32,7 +32,7 @@ const areas = [...trip.stops.map((s) => ({ id: s.id, bbox: s.bbox })), ...MAP.ex
       let saved = total - todo.length;
       const show = (pct: number) => {
         el.hidden = false;
-        el.textContent = `Laadin kaarti võrguta kasutamiseks… ${saved}/${total} (${pct}%)`;
+        el.textContent = `Laen kaarti võrguta kasutamiseks… ${saved}/${total} (${pct}%)`;
       };
       for (const a of todo) {
         if (!navigator.onLine) break;
