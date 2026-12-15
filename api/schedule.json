@@ -227,7 +227,7 @@
   }
  ],
  "update": {
-  "id": "2026-12-12-lennud",
-  "text": "Kõik lennud on nüüd äpis: lennunumbrid, ümberistumised ja pagas. Kaardil on ka teekond koju (nupp „7 Koju”)."
+  "id": "2026-12-15-kaart-voorguta",
+  "text": "Kaart laetakse nüüd ise võrguta kasutamiseks alla (umbes 25 MB). Hoia äpp lahti, kuni üleval paremal on kiri „Kaart on nüüd ka võrguta olemas”."
  }
 }
