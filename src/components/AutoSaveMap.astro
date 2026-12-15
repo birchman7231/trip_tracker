@@ -1,0 +1,76 @@
+---
+// Downloads every city's map for offline use in the background, one area at a time,
+// so nobody has to press "Salvesta linn" on each city page. Areas already saved (by this
+// or by the button) are skipped; an interrupted run picks up on the next page load, and
+// tiles it already fetched come straight from the cache.
+import { MAP } from '../config';
+import { trip } from '../lib/data';
+const areas = [...trip.stops.map((s) => ({ id: s.id, bbox: s.bbox })), ...MAP.extraSaveAreas];
+---
+<div class="autosave" data-autosave={JSON.stringify(areas)} hidden role="status" aria-live="polite"></div>
+
+<script>
+  import { saveTiles, tileSource } from '../lib/offlineTiles';
+
+  const el = document.querySelector<HTMLElement>('[data-autosave]');
+  const get = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const set = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} };
+
+  async function run() {
+    if (!el || !navigator.onLine || !navigator.serviceWorker?.controller) return;
+    // Respect the phone's data-saver mode.
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const areas: { id: string; bbox: [number, number, number, number] }[] = JSON.parse(el.dataset.autosave!);
+    const todo = areas.filter((a) => !get(`tc.saved.${a.id}`));
+    if (!todo.length) return;
+    // One run at a time, even with two tabs open.
+    const locks = (navigator as Navigator & { locks?: LockManager }).locks;
+    const go = async () => {
+      const src = await tileSource();
+      if (!src) return;
+      const total = areas.length;
+      let saved = total - todo.length;
+      const show = (pct: number) => {
+        el.hidden = false;
+        el.textContent = `Laadin kaarti võrguta kasutamiseks… ${saved}/${total} (${pct}%)`;
+      };
+      for (const a of todo) {
+        if (!navigator.onLine) break;
+        show(0);
+        const { failed } = await saveTiles(a.bbox, src, (d, t) => show(Math.round((d / t) * 100)));
+        if (failed) break; // try again on the next page load
+        set(`tc.saved.${a.id}`, new Date().toISOString());
+        saved++;
+      }
+      if (saved === total) {
+        el.textContent = 'Kaart on nüüd ka võrguta olemas';
+        setTimeout(() => (el.hidden = true), 4000);
+      } else el.hidden = true;
+    };
+    if (locks) await locks.request('tc-autosave', { ifAvailable: true }, (lock) => (lock ? go() : undefined));
+    else await go();
+  }
+
+  // Let the page itself load first.
+  const start = () => setTimeout(run, 4000);
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start, { once: true });
+</script>
+
+<style>
+  .autosave {
+    position: fixed;
+    z-index: 40;
+    top: calc(env(safe-area-inset-top) + 8px);
+    right: 8px;
+    max-width: 70vw;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--ink, #1a1814);
+    color: var(--paper, #f3eadb);
+    font-size: 12px;
+    font-weight: 700;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  }
+</style>

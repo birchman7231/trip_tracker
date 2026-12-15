@@ -16,6 +16,8 @@ export const MAP = {
   /** …plus a light overview of the whole region. */
   regionBbox: [102.1, 8.4, 109.6, 23.4] as [number, number, number, number],
   regionZooms: [4, 8] as [number, number],
+  /** Downloaded automatically along with the cities (outside every city's box). */
+  extraSaveAreas: [{ id: 'vung-tau', bbox: [107.06, 10.32, 107.11, 10.37] as [number, number, number, number] }],
   /** Rough average tile size for the size estimate. */
   avgTileKb: 35,
   /** Glyph ranges to prefetch: Latin, Latin-1/Ext, combining marks, Vietnamese, punctuation. */
