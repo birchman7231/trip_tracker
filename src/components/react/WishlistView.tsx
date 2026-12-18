@@ -287,6 +287,27 @@ function PickMap({ loc, center, onPick }: { loc: { lat: number; lng: number } | 
   const libRef = useRef<typeof import('../../lib/mapSetup') | null>(null);
   const pickRef = useRef(onPick);
   pickRef.current = onPick;
+  // Where I am now: a blue dot on the picker, so a place nearby is easy to tap.
+  const meRef = useRef<any>(null);
+  const meAt = useRef<{ lat: number; lng: number } | null>(null);
+  const movedRef = useRef(false);
+
+  const showMe = (l: { lat: number; lng: number }) => {
+    const lib = libRef.current, map = mapRef.current;
+    meAt.current = l;
+    if (!lib || !map) return;
+    if (!meRef.current) {
+      const e = document.createElement('span');
+      e.className = 'pick-me';
+      meRef.current = new lib.maplibregl.Marker({ element: e }).setLngLat([l.lng, l.lat]).addTo(map);
+      // First fix and nothing chosen yet: start the map where I am.
+      if (!loc && !movedRef.current) map.jumpTo({ center: [l.lng, l.lat], zoom: Math.max(map.getZoom(), 15) });
+    } else meRef.current.setLngLat([l.lng, l.lat]);
+  };
+  const goToMe = () => {
+    const map = mapRef.current, l = meAt.current;
+    if (map && l) map.easeTo({ center: [l.lng, l.lat], zoom: Math.max(map.getZoom(), 16) });
+  };
 
   const place = (l: { lat: number; lng: number }) => {
     const lib = libRef.current, map = mapRef.current;
@@ -313,14 +334,22 @@ function PickMap({ loc, center, onPick }: { loc: { lat: number; lng: number } | 
       if (cancelled) return map.remove();
       mapRef.current = map;
       if (loc) place(loc);
+      if (meAt.current) showMe(meAt.current);
+      map.on('dragstart', () => (movedRef.current = true));
       map.on('click', (e: any) => {
         const l = { lat: e.lngLat.lat, lng: e.lngLat.lng };
         place(l);
         pickRef.current(l);
       });
     })();
+    const watch = navigator.geolocation?.watchPosition(
+      (p) => showMe({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => {},
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 },
+    );
     return () => {
       cancelled = true;
+      if (watch != null) navigator.geolocation.clearWatch(watch);
       mapRef.current?.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -332,5 +361,12 @@ function PickMap({ loc, center, onPick }: { loc: { lat: number; lng: number } | 
     mapRef.current.easeTo({ center: [loc.lng, loc.lat], zoom: Math.max(mapRef.current.getZoom(), 15) });
   }, [loc]);
 
-  return <div ref={el} className="pick-map" />;
+  return (
+    <div className="pick-wrap">
+      <div ref={el} className="pick-map" />
+      <button type="button" className="pick-locate" onClick={goToMe} aria-label="Minu asukoht">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.5" fill="currentColor" /><path d="M12 1v4m0 14v4M1 12h4m14 0h4" /></svg>
+      </button>
+    </div>
+  );
 }

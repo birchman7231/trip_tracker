@@ -44,7 +44,13 @@
 .add-src .btn { padding: 0 6px; font-size: 14px; }
 .add-small { font-size: 13px; margin: 6px 0 0; }
 .add-msg { background: var(--fill); border-radius: 10px; padding: 8px 12px; font-weight: 700; margin: 10px 0 0; }
-.pick-map { height: 280px; margin-top: 10px; border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pick-wrap { position: relative; margin-top: 10px; }
+.pick-me { width: 18px; height: 18px; border-radius: 50%; background: #2f6fdf; border: 3px solid #fff; box-shadow: 0 0 0 8px rgba(47, 111, 223, 0.22); pointer-events: none; }
+.pick-locate {
+  position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--card); color: var(--ink); border: 2px solid var(--line);
+}
+.pick-map { height: 280px; border: 2px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .offline-only { display: none; }
 html.is-offline .offline-only { display: block; }
 .add-actions { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 18px; }
