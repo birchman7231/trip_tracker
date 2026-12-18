@@ -2,6 +2,10 @@
   "_comment": "Newest first. When a deploy has something worth telling the group, add an entry at the top with a new id. The server sends only the newest entry, once, titled 'Uuendus'. Keep text under about 150 characters.",
   "updates": [
     {
+      "id": "2026-12-18-sounds-of-vietnam",
+      "text": "Täna kell 19:00–20:30 on meie hotellis elav Vietnami traditsiooniline muusika: Pandana restoran, 8. korrus. Lisaks on äpis Mekongi tuuri kontakt ja Cần Thơ hotell."
+    },
+    {
       "id": "2026-12-18-mekongi-tuur",
       "text": "Mekongi tuur on äpis: Cần Thơ hotell on Victoria Cần Thơ Resort ja tuuri kiire kontakt on Ms Anna, +84 984 896 858 (Plaanis 19.–21.12)."
     },

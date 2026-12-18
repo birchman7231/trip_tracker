@@ -381,6 +381,11 @@
           "placeId": "sg-cafe-apartments"
         },
         {
+          "time": "19:00",
+          "text": "The Sounds of Vietnam: elav traditsiooniline muusika meie hotellis, Pandana restoran, 8. korrus (kuni 20:30)",
+          "remind": 60
+        },
+        {
           "time": "20:00",
           "placeId": "sg-milonga"
         }
