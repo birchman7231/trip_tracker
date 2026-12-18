@@ -88,12 +88,12 @@
         "address": "102–106 Lê Thị Hồng Gấm, Bến Thành, Ho Chi Minh City",
         "addressLocal": "102-104-106 Lê Thị Hồng Gấm, Phường Bến Thành, TP. Hồ Chí Minh",
         "phone": "+84 [number]",
-        "lat": 10.7684,
-        "lng": 106.6971,
+        "lat": 10.769302,
+        "lng": 106.697654,
         "checkIn": "2026-12-17T14:00",
         "checkOut": "2026-12-19T08:00",
-        "hint": "Kesklinnas, Bến Thànhi turust umbes 5 min jala",
-        "mapsQuery": "102 Lê Thị Hồng Gấm, Phường Bến Thành, Hồ Chí Minh",
+        "hint": "Kesklinnas, Bến Thànhi turust umbes 5 min jala, Yersini tänava lähedal",
+        "mapsQuery": "Happy Life Grand Hotel & Skybar, Hồ Chí Minh",
         "placeholder": true
       }
     },
