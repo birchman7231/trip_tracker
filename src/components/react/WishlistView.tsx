@@ -9,9 +9,12 @@ import { Tx, U } from './Tx';
 import './wishlist.css';
 
 type MiniStop = { id: string; name: string; lat: number; lng: number; arrive: string; depart: string };
+type Known = { name: string; nameLocal?: string; lat: number; lng: number };
+type Hit = { name: string; detail?: string; lat: number; lng: number; ours?: boolean };
 interface Props {
   travellers: Pick<Traveller, 'name' | 'color'>[];
   stops: MiniStop[];
+  known: Known[];
   startDate: string;
   endDate: string;
 }
@@ -41,7 +44,7 @@ function ago(iso: string): Localized {
   return { et: `${d} p tagasi`, en: `${d} d ago` };
 }
 
-export default function WishlistView({ travellers, stops, startDate, endDate }: Props) {
+export default function WishlistView({ travellers, stops, known, startDate, endDate }: Props) {
   const me = useMe();
   const [pins, setPins] = useState<Pin[]>([]);
   const [pending, setPending] = useState(0);
@@ -128,7 +131,7 @@ export default function WishlistView({ travellers, stops, startDate, endDate }: 
 
       <button type="button" className="wl-fab" onClick={startAdd}>＋ <U k="wish.add" /></button>
       {!me && <p className="wl-who muted"><U k="wish.whoFirst" /></p>}
-      {adding && me && <AddSheet me={me} center={city ?? stops[0]} onClose={() => setAdding(false)} />}
+      {adding && me && <AddSheet me={me} known={known} center={city ?? stops[0]} onClose={() => setAdding(false)} />}
     </>
   );
 }
@@ -183,7 +186,10 @@ function MiniMap({ pins, center }: { pins: Pin[]; center: { lat: number; lng: nu
   );
 }
 
-function AddSheet({ me, center, onClose }: { me: string; center: { lat: number; lng: number }; onClose: () => void }) {
+/** Lower-case, no Vietnamese tone marks: "Bến Thành" matches "ben thanh". */
+const fold = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
+function AddSheet({ me, known, center, onClose }: { me: string; known: Known[]; center: { lat: number; lng: number }; onClose: () => void }) {
   const [name, setName] = useState('');
   const [note, setNote] = useState('');
   const [loc, setLoc] = useState<{ lat: number; lng: number } | null>(null);
@@ -191,6 +197,48 @@ function AddSheet({ me, center, onClose }: { me: string; center: { lat: number; 
   const [showMap, setShowMap] = useState(false);
   const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState('');
+  const [hits, setHits] = useState<Hit[] | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [searchMsg, setSearchMsg] = useState<keyof typeof ui | null>(null);
+
+  // The app's own places match as you type, offline too.
+  const ours: Hit[] = query.trim().length < 2 ? [] : known
+    .filter((k) => fold(k.name).includes(fold(query.trim())) || (k.nameLocal && fold(k.nameLocal).includes(fold(query.trim()))))
+    .slice(0, 4)
+    .map((k) => ({ name: k.name, detail: k.nameLocal, lat: k.lat, lng: k.lng, ours: true }));
+
+  // OpenStreetMap only on "Otsi" (its rules forbid search-as-you-type).
+  const search = async (e?: { preventDefault(): void }) => {
+    e?.preventDefault();
+    const q = query.trim();
+    if (q.length < 2 || searching) return;
+    setSearching(true);
+    setSearchMsg(null);
+    const near = loc ?? center;
+    try {
+      const r = await fetch(`/api/search.php?q=${encodeURIComponent(q)}&lat=${near.lat}&lng=${near.lng}`, { credentials: 'same-origin' });
+      if (!r.ok) throw new Error(String(r.status));
+      const found: Hit[] = await r.json();
+      setHits(found);
+      if (!found.length && !ours.length) setSearchMsg('wish.searchNone');
+    } catch {
+      setHits(null);
+      setSearchMsg('wish.searchFail');
+    }
+    setSearching(false);
+  };
+
+  const pick = (h: Hit) => {
+    setLoc({ lat: h.lat, lng: h.lng });
+    if (!name.trim()) setName(h.name);
+    setHits(null);
+    setQuery('');
+    setSearchMsg(null);
+    setMsg(null);
+    setShowMap(true);
+  };
+  const list = [...ours, ...(hits ?? [])];
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -259,6 +307,32 @@ function AddSheet({ me, center, onClose }: { me: string; center: { lat: number; 
         </label>
 
         <p className="add-label"><U k="wish.where" /></p>
+        <form className="add-search" onSubmit={search} role="search">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); setHits(null); setSearchMsg(null); }}
+            placeholder={ui['wish.search'][getLang()]}
+            aria-label={ui['wish.search'][getLang()]}
+            enterKeyHint="search"
+            maxLength={100}
+          />
+          <button type="submit" className="btn" disabled={query.trim().length < 2 || searching}>{searching ? '…' : <U k="wish.searchGo" />}</button>
+        </form>
+        {list.length > 0 && (
+          <ul className="add-hits">
+            {list.map((h, i) => (
+              <li key={i}>
+                <button type="button" onClick={() => pick(h)}>
+                  <strong>{h.name}</strong>
+                  {h.ours && <span className="add-ours"><U k="wish.searchOurs" /></span>}
+                  {h.detail && <small>{h.detail}</small>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {searchMsg && <p className="add-msg"><U k={searchMsg} /></p>}
         <div className="add-src">
           <button type="button" className="btn" onClick={useLocation}><U k="wish.useLocation" /></button>
           <button type="button" className="btn" onClick={() => fileRef.current?.click()}><U k="wish.fromPhoto" /></button>

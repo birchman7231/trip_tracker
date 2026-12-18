@@ -2,6 +2,10 @@
   "_comment": "Newest first. When a deploy has something worth telling the group, add an entry at the top with a new id. The server sends only the newest entry, once, titled 'Uuendus'. Keep text under about 150 characters.",
   "updates": [
     {
+      "id": "2026-12-18-soovid-otsing",
+      "text": "Soovides saab kohta nüüd otsida nime või aadressi järgi, ja „Lisa koht” kaart näitab, kus sa ise oled."
+    },
+    {
       "id": "2026-12-18-sounds-of-vietnam",
       "text": "Täna kell 19:00–20:30 on meie hotellis elav Vietnami traditsiooniline muusika: Pandana restoran, 8. korrus. Lisaks on äpis Mekongi tuuri kontakt ja Cần Thơ hotell."
     },

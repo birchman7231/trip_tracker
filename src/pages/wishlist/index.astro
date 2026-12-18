@@ -1,13 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WishlistView from '../../components/react/WishlistView';
-import { trip } from '../../lib/data';
+import { trip, places } from '../../lib/data';
 
 const stops = trip.stops.map(({ id, name, lat, lng, arrive, depart }) => ({ id, name, lat, lng, arrive, depart }));
+// The app's own places, searchable offline in "Lisa koht".
+const known = places.map(({ name, nameLocal, lat, lng }) => ({ name, nameLocal, lat, lng }));
 const travellers = trip.travellers.map(({ name, color }) => ({ name, color }));
 ---
 <Base title="Soovid">
   <main class="page">
-    <WishlistView client:load travellers={travellers} stops={stops} startDate={trip.startDate} endDate={trip.endDate} />
+    <WishlistView client:load travellers={travellers} stops={stops} known={known} startDate={trip.startDate} endDate={trip.endDate} />
   </main>
 </Base>

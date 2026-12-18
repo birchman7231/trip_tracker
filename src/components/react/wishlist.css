@@ -40,6 +40,20 @@
   min-height: 52px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink);
   font: 600 17px var(--font); padding: 10px 12px;
 }
+.add-search { display: flex; gap: 8px; margin-top: 8px; }
+.add-search input {
+  flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px;
+  border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
+}
+.add-search .btn { padding: 0 14px; }
+.add-hits { list-style: none; margin: 8px 0 0; padding: 0; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+.add-hits li + li { border-top: 1px solid var(--line); }
+.add-hits button {
+  display: block; width: 100%; text-align: left; padding: 10px 12px; background: var(--card); color: var(--ink);
+  border: 0; font: inherit; cursor: pointer;
+}
+.add-hits small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.add-ours { margin-left: 6px; font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--lacquer); }
 .add-src { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 .add-src .btn { padding: 0 6px; font-size: 14px; }
 .add-small { font-size: 13px; margin: 6px 0 0; }
