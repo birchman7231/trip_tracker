@@ -59,7 +59,7 @@
       "blurb": "Kaks ööd lõunapealinnas, et harjuda kuumuse, mopeedide ja ajavahega.",
       "story": [
         "Ametlikult on see Hồ Chí Minhi linn, aga keegi ei pahanda, kui ütled Sài Gòn. Nii kutsuvad seda ka kohalikud, eriti kesklinna kohta. Pärast 2025. aasta haldusreformi elab linnas üle 13 miljoni inimese ja tundub, et peaaegu igaühel on mopeed.",
-        "Me ööbime 7. linnaosas, jõest lõuna pool. See on uus ja korralik linnaosa: Phú Mỹ Hưngi rajoon ehitati 1990ndatel peaaegu soo peale, laiade tänavate ja pargiga. Prantsuse aja hooned, turud ja muuseumid on vanas kesklinnas, Grabiga umbes 20–30 minuti kaugusel.",
+        "Me ööbime vanas kesklinnas, Bến Thànhi turust umbes viie minuti jalutuskäigu kaugusel. Turg, Prantsuse aja hooned ja muuseumid on jala käidavad, seljakotirändurite tänav Bùi Viện samuti. Uus ja rahulikum Phú Mỹ Hưngi linnaosa on jõest lõuna pool, Grabiga umbes 20 minutit.",
         "Esimene päev tasub võtta rahulikult. Lend on pikk, ajavahe Eestiga on talvel viis tundi ja niiske kuumus võtab kohe jõu. Bassein, kerge õhtusöök, varakult magama. Reede on terve päev linna jaoks ja õhtu tangole."
       ],
       "chapters": [
@@ -85,14 +85,15 @@
       "hotel": {
         "name": "Happy Life Hotel",
         "nameLocal": "Khách sạn Happy Life",
-        "address": "542–544 Huỳnh Tấn Phát, District 7, Ho Chi Minh City",
-        "addressLocal": "542-544 Huỳnh Tấn Phát, Phường Bình Thuận, Quận 7, TP. Hồ Chí Minh",
+        "address": "102–106 Lê Thị Hồng Gấm, Bến Thành, Ho Chi Minh City",
+        "addressLocal": "102-104-106 Lê Thị Hồng Gấm, Phường Bến Thành, TP. Hồ Chí Minh",
         "phone": "+84 [number]",
-        "lat": 10.7453,
-        "lng": 106.7293,
+        "lat": 10.7684,
+        "lng": 106.6971,
         "checkIn": "2026-12-17T14:00",
         "checkOut": "2026-12-19T08:00",
-        "hint": "7. linnaosa, Huỳnh Tấn Phát tänav",
+        "hint": "Kesklinnas, Bến Thànhi turust umbes 5 min jala",
+        "mapsQuery": "102 Lê Thị Hồng Gấm, Phường Bến Thành, Hồ Chí Minh",
         "placeholder": true
       }
     },

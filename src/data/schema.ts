@@ -40,6 +40,8 @@ export const Hotel = z
     checkOut: dateTime,
     /** Small landmark hint on the driver card, e.g. "Near the old market". */
     hint: Localized.optional(),
+    /** What the directions buttons search for when the pin is only near the door. */
+    mapsQuery: z.string().optional(),
     placeholder,
   })
   .strict();

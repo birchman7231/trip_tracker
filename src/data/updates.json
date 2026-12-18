@@ -2,6 +2,10 @@
   "_comment": "Newest first. When a deploy has something worth telling the group, add an entry at the top with a new id. The server sends only the newest entry, once, titled 'Uuendus'. Keep text under about 150 characters.",
   "updates": [
     {
+      "id": "2026-12-18-saigoni-hotell",
+      "text": "Saigoni hotelli aadress on parandatud: 102–106 Lê Thị Hồng Gấm, Bến Thành. Juhikaart ja kaart näitavad nüüd õiget kohta."
+    },
+    {
       "id": "2026-12-15-kaart-voorguta",
       "text": "Kaart laetakse nüüd ise võrguta kasutamiseks alla (umbes 25 MB). Hoia äpp lahti, kuni üleval paremal on kiri „Kaart on nüüd ka võrguta olemas”."
     },

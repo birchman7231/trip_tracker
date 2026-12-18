@@ -7,7 +7,7 @@ import { dayNumber, appleDirHref, googleDirHref, telHref, routeCoords } from '..
 import { Tx, U } from './Tx';
 import './map.css';
 
-type MapStop = Pick<Stop, 'id' | 'name' | 'country' | 'lat' | 'lng' | 'sideTrip'> & { hotel: Pick<Stop['hotel'], 'name' | 'nameLocal' | 'address' | 'phone' | 'lat' | 'lng'> };
+type MapStop = Pick<Stop, 'id' | 'name' | 'country' | 'lat' | 'lng' | 'sideTrip'> & { hotel: Pick<Stop['hotel'], 'name' | 'nameLocal' | 'address' | 'phone' | 'lat' | 'lng' | 'mapsQuery'> };
 type MapPlace = Pick<Place, 'id' | 'stopId' | 'name' | 'nameLocal' | 'kind' | 'themes' | 'lat' | 'lng' | 'summary' | 'story' | 'look' | 'tip' | 'bestTime' | 'approx' | 'hostPick' | 'mapsQuery'>;
 /** Timeline events that mention a place, for the "on the timeline" links. */
 export type PlaceEvents = Record<string, { id: string; when: string; title: string }[]>;
@@ -374,7 +374,7 @@ function Sheet({ sel, events, onClose }: { sel: Selection; events: PlaceEvents; 
   const lng = sel.kind === 'place' ? sel.place.lng : sel.kind === 'hotel' ? sel.stop.hotel.lng : sel.pin.lng;
   const target = sel.kind === 'place'
     ? sel.place
-    : sel.kind === 'hotel' ? { lat, lng, name: sel.stop.hotel.name } : { lat, lng, name: sel.pin.name };
+    : sel.kind === 'hotel' ? { lat, lng, name: sel.stop.hotel.name, mapsQuery: sel.stop.hotel.mapsQuery } : { lat, lng, name: sel.pin.name };
   return (
     <section className="sheet" role="dialog" aria-modal="false">
       <button type="button" className="close" onClick={onClose} aria-label="Sulge / Close">×</button>
