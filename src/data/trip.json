@@ -102,8 +102,8 @@
       "name": "Cái Bè ja An Bình",
       "nameLocal": "Cù lao An Bình",
       "country": "VN",
-      "lat": 10.268,
-      "lng": 105.998,
+      "lat": 10.272819,
+      "lng": 105.987762,
       "bbox": [
         105.94,
         10.22,
@@ -141,14 +141,15 @@
       "hotel": {
         "name": "Út Trinh Homestay",
         "nameLocal": "Homestay Út Trinh",
-        "address": "Hoa Quy hamlet, Hoa Ninh, Long Ho, Vinh Long (An Binh island)",
-        "addressLocal": "Ấp Hòa Quý, xã Hòa Ninh, huyện Long Hồ, tỉnh Vĩnh Long (cù lao An Bình)",
+        "address": "District road 28, Hoa Quy hamlet, An Binh commune, Vinh Long (An Binh island, across the river from Vinh Long city)",
+        "addressLocal": "Ut Trinh Homestay, Đường huyện 28, Ấp Hòa Quý, xã An Bình (trước đây xã Hòa Ninh, huyện Long Hồ), tỉnh Vĩnh Long. Cù lao An Bình",
         "phone": "+84 91 424 3252",
-        "lat": 10.268,
-        "lng": 105.998,
+        "lat": 10.272819,
+        "lng": 105.987762,
         "checkIn": "2026-12-19T13:00",
         "checkOut": "2026-12-20T09:00",
-        "hint": "An Bìnhi saar, paadiga Vĩnh Longi kailt"
+        "hint": "An Bìnhi saar, paadiga Vĩnh Longi kailt",
+        "mapsQuery": "Ut Trinh Homestay, An Bình, Vĩnh Long"
       }
     },
     {
