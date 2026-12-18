@@ -6,7 +6,7 @@ import { eventWhen } from '../../lib/timeline';
 
 const stops = trip.stops.map(({ id, name, country, lat, lng, sideTrip, hotel }) => ({
   id, name, country, lat, lng, sideTrip,
-  hotel: { name: hotel.name, nameLocal: hotel.nameLocal, address: hotel.address, phone: hotel.phone, lat: hotel.lat, lng: hotel.lng },
+  hotel: { name: hotel.name, nameLocal: hotel.nameLocal, address: hotel.address, phone: hotel.phone, lat: hotel.lat, lng: hotel.lng, mapsQuery: hotel.mapsQuery },
 }));
 const mapPlaces = places.map(({ id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx, hostPick, mapsQuery }) => ({
   id, stopId, name, nameLocal, kind, themes, lat, lng, summary, story, look, tip, bestTime, approx, hostPick, mapsQuery,
