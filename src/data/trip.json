@@ -83,8 +83,8 @@
         }
       ],
       "hotel": {
-        "name": "Happy Life Hotel",
-        "nameLocal": "Khách sạn Happy Life",
+        "name": "Happy Life Grand Hotel & Sky Bar",
+        "nameLocal": "Khách sạn Happy Life Grand",
         "address": "102–106 Lê Thị Hồng Gấm, Bến Thành, Ho Chi Minh City",
         "addressLocal": "102-104-106 Lê Thị Hồng Gấm, Phường Bến Thành, TP. Hồ Chí Minh",
         "phone": "+84 [number]",
@@ -157,8 +157,8 @@
       "name": "Cần Thơ",
       "nameLocal": "Cần Thơ",
       "country": "VN",
-      "lat": 10.034,
-      "lng": 105.788,
+      "lat": 10.039305,
+      "lng": 105.793051,
       "bbox": [
         105.71,
         9.98,
@@ -187,17 +187,17 @@
         }
       ],
       "hotel": {
-        "name": "[Hotelli nimi], Cần Thơ",
-        "nameLocal": "Khách sạn [Tên]",
-        "address": "[Address], Ninh Kieu, Can Tho",
-        "addressLocal": "[Số] đường [Tên đường], Ninh Kiều, Cần Thơ",
-        "phone": "+84 [number]",
-        "lat": 10.034,
-        "lng": 105.788,
-        "checkIn": "2026-12-20T14:00",
+        "name": "Victoria Cần Thơ Resort",
+        "nameLocal": "Victoria Cần Thơ Resort",
+        "address": "Cai Khe ward, Ninh Kieu, Can Tho (on the Hau River)",
+        "addressLocal": "Victoria Cần Thơ Resort, Phường Cái Khế, Quận Ninh Kiều, TP. Cần Thơ",
+        "phone": "+84 292 3810 111",
+        "lat": 10.039305,
+        "lng": 105.793051,
+        "checkIn": "2026-12-20T15:00",
         "checkOut": "2026-12-21T10:00",
-        "hint": "Jõe ääres, Ninh Kiều",
-        "placeholder": true
+        "hint": "Jõe ääres Cái Khếs, Ninh Kiều promenaadist umbes 1 km",
+        "mapsQuery": "Victoria Cần Thơ Resort"
       }
     },
     {
@@ -427,7 +427,7 @@
         }
       ],
       "stopId": "mekong",
-      "note": "Lõuna ja õhtusöök on hinna sees. Õhtusöögi teete koos pere liikmetega."
+      "note": "Lõuna ja õhtusöök on hinna sees. Õhtusöögi teete koos pere liikmetega. Tuuri korraldab 365travel: inglise keelt rääkiv giid ja eraauto on kogu aeg kaasas. Kiire kontakt: Ms Anna, +84 984 896 858."
     },
     {
       "date": "2026-12-20",
@@ -456,7 +456,7 @@
         },
         {
           "time": "15:00",
-          "text": "Saabumine Cần Thơsse, hotell jõe ääres"
+          "text": "Saabumine Victoria Cần Thơ Resorti, jõe ääres"
         },
         {
           "time": "19:00",
@@ -464,7 +464,7 @@
         }
       ],
       "stopId": "can-tho",
-      "note": "Hommiku- ja lõunasöök on hinna sees."
+      "note": "Hommiku- ja lõunasöök on hinna sees. Tuuri korraldab 365travel: inglise keelt rääkiv giid ja eraauto on kogu aeg kaasas. Kiire kontakt: Ms Anna, +84 984 896 858."
     },
     {
       "date": "2026-12-21",
@@ -494,7 +494,7 @@
         }
       ],
       "stopId": "ho-tram",
-      "note": "Hommikusöök on hinna sees. Ujuvturule minnakse enne sööki."
+      "note": "Hommikusöök on hinna sees. Ujuvturule minnakse enne sööki. Tuuri korraldab 365travel: inglise keelt rääkiv giid ja eraauto on kogu aeg kaasas. Kiire kontakt: Ms Anna, +84 984 896 858."
     },
     {
       "date": "2026-12-22",
@@ -749,7 +749,7 @@
       "mode": "car",
       "fromStopId": "saigon",
       "toStopId": "mekong",
-      "detail": "Auto hotelli eest Cái Bèsse, edasi paatidega"
+      "detail": "365travel'i auto ja giid hotelli eest Cái Bèsse, edasi paatidega. Kontakt: Ms Anna, +84 984 896 858."
     },
     {
       "id": "mekong-can-tho",
@@ -767,7 +767,7 @@
       "mode": "car",
       "fromStopId": "can-tho",
       "toStopId": "ho-tram",
-      "detail": "Eraauto Hồ Tràmi, umbes 6 h"
+      "detail": "365travel'i eraauto Hồ Tràmi, umbes 6 h. Tuur lõpeb villas."
     },
     {
       "id": "flight-siem-reap",
