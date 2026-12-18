@@ -26,7 +26,14 @@
    "id": "brief-2026-12-18",
    "at": "2026-12-18T00:30:00.000Z",
    "title": "Täna: Saigoni päev ja milonga",
-   "body": "08:30 Saigoni keskpostkontor\n09:00 Saigoni Jumalaema katedraal\n10:00 Iseseisvuse palee\n12:00 Bến Thànhi turg\n… ja veel 2",
+   "body": "08:30 Saigoni keskpostkontor\n09:00 Saigoni Jumalaema katedraal\n10:00 Iseseisvuse palee\n12:00 Bến Thànhi turg\n… ja veel 3",
+   "url": "/plan/#d-2026-12-18"
+  },
+  {
+   "id": "remind-2026-12-18-1900",
+   "at": "2026-12-18T11:00:00.000Z",
+   "title": "Tunni pärast (kell 19:00)",
+   "body": "The Sounds of Vietnam: elav traditsiooniline muusika meie hotellis, Pandana restoran, 8. korrus (kuni 20:30)",
    "url": "/plan/#d-2026-12-18"
   },
   {
@@ -227,7 +234,7 @@
   }
  ],
  "update": {
-  "id": "2026-12-18-mekongi-tuur",
-  "text": "Mekongi tuur on äpis: Cần Thơ hotell on Victoria Cần Thơ Resort ja tuuri kiire kontakt on Ms Anna, +84 984 896 858 (Plaanis 19.–21.12)."
+  "id": "2026-12-18-sounds-of-vietnam",
+  "text": "Täna kell 19:00–20:30 on meie hotellis elav Vietnami traditsiooniline muusika: Pandana restoran, 8. korrus. Lisaks on äpis Mekongi tuuri kontakt ja Cần Thơ hotell."
  }
 }
